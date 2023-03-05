@@ -1,0 +1,78 @@
+import { ref, computed, watch } from "vue";
+import { defineStore } from "pinia";
+import type Customer from "@/types/Customer";
+import customerService from "@/services/customer";
+import { useLoadingStore } from "./loading";
+import { useMessageStore } from "./message";
+
+export const useCustomerStore = defineStore("Customer", () => {
+  const loadingStore = useLoadingStore();
+  const messageStore = useMessageStore();
+  const dialog = ref(false);
+  const customers = ref<Customer[]>([]);
+  const editedCustomer = ref<Customer>({ name: "", tel: "", point: 0 });
+
+  watch(dialog, (newDialog, oldDialog) => {
+    console.log(newDialog);
+    if (!newDialog) {
+      editedCustomer.value = { name: "", tel: "", point: 0 };
+    }
+  });
+  async function getCustomers() {
+    loadingStore.isLoading = true;
+    try {
+      const res = await customerService.getCustomers();
+      customers.value = res.data;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล Customer ได้");
+    }
+    loadingStore.isLoading = false;
+  }
+
+  async function saveCustomer() {
+    loadingStore.isLoading = true;
+    try {
+      if (editedCustomer.value.id) {
+        const res = await customerService.updateCustomer(
+          editedCustomer.value.id,
+          editedCustomer.value
+        );
+      } else {
+        const res = await customerService.saveCustomer(editedCustomer.value);
+      }
+
+      dialog.value = false;
+      await getCustomers();
+    } catch (e) {
+      messageStore.showError("ไม่สามารถบันทึก Customer ได้");
+      console.log(e);
+    }
+    loadingStore.isLoading = false;
+  }
+
+  async function deleteCustomer(id: number) {
+    loadingStore.isLoading = true;
+    try {
+      const res = await customerService.deleteCustomer(id);
+      await getCustomers();
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถลบ Customer ได้");
+    }
+    loadingStore.isLoading = false;
+  }
+  function editCustomer(customer: Customer) {
+    editedCustomer.value = JSON.parse(JSON.stringify(customer));
+    dialog.value = true;
+  }
+  return {
+    customers,
+    getCustomers,
+    dialog,
+    editedCustomer,
+    saveCustomer,
+    editCustomer,
+    deleteCustomer,
+  };
+});
