@@ -71,9 +71,9 @@ const rail = ref(true);
         <v-btn color="error" block
           ><v-list-item
             prepend-icon="mdi-exit-to-app"
-            title="Logout"
             value="logout"
             to="/login"
+            color=""
           ></v-list-item
         ></v-btn>
       </div>
