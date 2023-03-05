@@ -10,12 +10,16 @@ export const useProductStore = defineStore("Product", () => {
   const messageStore = useMessageStore();
   const dialog = ref(false);
   const products = ref<Product[]>([]);
-  const editedProduct = ref<Product>({ name: "", price: 0 });
+  const editedProduct = ref<Product>({
+    name: "",
+    price: 0,
+    image: "search-empty.png",
+  });
 
   watch(dialog, (newDialog, oldDialog) => {
     console.log(newDialog);
     if (!newDialog) {
-      editedProduct.value = { name: "", price: 0 };
+      editedProduct.value = { name: "", price: 0, image: "search-empty.png" };
     }
   });
   async function getProducts() {

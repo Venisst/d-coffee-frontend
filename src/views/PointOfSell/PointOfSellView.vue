@@ -60,9 +60,13 @@ onMounted(async () => {
                       v-bind="props"
                       @Click="OrderStore.addNewOrderItem(item)"
                     >
-                      <v-img height="200px" class="color"></v-img>
                       <v-card-item>
                         <div>
+                          <div>
+                            <v-img
+                              :src="`http://localhost:3000/products/${item.id}/image/${item.image}`"
+                            ></v-img>
+                          </div>
                           <div class="text-h7 mb-1">{{ item.name }}</div>
                           <div class="float-end text-subtitle-2">
                             {{ item.price }} THB
