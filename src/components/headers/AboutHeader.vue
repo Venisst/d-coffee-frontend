@@ -1,3 +1,3 @@
 <template>
-  <v-app-bar>AboutHeader</v-app-bar>
+  <v-app-bar></v-app-bar>
 </template>

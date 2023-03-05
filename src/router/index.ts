@@ -18,23 +18,23 @@ const router = createRouter({
       },
     },
     {
+      path: "/pos",
+      name: "pos",
+
+      components: {
+        default: () => import("../views/PointOfSell/PointOfSellView.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
+    {
       path: "/login",
       name: "login",
       components: {
         default: LoginView,
-      },
-      meta: {
-        layout: "FullLayout",
-      },
-    },
-    {
-      path: "/about",
-      name: "about",
-
-      components: {
-        default: () => import("../views/AboutView.vue"),
-        menu: () => import("@/components/menus/AboutMenu.vue"),
-        header: () => import("@/components/headers/AboutHeader.vue"),
       },
       meta: {
         layout: "FullLayout",

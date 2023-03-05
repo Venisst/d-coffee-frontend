@@ -19,6 +19,7 @@ export const useProductStore = defineStore("Product", () => {
     }
   });
   async function getProducts() {
+    //เป็นการ get product จากตัวserver
     loadingStore.isLoading = true;
     try {
       const res = await productService.getProducts();

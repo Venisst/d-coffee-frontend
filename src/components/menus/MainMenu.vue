@@ -11,19 +11,11 @@ const rail = ref(true);
     permanent
     @click="rail = false"
   >
-    <v-list-item
-      prepend-avatar="https://randomuser.me/api/portraits/men/85.jpg"
-      title="John Leider"
-      nav
-    >
-      <template v-slot:append>
-        <v-btn
-          variant="text"
-          icon="mdi-chevron-left"
-          @click.stop="rail = !rail"
-        ></v-btn>
-      </template>
-    </v-list-item>
+    <v-btn
+      variant="text"
+      icon="mdi-chevron-left"
+      @click.stop="rail = !rail"
+    ></v-btn>
 
     <v-divider></v-divider>
 
@@ -34,9 +26,17 @@ const rail = ref(true);
         value="home"
         to="/"
       ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account"
+        title="Point Of Sell"
+        value="pos"
+        to="/pos"
+      ></v-list-item>
+
       <v-list-item
         prepend-icon="mdi-food"
-        title="Product"
+        title="Stock manager"
         value="product"
         to="/product"
       ></v-list-item>
