@@ -22,7 +22,12 @@ const reset = () => {
 <template>
   <v-app>
     <v-main style="padding-top: 70px">
-      <v-card height="550" width="1000px" class="mx-auto" image="https://i.pinimg.com/564x/65/4f/9a/654f9a4bfd715b2537a2b9e1e4220c0d.jpg">
+      <v-card
+        height="550"
+        width="1000px"
+        class="mx-auto"
+        image="https://i.pinimg.com/564x/65/4f/9a/654f9a4bfd715b2537a2b9e1e4220c0d.jpg"
+      >
         <h1 class="textdcoffee">D-COFFEE</h1>
 
         <v-row>
@@ -33,9 +38,11 @@ const reset = () => {
               max-width="280"
               class="justify-center mx-auto"
             ></v-img>
-            <h3 class="textslogan1" style="padding-left: 50px;">Awake your dreams with a cup of</h3>
-            <br>
-            <h3 class="textslogan2" style="padding-left: 190px;">"coffee"</h3>
+            <h3 class="textslogan1" style="padding-left: 50px">
+              Awake your dreams with a cup of
+            </h3>
+            <br />
+            <h3 class="textslogan2" style="padding-left: 190px">"coffee"</h3>
           </v-col>
 
           <v-col>
@@ -46,10 +53,9 @@ const reset = () => {
               class="justify-center mx-auto"
             ></v-img>
             <v-card-text>
-                <h3 class="textpls">
-                Please login to your account</h3>
-                <br>
-                <p class="textp">Email</p>
+              <h3 class="textpls">Please login to your account</h3>
+              <br />
+              <p class="textp">Email</p>
               <v-form ref="form" v-model="valid">
                 <v-text-field
                   label="Email"
@@ -78,8 +84,8 @@ const reset = () => {
               </v-form>
             </v-card-text>
             <v-card-actions class="justify-center">
-              <v-btn @click="login" color="#3C2A21" class="textbt">Login</v-btn>
-              <v-btn @click="reset" color="#3C2A21" class="textbt">Clear</v-btn>
+              <v-btn variant="tonal" color="#492106" class="textbt" @click="login" height="50" width="150">Login</v-btn>
+              <v-btn variant="tonal" color="error" class="textbt" @click="reset" height="50" width="150">Clear</v-btn>
             </v-card-actions>
           </v-col>
         </v-row>
