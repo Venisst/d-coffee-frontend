@@ -15,6 +15,7 @@ onMounted(async () => {
   <v-table>
     <thead>
       <tr>
+        <th>Image</th>
         <th>ID</th>
         <th>Name</th>
         <th>Price</th>
@@ -23,6 +24,7 @@ onMounted(async () => {
     </thead>
     <tbody>
       <tr v-for="item of productStore.products" :key="item.id">
+        <td>{{ item.image }}</td>
         <td>{{ item.id }}</td>
         <td>{{ item.name }}</td>
         <td>{{ item.price }}</td>
