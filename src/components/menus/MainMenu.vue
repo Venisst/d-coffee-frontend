@@ -40,6 +40,7 @@ const rail = ref(true);
         value="product"
         to="/product"
       ></v-list-item>
+
       <v-list-item
         prepend-icon="mdi-account"
         title="User"
@@ -47,16 +48,15 @@ const rail = ref(true);
         to="/user"
       ></v-list-item>
 
-
       <v-list-item
         prepend-icon="mdi-file-document-edit"
-        title="Order Menagement"
+        title="Order"
         value="order"
       ></v-list-item>
 
       <v-list-item
         prepend-icon="mdi-account-plus"
-        title="Customer Menagement"
+        title="Customer"
         value="customer"
       ></v-list-item>
 
@@ -65,12 +65,11 @@ const rail = ref(true);
         title="Employee Menagement"
         value="employee"
       ></v-list-item>
-
-      <v-list-item
-        prepend-icon="mdi-account-edit"
-        title="User Menagement"
-        value="user"
-      ></v-list-item>
     </v-list>
+    <template v-slot:append>
+      <div class="pa-2">
+        <v-btn color="error" block prepend-icon="mdi-logout"></v-btn>
+      </div>
+    </template>
   </v-navigation-drawer>
 </template>

@@ -32,47 +32,52 @@ const rail = ref(true);
         prepend-icon="mdi-home-city"
         title="Home"
         value="home"
+        to="/"
       ></v-list-item>
+
       <v-list-item
-        prepend-icon="mdi-account"
-        title="My Account"
-        value="account"
-      ></v-list-item>
-      <v-list-item
-        prepend-icon="mdi-account-group-outline"
-        title="Users"
-        value="users"
+        prepend-icon="mdi-food"
+        title="Point Of Sell"
+        value="pos"
+        to="/pos"
       ></v-list-item>
 
       <v-list-item
         prepend-icon="mdi-order-alphabetical-ascending"
-        title="Stock Menagement"
-        value="stock"
+        title="Stock manager"
+        value="product"
+        to="/product"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account"
+        title="User"
+        value="user"
+        to="/user"
       ></v-list-item>
 
       <v-list-item
         prepend-icon="mdi-file-document-edit"
-        title="Order Menagement"
+        title="Order"
         value="order"
       ></v-list-item>
 
       <v-list-item
         prepend-icon="mdi-account-plus"
-        title="Customer Menagement"
+        title="Customer"
         value="customer"
       ></v-list-item>
 
       <v-list-item
         prepend-icon="mdi-account-group"
-        title="Employee Menagement"
+        title="Employee"
         value="employee"
       ></v-list-item>
-
-      <v-list-item
-        prepend-icon="mdi-account-edit"
-        title="User Menagement"
-        value="user"
-      ></v-list-item>
     </v-list>
+    <template v-slot:append>
+      <div class="pa-2">
+        <v-btn color="error" block prepend-icon="mdi-logout"></v-btn>
+      </div>
+    </template>
   </v-navigation-drawer>
 </template>
