@@ -93,8 +93,8 @@ onMounted(async () => {
     <v-divider></v-divider>
     <v-container style="height: 165px" class="pt-6">
       <v-row justify="end"
-        ><v-col class="pa-0 ma-1 font-weight-bold">total</v-col
-        ><v-col cols="4" class="pa-0 text-right font-weight-bold"
+        ><v-col class="pa-0 ma-1 font-weight-medium text-h6">total</v-col
+        ><v-col cols="4" class="pa-0 text-right font-weight-medium text-h6"
           >0.00 THB</v-col
         ></v-row
       >
@@ -109,18 +109,22 @@ onMounted(async () => {
         ><v-col class="pa-0 mx-1 border-bt-line text-medium-emphasis"
           >Vat 0%</v-col
         ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >0 THB
+          >0.00 THB
         </v-col></v-row
       >
       <v-row justify="end"
         ><v-col class="pa-0 ma-1 border-bt-line text-medium-emphasis"
           >Cash</v-col
-        ><v-col cols="4" class="pa-0 text-right">0.00 THB</v-col></v-row
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >0.00 THB</v-col
+        ></v-row
       >
       <v-row justify="end"
         ><v-col class="pa-0 ma-1 border-bt-line text-medium-emphasis"
           >Change</v-col
-        ><v-col cols="4" class="pa-0 text-right">0.00 THB</v-col></v-row
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >0.00 THB</v-col
+        ></v-row
       >
       <!-- payment method -->
     </v-container>
