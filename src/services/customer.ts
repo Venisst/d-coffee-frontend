@@ -13,7 +13,7 @@ function updateCustomer(id: number, customer: Customer) {
 }
 
 function deleteCustomer(id: number) {
-  return http.delete(`/customer/${id}`);
+  return http.delete(`/customers/${id}`);
 }
 
 export default { getCustomers, saveCustomer, updateCustomer, deleteCustomer };

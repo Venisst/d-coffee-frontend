@@ -11,7 +11,7 @@ onMounted(async () => {
 </script>
 <template>
   <ProductDialog></ProductDialog>
-  <v-btn @click="productStore.dialog = true">Add New</v-btn>
+  <v-btn @click="productStore.dialog = true" color="green">Add New</v-btn>
   <v-table>
     <thead>
       <tr>
@@ -34,9 +34,14 @@ onMounted(async () => {
         <td>{{ item.name }}</td>
         <td>{{ item.price }}</td>
         <td>
-          <v-btn class="mr-5" @click="productStore.editProduct(item)"
+          <v-btn
+            class="mr-5"
+            @click="productStore.editProduct(item)"
+            color="secondary"
             >Edit</v-btn
-          ><v-btn @click="productStore.deleteProduct(item.id!)">Delete</v-btn>
+          ><v-btn @click="productStore.deleteProduct(item.id!)" color="error"
+            >Delete</v-btn
+          >
         </td>
       </tr>
     </tbody>
