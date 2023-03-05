@@ -1,5 +1,166 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import { useOrderStore } from "@/stores/order";
+import { useProductStore } from "@/stores/product";
+import { useUserStore } from "@/stores/user";
+import { ref, onMounted } from "vue";
+
+const value = ref(0);
+const productStore = useProductStore();
+const OrderStore = useOrderStore();
+const UserStore = useUserStore();
+onMounted(async () => {
+  await productStore.getProducts();
+  await UserStore.getUsers();
+});
+</script>
 
 <template>
-  <v-navigation-drawer location="right" width="450"> </v-navigation-drawer>
+  <v-navigation-drawer location="right" width="450">
+    <v-card-text>List</v-card-text>
+    <v-divider></v-divider>
+    <v-card class="mx-auto">
+      <v-table>
+        <thead>
+          <tr>
+            <th class="text-center">Name</th>
+            <th class="text-center">Qty</th>
+            <th class="text-center"></th>
+            <th class="text-center">Total</th>
+            <th></th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr v-for="item in OrderStore.OrderView" :key="item.productId">
+            <td class="border-bt">
+              <v-card variant="text" max-width="100" width="100">
+                <p>{{ item.product?.name }}</p>
+                <v-card-subtitle
+                  >Price : {{ item.product?.price }}
+                </v-card-subtitle>
+              </v-card>
+            </td>
+
+            <td class="border-bt">
+              <v-chip color="brown" text-color="white">
+                {{ item.amount }}</v-chip
+              >
+            </td>
+
+            <td class="border-bt">
+              <tbody>
+                <tr>
+                  <v-btn
+                    icon="mdi-plus-box "
+                    variant="text"
+                    size="small"
+                    color="green"
+                    @Click="OrderStore.addNewOrderItem(item.product!)"
+                  ></v-btn>
+                </tr>
+                <tr>
+                  <v-btn
+                    icon="mdi-minus-box-outline"
+                    variant="text"
+                    size="small"
+                    color="error"
+                    @Click="OrderStore.RemoveOrderItem(item)"
+                  ></v-btn>
+                </tr>
+              </tbody>
+            </td>
+
+            <td class="border-bt">
+              <v-chip color="brown" text-color="white"
+                >{{ item.total }} THB
+              </v-chip>
+            </td>
+
+            <td class="border-bt">
+              <v-btn
+                icon="mdi-delete-forever "
+                class="ml-2"
+                variant="text"
+                @Click="OrderStore.btnRemoveOrderItem(item)"
+              ></v-btn>
+            </td>
+          </tr>
+        </tbody>
+      </v-table>
+    </v-card>
+    <v-container></v-container>
+
+    <v-divider></v-divider>
+    <v-container style="height: 220px" class="pt-6">
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 font-weight-bold">total</v-col
+        ><v-col cols="4" class="pa-0 text-right font-weight-bold"
+          >0.00 THB</v-col
+        ></v-row
+      >
+
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >0.00 THB</v-col
+        ></v-row
+      >
+      <v-row justify="end"
+        ><v-col class="pa-0 mx-1 border-bt-line text-medium-emphasis"
+          >Vat 0%</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >0 THB
+        </v-col></v-row
+      >
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 border-bt-line text-medium-emphasis"
+          >Cash</v-col
+        ><v-col cols="4" class="pa-0 text-right">0.00 THB</v-col></v-row
+      >
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 border-bt-line text-medium-emphasis"
+          >Change</v-col
+        ><v-col cols="4" class="pa-0 text-right">0.00 THB</v-col></v-row
+      >
+      <!-- payment method -->
+    </v-container>
+    <v-chip class="ma-1" variant="elevated" color="brown-darken-1" size="large"
+      >Payment Method</v-chip
+    >
+    <v-layout class="overflow-visible" style="height: 85px">
+      <v-bottom-navigation
+        v-model="value"
+        bg-color="brown-darken-1"
+        mode="shift"
+        grow
+        color="white"
+      >
+        <v-btn>
+          <v-icon icon="mdi-cash-multiple"></v-icon>
+
+          <strong>Cash</strong>
+        </v-btn>
+
+        <v-btn>
+          <v-icon icon="mdi-credit-card"></v-icon>
+
+          <strong>Credit Card</strong>
+        </v-btn>
+        <v-btn>
+          <v-icon icon="mdi-qrcode"></v-icon>
+
+          <strong>QRcode</strong>
+        </v-btn>
+      </v-bottom-navigation>
+    </v-layout>
+    <v-btn
+      color="brown-darken-1 mt-3"
+      height="60"
+      width="100%"
+      @Click="OrderStore.dialog = true"
+      ><strong>Print Bill</strong></v-btn
+    >
+  </v-navigation-drawer>
 </template>
+
+<style scoped></style>
