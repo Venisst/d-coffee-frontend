@@ -27,7 +27,7 @@ onMounted(async () => {
         <td>{{ item.id }}</td>
         <td>
           <v-img
-            :src="`http://localhost:3000/products/${item.id}/image/${item.image}`"
+            :src="`http://localhost:3000/products/image/${item.image}`"
           ></v-img>
           <!-- เรียกตัวservice -->
         </td>

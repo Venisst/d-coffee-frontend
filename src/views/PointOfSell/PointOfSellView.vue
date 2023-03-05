@@ -64,7 +64,7 @@ onMounted(async () => {
                         <div>
                           <div>
                             <v-img
-                              :src="`http://localhost:3000/products/${item.id}/image/${item.image}`"
+                              :src="`http://localhost:3000/products/image/${item.image}`"
                             ></v-img>
                           </div>
                           <div class="text-h7 mb-1">{{ item.name }}</div>
