@@ -65,7 +65,7 @@ onMounted(async () => {
                         <div>
                           <div class="text-h7 mb-1">{{ item.name }}</div>
                           <div class="float-end text-subtitle-2">
-                            {{ item.price }}
+                            {{ item.price }} THB
                           </div>
                         </div>
                       </v-card-item>
