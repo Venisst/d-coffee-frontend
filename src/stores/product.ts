@@ -67,8 +67,9 @@ export const useProductStore = defineStore("Product", () => {
     }
     loadingStore.isLoading = false;
   }
+
   function editProduct(product: Product) {
-    editedProduct.value = JSON.parse(JSON.stringify(product));
+    editedProduct.value = JSON.parse(JSON.stringify(product)); //แปลงให้เป็น string และแปลงให้กลับมาเป็น Objectอีกครั้ง
     dialog.value = true;
   }
   return {
