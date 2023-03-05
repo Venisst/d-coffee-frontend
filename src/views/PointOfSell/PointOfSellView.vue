@@ -7,7 +7,7 @@ import { ref } from "vue";
 import ListOrder from "./ListOrder.vue";
 
 const tab = ref(null);
-const value = ref(0);
+
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
 const UserStore = useUserStore();
@@ -30,7 +30,7 @@ onMounted(async () => {
     <v-row>
       <v-col>
         <v-card
-          ><v-tabs v-model="tab" bg-color="white" grow>
+          ><v-tabs v-model="tab" bg-color="brown-darken-2" grow>
             <v-tab :value="1"><h3>Drinks</h3></v-tab>
             <v-tab :value="2"><h3>Foods</h3></v-tab>
             <v-tab :value="3"><h3>Bakery</h3></v-tab>

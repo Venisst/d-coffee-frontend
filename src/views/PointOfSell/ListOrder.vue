@@ -19,7 +19,7 @@ onMounted(async () => {
     <v-card-text>List</v-card-text>
     <v-divider></v-divider>
     <v-card class="mx-auto">
-      <v-table>
+      <v-table fixed-header>
         <thead>
           <tr>
             <th class="text-center">Name</th>
@@ -91,7 +91,7 @@ onMounted(async () => {
     <v-container></v-container>
 
     <v-divider></v-divider>
-    <v-container style="height: 220px" class="pt-6">
+    <v-container style="height: 165px" class="pt-6">
       <v-row justify="end"
         ><v-col class="pa-0 ma-1 font-weight-bold">total</v-col
         ><v-col cols="4" class="pa-0 text-right font-weight-bold"
@@ -127,16 +127,15 @@ onMounted(async () => {
     <v-chip class="ma-1" variant="elevated" color="brown-darken-1" size="large"
       >Payment Method</v-chip
     >
-    <v-layout class="overflow-visible" style="height: 85px">
+    <v-layout class="overflow-visible" style="height: 70px">
       <v-bottom-navigation
         v-model="value"
         bg-color="brown-darken-1"
-        mode="shift"
         grow
         color="white"
       >
         <v-btn>
-          <v-icon icon="mdi-cash-multiple"></v-icon>
+          <v-icon icon="mdi-cash"></v-icon>
 
           <strong>Cash</strong>
         </v-btn>
@@ -155,7 +154,7 @@ onMounted(async () => {
     </v-layout>
     <v-btn
       color="brown-darken-1 mt-3"
-      height="60"
+      height="50"
       width="100%"
       @Click="OrderStore.dialog = true"
       ><strong>Print Bill</strong></v-btn
