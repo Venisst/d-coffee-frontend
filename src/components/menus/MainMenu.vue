@@ -28,14 +28,14 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-account"
+        prepend-icon="mdi-food"
         title="Point Of Sell"
         value="pos"
         to="/pos"
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-food"
+        prepend-icon="mdi-order-alphabetical-ascending"
         title="Stock manager"
         value="product"
         to="/product"
@@ -45,6 +45,31 @@ const rail = ref(true);
         title="User"
         value="user"
         to="/user"
+      ></v-list-item>
+
+
+      <v-list-item
+        prepend-icon="mdi-file-document-edit"
+        title="Order Menagement"
+        value="order"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account-plus"
+        title="Customer Menagement"
+        value="customer"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account-group"
+        title="Employee Menagement"
+        value="employee"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account-edit"
+        title="User Menagement"
+        value="user"
       ></v-list-item>
     </v-list>
   </v-navigation-drawer>

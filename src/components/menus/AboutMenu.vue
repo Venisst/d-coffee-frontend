@@ -43,6 +43,36 @@ const rail = ref(true);
         title="Users"
         value="users"
       ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-order-alphabetical-ascending"
+        title="Stock Menagement"
+        value="stock"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-file-document-edit"
+        title="Order Menagement"
+        value="order"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account-plus"
+        title="Customer Menagement"
+        value="customer"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account-group"
+        title="Employee Menagement"
+        value="employee"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account-edit"
+        title="User Menagement"
+        value="user"
+      ></v-list-item>
     </v-list>
   </v-navigation-drawer>
 </template>
