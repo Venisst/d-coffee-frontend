@@ -19,7 +19,7 @@ onMounted(async () => {
     <v-card-text>List</v-card-text>
     <v-divider></v-divider>
     <v-card class="mx-auto">
-      <v-table fixed-header>
+      <v-table fixed-header height="220px">
         <thead>
           <tr>
             <th class="text-center">Name</th>
