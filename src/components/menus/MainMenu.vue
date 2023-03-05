@@ -76,7 +76,6 @@ const rail = ref(true);
             prepend-icon="mdi-exit-to-app"
             value="logout"
             to="/login"
-            color=""
           ></v-list-item
         ></v-btn>
       </div>
