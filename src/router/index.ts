@@ -66,6 +66,20 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
+
+    {
+      path: "/customer",
+      name: "ustomer",
+
+      components: {
+        default: () => import("../views/customers/CustomerView.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
   ],
 });
 

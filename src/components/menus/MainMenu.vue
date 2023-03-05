@@ -52,18 +52,21 @@ const rail = ref(true);
         prepend-icon="mdi-file-document-edit"
         title="Order"
         value="order"
+        to="/order"
       ></v-list-item>
 
       <v-list-item
         prepend-icon="mdi-account-plus"
         title="Customer"
         value="customer"
+        to="/customer"
       ></v-list-item>
 
       <v-list-item
         prepend-icon="mdi-account-group"
-        title="Employee Menagement"
+        title="Employee"
         value="employee"
+        to="/employee"
       ></v-list-item>
     </v-list>
     <template v-slot:append>

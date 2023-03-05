@@ -3,7 +3,6 @@ export default interface Customer {
   name: string;
   tel: string;
   point: number;
-  startdate: string;
   createdAt?: Date;
   updatedAt?: Date;
   deletedAt?: Date;
