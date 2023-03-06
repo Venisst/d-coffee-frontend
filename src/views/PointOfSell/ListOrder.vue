@@ -41,32 +41,48 @@ onMounted(async () => {
 
             <td class="border-bt">
               <v-chip color="brown" text-color="white">
-                {{ item.amount }}</v-chip>
+                {{ item.amount }}</v-chip
+              >
             </td>
 
             <td class="border-bt">
-        <tbody>
-          <tr>
-            <v-btn icon="mdi-plus-box " variant="text" size="small" color="green"
-              @Click="OrderStore.addNewOrderItem(item.product!)"></v-btn>
-          </tr>
-          <tr>
-            <v-btn icon="mdi-minus-box-outline" variant="text" size="small" color="error"
-              @Click="OrderStore.RemoveOrderItem(item)"></v-btn>
-          </tr>
-        </tbody>
-        </td>
+              <tbody>
+                <tr>
+                  <v-btn
+                    icon="mdi-plus-box "
+                    variant="text"
+                    size="small"
+                    color="green"
+                    @Click="OrderStore.addNewOrderItem(item.product!)"
+                  ></v-btn>
+                </tr>
+                <tr>
+                  <v-btn
+                    icon="mdi-minus-box-outline"
+                    variant="text"
+                    size="small"
+                    color="error"
+                    @Click="OrderStore.RemoveOrderItem(item)"
+                  ></v-btn>
+                </tr>
+              </tbody>
+            </td>
 
-        <td class="border-bt">
-          <v-chip color="brown" text-color="white">{{ item.total }} THB
-          </v-chip>
-        </td>
+            <td class="border-bt">
+              <v-chip color="brown" text-color="white"
+                >{{ item.total }} THB
+              </v-chip>
+            </td>
 
-        <td class="border-bt">
-          <v-btn icon="mdi-delete-forever " class="ml-2" variant="text"
-            @Click="OrderStore.btnRemoveOrderItem(item)"></v-btn>
-        </td>
-        </tr>
+            <td class="border-bt">
+              <v-btn
+                icon="mdi-delete-forever "
+                class="ml-2"
+                variant="text"
+                @Click="OrderStore.btnRemoveOrderItem(item)"
+              ></v-btn>
+            </td>
+          </tr>
         </tbody>
       </v-table>
     </v-card>
@@ -74,18 +90,40 @@ onMounted(async () => {
 
     <v-divider></v-divider>
     <v-container style="height: 165px" class="pt-6">
-      <v-row justify="end"><v-col class="pa-0 ma-1 font-weight-medium text-h6">total</v-col><v-col cols="4"
-          class="pa-0 text-right font-weight-medium text-h6">0.00 THB</v-col></v-row>
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 font-weight-medium text-h6">total</v-col
+        ><v-col cols="4" class="pa-0 text-right font-weight-medium text-h6"
+          >0.00 THB</v-col
+        ></v-row
+      >
 
-      <v-row justify="end"><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col><v-col cols="4"
-          class="pa-0 text-right text-medium-emphasis">0.00 THB</v-col></v-row>
-      <v-row justify="end"><v-col class="pa-0 mx-1 border-bt-line text-medium-emphasis">Vat 0%</v-col><v-col cols="4"
-          class="pa-0 text-right text-medium-emphasis">0.00 THB
-        </v-col></v-row>
-      <v-row justify="end"><v-col class="pa-0 ma-1 border-bt-line text-medium-emphasis">Cash</v-col><v-col cols="4"
-          class="pa-0 text-right text-medium-emphasis">0.00 THB</v-col></v-row>
-      <v-row justify="end"><v-col class="pa-0 ma-1 border-bt-line text-medium-emphasis">Change</v-col><v-col cols="4"
-          class="pa-0 text-right text-medium-emphasis">0.00 THB</v-col></v-row>
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >0.00 THB</v-col
+        ></v-row
+      >
+      <v-row justify="end"
+        ><v-col class="pa-0 mx-1 border-bt-line text-medium-emphasis"
+          >Vat 0%</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >0.00 THB
+        </v-col></v-row
+      >
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 border-bt-line text-medium-emphasis"
+          >Cash</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >0.00 THB</v-col
+        ></v-row
+      >
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 border-bt-line text-medium-emphasis"
+          >Change</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >0.00 THB</v-col
+        ></v-row
+      >
       <!-- payment method -->
     </v-container>
     <v-divider class="ma-2"></v-divider>
@@ -97,7 +135,13 @@ onMounted(async () => {
     <v-layout class="overflow-visible mt-1" style="height: 70px">
       <v-container>
         <v-row>
-          <v-col class="text-center"><v-btn pill outlined class="btn-payment" style="height: 44px; width: 110px">
+          <v-col class="text-center"
+            ><v-btn
+              pill
+              outlined
+              class="btn-payment"
+              style="height: 44px; width: 110px"
+            >
               <div class="btn-top">
                 <v-icon icon="mdi-cash" size="x-large"></v-icon>
               </div>
@@ -109,7 +153,12 @@ onMounted(async () => {
             </v-btn>
           </v-col>
           <v-col class="text-center">
-            <v-btn pill outlined class="btn-payment" style="height: 44px; width: 110px">
+            <v-btn
+              pill
+              outlined
+              class="btn-payment"
+              style="height: 44px; width: 110px"
+            >
               <div class="btn-top">
                 <v-icon icon="mdi-credit-card" size="x-large"></v-icon>
               </div>
@@ -121,7 +170,12 @@ onMounted(async () => {
             </v-btn>
           </v-col>
           <v-col class="text-center">
-            <v-btn pill outlined class="btn-payment" style="height: 44px; width: 110px">
+            <v-btn
+              pill
+              outlined
+              class="btn-payment"
+              style="height: 44px; width: 110px"
+            >
               <div class="btn-top">
                 <v-icon icon="mdi-qrcode" size="x-large"></v-icon>
               </div>
@@ -136,7 +190,12 @@ onMounted(async () => {
       </v-container>
     </v-layout>
 
-    <v-btn color="brown-darken-1 mt-3" height="50" width="100%" @Click="OrderStore.dialog = true">
+    <v-btn
+      color="brown-darken-1 mt-3"
+      height="50"
+      width="100%"
+      @Click="OrderStore.dialog = true"
+    >
       <strong>Print Bill</strong>
     </v-btn>
   </v-navigation-drawer>
