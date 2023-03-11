@@ -10,12 +10,12 @@ export const useCustomerStore = defineStore("Customer", () => {
   const messageStore = useMessageStore();
   const dialog = ref(false);
   const customers = ref<Customer[]>([]);
-  const editedCustomer = ref<Customer>({ name: "", tel: "", point: 0, age: 0 });
+  const editedCustomer = ref<Customer>({ name: "", tel: "" });
 
   watch(dialog, (newDialog, oldDialog) => {
     console.log(newDialog);
     if (!newDialog) {
-      editedCustomer.value = { name: "", tel: "", point: 0, age: 0 };
+      editedCustomer.value = { name: "", tel: "" };
     }
   });
   async function getCustomers() {

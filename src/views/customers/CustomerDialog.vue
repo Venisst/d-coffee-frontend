@@ -44,21 +44,6 @@ async function save() {
                   ]"
                 ></v-text-field>
               </v-col>
-
-              <v-col cols="12">
-                <v-text-field
-                  label="Point*"
-                  v-model="customerStore.editedCustomer.point"
-                ></v-text-field>
-              </v-col>
-
-              <v-col cols="12">
-                <v-text-field
-                  label="Age*"
-                  v-model="customerStore.editedCustomer.age"
-                  :rules="[(v) => !!v || 'Item is required']"
-                ></v-text-field>
-              </v-col>
             </v-row>
           </v-container>
         </v-form>

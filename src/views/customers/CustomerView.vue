@@ -17,8 +17,7 @@ onMounted(async () => {
         <th>ID</th>
         <th>Name</th>
         <th>Tel</th>
-        <th>Point</th>
-        <th>Age</th>
+
         <th>Operations</th>
       </tr>
     </thead>
@@ -27,8 +26,6 @@ onMounted(async () => {
         <td>{{ item.id }}</td>
         <td>{{ item.name }}</td>
         <td>{{ item.tel }}</td>
-        <td>{{ item.point }}</td>
-        <td>{{ item.age }}</td>
 
         <td>
           <v-btn
