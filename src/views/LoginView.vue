@@ -38,11 +38,12 @@ const reset = () => {
               max-width="280"
               class="justify-center mx-auto"
             ></v-img>
+            <h5 class="textp" style="padding-left: 90px">*୨୧ ┈┈┈┈┈┈┈┈┈┈┈┈ ୨୧*</h5>
             <h3 class="textslogan1" style="padding-left: 50px">
               Awake your dreams with a cup of
             </h3>
             <br />
-            <h3 class="textslogan2" style="padding-left: 190px">"coffee"</h3>
+            <h3 class="textslogan2" style="padding-left: 190px">'coffee'</h3>
           </v-col>
 
           <v-col>
@@ -84,8 +85,24 @@ const reset = () => {
               </v-form>
             </v-card-text>
             <v-card-actions class="justify-center">
-              <v-btn variant="tonal" color="#492106" class="textbt" @click="login" height="50" width="150">Login</v-btn>
-              <v-btn variant="tonal" color="error" class="textbt" @click="reset" height="50" width="150">Clear</v-btn>
+              <v-btn
+                variant="tonal"
+                color="#492106"
+                class="textbt"
+                @click="login"
+                height="50"
+                width="150"
+                >Login</v-btn
+              >
+              <v-btn
+                variant="tonal"
+                color="error"
+                class="textbt"
+                @click="reset"
+                height="50"
+                width="150"
+                >Clear</v-btn
+              >
             </v-card-actions>
           </v-col>
         </v-row>

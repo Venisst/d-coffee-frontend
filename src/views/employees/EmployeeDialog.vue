@@ -20,7 +20,7 @@ async function save() {
       <v-card-text>
         <v-form ref="form">
           <v-container>
-            <v-row>             
+            <v-row>
               <v-col cols="12">
                 <v-text-field
                   label="Name*"
@@ -32,7 +32,7 @@ async function save() {
                   ]"
                 ></v-text-field>
               </v-col>
-               <v-col cols="12">
+              <v-col cols="12">
                 <v-text-field
                   label="E-Mail*"
                   required
