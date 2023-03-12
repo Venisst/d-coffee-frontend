@@ -1,78 +1,78 @@
 import { ref, computed, watch } from "vue";
 import { defineStore } from "pinia";
-import type User from "@/types/User";
-import userService from "@/services/user";
+import type Employee from "@/types/Employee";
+import employeeService from "@/services/employee";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
 
-export const useUserStore = defineStore("User", () => {
+export const useEmployeeStore = defineStore("Employee", () => {
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   const dialog = ref(false);
-  const users = ref<User[]>([]);
-  const editedUser = ref<User>({ name: "", email: "", password: "" });
+  const employees = ref<Employee[]>([]);
+  const editedEmployee = ref<Employee>({ name: "",  age: "", tel: "", gender: ""});
 
   watch(dialog, (newDialog, oldDialog) => {
     console.log(newDialog);
     if (!newDialog) {
-      editedUser.value = { name: "", email: "", password: "" };
+      editedEmployee.value = { name: "",  age: "", tel: "", gender: ""};
     }
   });
-  async function getUsers() {
+  async function getEmployee() {
     loadingStore.isLoading = true;
     try {
-      const res = await userService.getUsers();
-      users.value = res.data;
+      const res = await employeeService.getEmployees();
+      employees.value = res.data;
     } catch (e) {
       console.log(e);
-      messageStore.showError("ไม่สามารถดึงข้อมูล User ได้");
+      messageStore.showError("ไม่สามารถดึงข้อมูล Employee ได้");
     }
     loadingStore.isLoading = false;
   }
 
-  async function saveUser() {
+  async function saveEmployee() {
     loadingStore.isLoading = true;
     try {
-      if (editedUser.value.id) {
-        const res = await userService.updateUser(
-          editedUser.value.id,
-          editedUser.value
+      if (editedEmployee.value.id) {
+        const res = await employeeService.updateEmployee(
+          editedEmployee.value.id,
+          editedEmployee.value
         );
       } else {
-        const res = await userService.saveUser(editedUser.value);
+        const res = await employeeService.saveEmployee(editedEmployee.value);
       }
 
       dialog.value = false;
-      await getUsers();
+      await getEmployee();
     } catch (e) {
-      messageStore.showError("ไม่สามารถบันทึก User ได้");
+      messageStore.showError("ไม่สามารถบันทึก Employee ได้");
       console.log(e);
     }
     loadingStore.isLoading = false;
   }
 
-  async function deleteUser(id: number) {
+  async function deleteEmployee(id: number) {
     loadingStore.isLoading = true;
     try {
-      const res = await userService.deleteUser(id);
-      await getUsers();
+      const res = await employeeService.deleteEmployee(id);
+      await getEmployee();
     } catch (e) {
       console.log(e);
-      messageStore.showError("ไม่สามารถลบ User ได้");
+      messageStore.showError("ไม่สามารถลบ Employee ได้");
     }
     loadingStore.isLoading = false;
   }
-  function editUser(user: User) {
-    editedUser.value = JSON.parse(JSON.stringify(user));
+  function editEmployee(employee: Employee) {
+    editedEmployee.value = JSON.parse(JSON.stringify(employee));
     dialog.value = true;
   }
   return {
-    users,
-    getUsers,
+    employees,
+    getEmployee,
     dialog,
-    editedUser,
-    saveUser,
-    editUser,
-    deleteUser,
+    editedEmployee,
+    saveEmployee,
+    editEmployee,
+    deleteEmployee,
   };
 });

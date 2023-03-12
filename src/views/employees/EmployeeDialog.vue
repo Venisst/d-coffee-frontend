@@ -21,6 +21,7 @@ async function save() {
         <v-form ref="form">
           <v-container>
             <v-row>
+
               <v-col cols="12">
                 <v-text-field
                   label="Name*"
@@ -32,9 +33,10 @@ async function save() {
                   ]"
                 ></v-text-field>
               </v-col>
+
               <v-col cols="12">
                 <v-text-field
-                  label="E-Mail*"
+                  label="Phone Number*"
                   required
                   v-model="userStore.editedUser.email"
                   :rules="[
@@ -45,6 +47,7 @@ async function save() {
                   ]"
                 ></v-text-field>
               </v-col>
+
               <v-col cols="12">
                 <v-text-field
                   label="Password*"

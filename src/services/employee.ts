@@ -1,19 +1,19 @@
-import type User from "@/types/User";
+import type Employee from "@/types/Employee";
 import http from "./axios";
-function getUsers() {
-  return http.get("/users");
+function getEmployees() {
+  return http.get("/employees");
 }
 
-function saveUser(user: User) {
-  return http.post("/users", user);
+function saveEmployee(employee: Employee) {
+  return http.post("/employees", employee);
 }
 
-function updateUser(id: number, user: User) {
-  return http.patch(`/users/${id}`, user);
+function updateEmployee(id: number, employee: Employee) {
+  return http.patch(`/employees/${id}`, employee);
 }
 
-function deleteUser(id: number) {
-  return http.delete(`/users/${id}`);
+function deleteEmployee(id: number) {
+  return http.delete(`/employees/${id}`);
 }
 
-export default { getUsers, saveUser, updateUser, deleteUser };
+export default { getEmployees, saveEmployee, updateEmployee, deleteEmployee };
