@@ -4,8 +4,14 @@ function getProducts() {
   return http.get("/products");
 }
 
-function saveProduct(product: Product) {
-  return http.post("/products", product);
+function saveProduct(product: Product & { files: File[] }) {
+  const formData = new FormData();
+  formData.append("name", product.name);
+  formData.append("price", `${product.price}`);
+  formData.append("file", product.files[0]); //ดูจากpostman
+  return http.post("/products", formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
 }
 
 function updateProduct(id: number, product: Product) {

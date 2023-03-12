@@ -2,7 +2,7 @@ export default interface Product {
   id?: number;
   name: string;
   price: number;
-  image: string;
+  image?: string;
   createdAt?: Date;
   updatedAt?: Date;
   deletedAt?: Date;
