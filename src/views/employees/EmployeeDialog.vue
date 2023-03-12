@@ -21,7 +21,6 @@ async function save() {
         <v-form ref="form">
           <v-container>
             <v-row>
-
               <v-col cols="12">
                 <div>Name</div>
                 <v-text-field
@@ -59,10 +58,14 @@ async function save() {
               </v-col>
               <v-col cols="12">
                 <div>Gender</div>
-                <v-combobox
-                  v-model="employeeStore.editedEmployee.gender"
-                  label="Default"
-                ></v-combobox>
+                <v-text-field
+                  required
+                  v-model="employeeStore.editedEmployee.tel"
+                  :rules="[
+                    (v) => !!v || 'Item is required',
+                    (v) => v.length >= 4 || 'Length must more than 4',
+                  ]"
+                ></v-text-field>
               </v-col>
             </v-row>
           </v-container>
