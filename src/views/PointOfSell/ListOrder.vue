@@ -7,10 +7,10 @@ import { ref, onMounted } from "vue";
 const value = ref(0);
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
-const UserStore = useUserStore();
+//const UserStore = useUserStore();
 onMounted(async () => {
   await productStore.getProducts();
-  await UserStore.getUsers();
+  //await UserStore.getUsers();
 });
 </script>
 
