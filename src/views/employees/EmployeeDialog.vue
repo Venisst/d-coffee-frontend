@@ -60,7 +60,7 @@ async function save() {
                 <div>Gender</div>
                 <v-text-field
                   required
-                  v-model="employeeStore.editedEmployee.tel"
+                  v-model="employeeStore.editedEmployee.gender"
                   :rules="[
                     (v) => !!v || 'Item is required',
                     (v) => v.length >= 4 || 'Length must more than 4',
