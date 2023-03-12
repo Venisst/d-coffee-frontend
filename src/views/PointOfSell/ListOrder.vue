@@ -3,7 +3,9 @@ import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
 import { useUserStore } from "@/stores/user";
 import { ref, onMounted } from "vue";
-
+const amout = ref(0);
+const total = ref(0);
+const discount = ref(0);
 const value = ref(0);
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
@@ -88,129 +90,120 @@ onMounted(async () => {
     </v-card>
     <v-container></v-container>
 
-    <v-divider></v-divider>
     <v-container style="height: 165px" class="pt-6">
       <v-row justify="end"
-        ><v-col class="pa-0 ma-1 font-weight-medium text-h6">total</v-col
-        ><v-col cols="4" class="pa-0 text-right font-weight-medium text-h6"
-          >0.00 THB</v-col
+        ><v-col class="pa-0 ma-1 font-weight-medium">Amout</v-col
+        ><v-col cols="4" class="pa-0 text-right font-weight-medium"
+          >THB</v-col
+        ></v-row
+      >
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 text-medium-emphasis">{{ amout }}</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
+          total
+        }}</v-col></v-row
+      >
+
+      <v-divider class="ma-5 border-opacity-25"></v-divider>
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 font-weight-medium">Member</v-col></v-row
+      >
+
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 text-medium-emphasis">Name:</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >Jennie Kim</v-col
         ></v-row
       >
 
       <v-row justify="end"
         ><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
+          discount
+        }}</v-col></v-row
+      >
+      <v-divider class="ma-5 border-opacity-25"></v-divider>
+      <v-row>
+        <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
+        <v-col cols="4" class="pa-0 text-right font-weight-medium"
           >0.00 THB</v-col
-        ></v-row
-      >
-      <v-row justify="end"
-        ><v-col class="pa-0 mx-1 border-bt-line text-medium-emphasis"
-          >Vat 0%</v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >0.00 THB
-        </v-col></v-row
-      >
-      <v-row justify="end"
-        ><v-col class="pa-0 ma-1 border-bt-line text-medium-emphasis"
-          >Cash</v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+        >
+      </v-row>
+
+      <v-row>
+        <v-col class="pa-0 ma-1 text-medium-emphasis">Cash</v-col>
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
           >0.00 THB</v-col
-        ></v-row
-      >
-      <v-row justify="end"
-        ><v-col class="pa-0 ma-1 border-bt-line text-medium-emphasis"
-          >Change</v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+        >
+      </v-row>
+
+      <v-row>
+        <v-col class="pa-0 ma-1 text-medium-emphasis">Change</v-col>
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
           >0.00 THB</v-col
-        ></v-row
-      >
+        >
+      </v-row>
+
       <!-- payment method -->
+      <div
+        class="d-flex justify-space-around align-center flex-column flex-sm-row fill-height"
+      >
+        <v-btn
+          pill
+          outlined
+          class="btn-payment"
+          color="brown-darken-1"
+          style="height: 44px; width: 110px"
+        >
+          <div class="btn-top">
+            <v-icon icon="mdi-cash" size="x-large"></v-icon>
+          </div>
+          <div>
+            <v-card-text class="text-center mt-2">
+              <strong>Cash</strong>
+            </v-card-text>
+          </div>
+        </v-btn>
+
+        <v-btn
+          pill
+          outlined
+          class="btn-payment"
+          color="brown-darken-1"
+          style="height: 44px; width: 110px"
+        >
+          <div class="btn-top">
+            <v-icon icon="mdi-credit-card" size="x-large"></v-icon>
+          </div>
+          <div>
+            <v-card-text class="text-center mt-2">
+              <strong>Credit Card</strong>
+            </v-card-text>
+          </div>
+        </v-btn>
+
+        <v-btn
+          pill
+          outlined
+          class="btn-payment"
+          color="brown-darken-1"
+          style="height: 44px; width: 110px"
+        >
+          <div class="btn-top">
+            <v-icon icon="mdi-qrcode" size="x-large"></v-icon>
+          </div>
+          <div>
+            <v-card-text class="text-center mt-2">
+              <strong>QRcode</strong>
+            </v-card-text>
+          </div>
+        </v-btn>
+      </div>
     </v-container>
-    <v-divider class="ma-2"></v-divider>
-
-    <v-chip class="ma-1" variant="elevated" color="brown-darken-1" size="large">
-      Payment Method
-    </v-chip>
-
-    <v-layout class="overflow-visible mt-1" style="height: 70px">
-      <v-container>
-        <v-row>
-          <v-col class="text-center"
-            ><v-btn
-              pill
-              outlined
-              class="btn-payment"
-              style="height: 44px; width: 110px"
-            >
-              <div class="btn-top">
-                <v-icon icon="mdi-cash" size="x-large"></v-icon>
-              </div>
-              <div>
-                <v-card-text class="text-center mt-2">
-                  <strong>Cash</strong>
-                </v-card-text>
-              </div>
-            </v-btn>
-          </v-col>
-          <v-col class="text-center">
-            <v-btn
-              pill
-              outlined
-              class="btn-payment"
-              style="height: 44px; width: 110px"
-            >
-              <div class="btn-top">
-                <v-icon icon="mdi-credit-card" size="x-large"></v-icon>
-              </div>
-              <div>
-                <v-card-text class="text-center mt-2">
-                  <strong>Credit Card</strong>
-                </v-card-text>
-              </div>
-            </v-btn>
-          </v-col>
-          <v-col class="text-center">
-            <v-btn
-              pill
-              outlined
-              class="btn-payment"
-              style="height: 44px; width: 110px"
-            >
-              <div class="btn-top">
-                <v-icon icon="mdi-qrcode" size="x-large"></v-icon>
-              </div>
-              <div>
-                <v-card-text class="text-center mt-2">
-                  <strong>QRcode</strong>
-                </v-card-text>
-              </div>
-            </v-btn>
-          </v-col>
-        </v-row>
-      </v-container>
-    </v-layout>
-
-    <v-btn
-      color="brown-darken-1 mt-3"
-      height="50"
-      width="100%"
-      @Click="OrderStore.dialog = true"
-    >
-      <strong>Print Bill</strong>
-    </v-btn>
   </v-navigation-drawer>
 </template>
 
 <style scoped>
-btn-payment {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-}
-
 .btn-top {
   position: absolute;
   top: 0;
