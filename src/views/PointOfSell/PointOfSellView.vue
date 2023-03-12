@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
+import { useCategoryStore } from "@/stores/category";
 import { useUserStore } from "@/stores/user";
 import { onMounted } from "vue";
 import { ref } from "vue";
@@ -9,11 +10,13 @@ import ListOrder from "./ListOrder.vue";
 const tab = ref(null);
 
 const productStore = useProductStore();
+const categoryStore = useCategoryStore();
 const OrderStore = useOrderStore();
 //const UserStore = useUserStore();
 onMounted(async () => {
-  await productStore.getProducts();
-  //await UserStore.getUsers();
+  await categoryStore.getCategories();
+  await productStore.getProductsByCategory(productStore.category);
+  //await UserStore.getUsers();\
 });
 </script>
 
@@ -30,10 +33,8 @@ onMounted(async () => {
     <v-row>
       <v-col>
         <v-card
-          ><v-tabs v-model="tab" bg-color="brown-darken-2" grow>
-            <v-tab :value="1"><h3>Drinks</h3></v-tab>
-            <v-tab :value="2"><h3>Foods</h3></v-tab>
-            <v-tab :value="3"><h3>Bakery</h3></v-tab>
+          ><v-tabs v-model="productStore.category" bg-color="brown-darken-2" grow>
+            <v-tab v-for="item of categoryStore.categories" :value="item.id" :key="item.id"><h3>{{item.name}}</h3></v-tab>
           </v-tabs></v-card
         >
       </v-col>

@@ -3,6 +3,7 @@ export default interface Product {
   name: string;
   price: number;
   image?: string;
+  categoryId: number;
   createdAt?: Date;
   updatedAt?: Date;
   deletedAt?: Date;
