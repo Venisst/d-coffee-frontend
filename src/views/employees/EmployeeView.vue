@@ -30,7 +30,9 @@ onMounted(async () => {
 
       <v-col>
         <div>
-          <v-btn @click="employeeStore.dialog = true" color="green">Add New</v-btn>
+          <v-btn @click="employeeStore.dialog = true" color="green"
+            >Add New</v-btn
+          >
         </div>
       </v-col>
     </v-row>
