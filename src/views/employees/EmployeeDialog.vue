@@ -1,18 +1,18 @@
 <script lang="ts" setup>
-import { useUserStore } from "@/stores/user";
+import { useEmployeeStore } from "@/stores/employee";
 import { ref } from "vue";
 import type { VForm } from "vuetify/components";
 const form = ref<VForm | null>(null);
-const userStore = useUserStore();
+const employeeStore = useEmployeeStore();
 async function save() {
   const { valid } = await form.value!.validate();
   if (valid) {
-    await userStore.saveUser();
+    await employeeStore.saveEmployee();
   }
 }
 </script>
 <template>
-  <v-dialog v-model="userStore.dialog" persistent width="1024">
+  <v-dialog v-model="employeeStore.dialog" persistent width="1024">
     <v-card>
       <v-card-title>
         <span class="text-h5">Employee</span>
@@ -21,12 +21,11 @@ async function save() {
         <v-form ref="form">
           <v-container>
             <v-row>
-
               <v-col cols="12">
+                <div>Name</div>
                 <v-text-field
-                  label="Name*"
                   required
-                  v-model="userStore.editedUser.name"
+                  v-model="employeeStore.editedEmployee.name"
                   :rules="[
                     (v) => !!v || 'Item is required',
                     (v) => v.length >= 3 || 'Length must more than 3',
@@ -35,31 +34,36 @@ async function save() {
               </v-col>
 
               <v-col cols="12">
+                <div>Age</div>
                 <v-text-field
-                  label="Phone Number*"
                   required
-                  v-model="userStore.editedUser.email"
+                  v-model="employeeStore.editedEmployee.age"
                   :rules="[
                     (v) => !!v || 'Item is required',
-                    (v) =>
-                      /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(v) ||
-                      'Email is not valid!!',
+                    (v) => v.length >= 1 || 'Length must more than 1',
                   ]"
                 ></v-text-field>
               </v-col>
 
               <v-col cols="12">
+                <div>Tel.</div>
                 <v-text-field
-                  label="Password*"
-                  type="password"
                   required
-                  v-model="userStore.editedUser.password"
+                  v-model="employeeStore.editedEmployee.tel"
                   :rules="[
                     (v) => !!v || 'Item is required',
-                    (v) =>
-                      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(
-                        v
-                      ) || 'Password is not valid!!',
+                    (v) => v.length == 10 || 'Tel. must contain 10 digits',
+                  ]"
+                ></v-text-field>
+              </v-col>
+              <v-col cols="12">
+                <div>Gender</div>
+                <v-text-field
+                  required
+                  v-model="employeeStore.editedEmployee.tel"
+                  :rules="[
+                    (v) => !!v || 'Item is required',
+                    (v) => v.length >= 4 || 'Length must more than 4',
                   ]"
                 ></v-text-field>
               </v-col>
@@ -73,7 +77,7 @@ async function save() {
         <v-btn
           color="blue-darken-1"
           variant="text"
-          @click="userStore.dialog = false"
+          @click="employeeStore.dialog = false"
         >
           Close
         </v-btn>
@@ -82,3 +86,4 @@ async function save() {
     </v-card>
   </v-dialog>
 </template>
+
