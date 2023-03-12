@@ -21,7 +21,6 @@ async function save() {
         <v-form ref="form">
           <v-container>
             <v-row>
-
               <v-col cols="12">
                 <div>Name</div>
                 <v-text-field
@@ -83,4 +82,3 @@ async function save() {
     </v-card>
   </v-dialog>
 </template>
-

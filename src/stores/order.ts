@@ -10,6 +10,9 @@ export const useOrderStore = defineStore("Order", () => {
   const dialog = ref(false);
   const member = ref();
   const model = ref(false);
+  const orderList = ref<{ product: Product; amount: number; sum: number }[]>(
+    []
+  );
 
   watch(dialog, (newDialog) => {
     if (!newDialog) {
@@ -73,6 +76,22 @@ export const useOrderStore = defineStore("Order", () => {
     dialog.value = false;
   }
 
+  const sumAmount = computed(() => {
+    let sum = 0;
+    for (let i = 0; i < orderList.value.length; i++) {
+      sum = sum + orderList.value[i].amount;
+    }
+    return sum;
+  });
+
+  const sumPrice = computed(() => {
+    let sum = 0;
+    for (let i = 0; i < orderList.value.length; i++) {
+      sum = sum + orderList.value[i].sum;
+    }
+    return sum;
+  });
+
   return {
     OrderItem,
     addNewOrderItem,
@@ -83,5 +102,8 @@ export const useOrderStore = defineStore("Order", () => {
     dialog,
     member,
     model,
+    sumPrice,
+    sumAmount,
+    orderList,
   };
 });
