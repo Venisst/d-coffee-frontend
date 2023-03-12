@@ -4,15 +4,18 @@ import type Product from "@/types/Product";
 import productService from "@/services/product";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
+import category from "@/services/category";
 
 export const useProductStore = defineStore("Product", () => {
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   const dialog = ref(false);
   const products = ref<Product[]>([]);
+  const category = ref(1);
   const editedProduct = ref<Product & { files: File[] }>({
     name: "",
     price: 0,
+    categoryId: 1,
     image: "search-empty.png",
     files: [],
   });
@@ -23,11 +26,27 @@ export const useProductStore = defineStore("Product", () => {
       editedProduct.value = {
         name: "",
         price: 0,
+        categoryId: 1,
         image: "search-empty.png",
         files: [],
       };
     }
   });
+  watch(category, async (newCategory, oldCategory) => {
+    await getProductsByCategory(newCategory);
+  })
+  async function getProductsByCategory(category: number) {
+    //เป็นการ get product จากตัวserver
+    loadingStore.isLoading = true;
+    try {
+      const res = await productService.getProductsByCategory(category);
+      products.value = res.data;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล Product ได้");
+    }
+    loadingStore.isLoading = false;
+  }
   async function getProducts() {
     //เป็นการ get product จากตัวserver
     loadingStore.isLoading = true;
@@ -86,5 +105,7 @@ export const useProductStore = defineStore("Product", () => {
     saveProduct,
     editProduct,
     deleteProduct,
+    category,
+    getProductsByCategory,
   };
 });
