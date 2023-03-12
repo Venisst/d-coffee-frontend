@@ -38,7 +38,9 @@ const reset = () => {
               max-width="280"
               class="justify-center mx-auto"
             ></v-img>
-            <h5 class="textp" style="padding-left: 90px">*୨୧ ┈┈┈┈┈┈┈┈┈┈┈┈ ୨୧*</h5>
+            <h5 class="textp" style="padding-left: 90px">
+              *୨୧ ┈┈┈┈┈┈┈┈┈┈┈┈ ୨୧*
+            </h5>
             <h3 class="textslogan1" style="padding-left: 50px">
               Awake your dreams with a cup of
             </h3>

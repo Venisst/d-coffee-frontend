@@ -10,12 +10,17 @@ export const useEmployeeStore = defineStore("Employee", () => {
   const messageStore = useMessageStore();
   const dialog = ref(false);
   const employees = ref<Employee[]>([]);
-  const editedEmployee = ref<Employee>({ name: "",  age: "", tel: "", gender: ""});
+  const editedEmployee = ref<Employee>({
+    name: "",
+    age: "",
+    tel: "",
+    gender: "",
+  });
 
   watch(dialog, (newDialog, oldDialog) => {
     console.log(newDialog);
     if (!newDialog) {
-      editedEmployee.value = { name: "",  age: "", tel: "", gender: ""};
+      editedEmployee.value = { name: "", age: "", tel: "", gender: "" };
     }
   });
   async function getEmployee() {
