@@ -98,7 +98,7 @@ onMounted(async () => {
         ></v-row
       >
       <v-row justify="end"
-        ><v-col class="pa-0 ma-1 text-medium-emphasis">{{ amout }}</v-col
+        ><v-col class="pa-0 ma-1 text-medium-emphasis">{{}}</v-col
         ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
           total
         }}</v-col></v-row
