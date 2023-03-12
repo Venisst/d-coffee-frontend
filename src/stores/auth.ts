@@ -10,6 +10,13 @@ export const useAuthStore = defineStore("auth", () => {
   const messageStore = useMessageStore();
   const authName = ref("");
 
+  const getUser = () => {
+    const userString = localStorage.getItem("user");
+    if (!userString) return null;
+    const user = JSON.parse(userString ?? "");
+    console.log(user);
+  };
+
   const isLogin = () => {
     const user = localStorage.getItem("user");
     if (user) {
@@ -29,6 +36,7 @@ export const useAuthStore = defineStore("auth", () => {
     }
     loadingStore.isLoading = false;
   };
+
   const logout = () => {
     // authName.value = "";
     localStorage.removeItem("user");
@@ -36,5 +44,5 @@ export const useAuthStore = defineStore("auth", () => {
     router.replace("/login");
   };
 
-  return { login, logout, isLogin };
+  return { login, logout, isLogin, getUser };
 });

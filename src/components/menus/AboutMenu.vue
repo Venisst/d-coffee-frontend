@@ -57,13 +57,6 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-file-document-edit"
-        title="Order"
-        value="order"
-        to="/order"
-      ></v-list-item>
-
-      <v-list-item
         prepend-icon="mdi-account-plus"
         title="Customer"
         value="customer"

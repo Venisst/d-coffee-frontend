@@ -3,8 +3,8 @@ import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
 import { useUserStore } from "@/stores/user";
 import { ref, onMounted } from "vue";
-const amout = ref(0);
-const total = ref(0);
+// const amout = ref(0);
+// const total = ref(0);
 const discount = ref(0);
 const value = ref(0);
 const productStore = useProductStore();
@@ -93,15 +93,23 @@ onMounted(async () => {
     <v-container style="height: 165px" class="pt-6">
       <v-row justify="end"
         ><v-col class="pa-0 ma-1 font-weight-medium">Amout</v-col
-        ><v-col cols="4" class="pa-0 text-right font-weight-medium"
-          >THB</v-col
+        ><v-col cols="4" class="pa-0 text-right font-weight-medium">
+          THB</v-col
         ></v-row
       >
       <v-row justify="end"
+<<<<<<< HEAD
         ><v-col class="pa-0 ma-1 text-medium-emphasis">{{}}</v-col
         ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
           total
         }}</v-col></v-row
+=======
+        ><v-col class="pa-0 ma-1 text-medium-emphasis"
+          >{{ OrderStore.sumAmount }} </v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">
+          {{ OrderStore.sumPrice }}</v-col
+        ></v-row
+>>>>>>> 34cb3c2c7f73c6cc727ea6e3145d53ff8530780c
       >
 
       <v-divider class="ma-5 border-opacity-25"></v-divider>
