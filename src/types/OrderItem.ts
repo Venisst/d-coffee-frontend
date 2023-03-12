@@ -9,6 +9,7 @@ export default interface OrderItem {
   name?: string;
   price?: number;
   amount: number;
+  sum?: number;
   total?: number;
   order?: Order;
 

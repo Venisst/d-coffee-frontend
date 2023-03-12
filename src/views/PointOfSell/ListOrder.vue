@@ -13,6 +13,7 @@ const OrderStore = useOrderStore();
 onMounted(async () => {
   await productStore.getProducts();
   //await UserStore.getUsers();
+  console.log(OrderStore.sumPrice);
 });
 </script>
 
@@ -91,19 +92,19 @@ onMounted(async () => {
     <v-container></v-container>
 
     <v-container style="height: 165px" class="pt-6">
-      <v-row justify="end"
-        ><v-col class="pa-0 ma-1 font-weight-medium">Amout</v-col
-        ><v-col cols="4" class="pa-0 text-right font-weight-medium">
-          THB</v-col
-        ></v-row
-      >
-      <v-row justify="end"
-        ><v-col class="pa-0 ma-1 text-medium-emphasis"
-          >{{ OrderStore.sumAmount }} </v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">
-          {{ OrderStore.sumPrice }}</v-col
-        ></v-row
-      >
+      <v-row justify="end">
+        <v-col class="pa-0 ma-1 font-weight-medium">Amout</v-col>
+        <v-col cols="4" class="pa-0 text-right font-weight-medium">THB</v-col>
+      </v-row>
+      <v-row justify="end">
+        <v-col class="pa-0 ma-1 text-medium-emphasis">
+          {{ OrderStore.sumAmount }}
+        </v-col>
+
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis">
+          {{ OrderStore.sumPrice }}
+        </v-col>
+      </v-row>
 
       <v-divider class="ma-5 border-opacity-25"></v-divider>
       <v-row justify="end"
@@ -127,7 +128,7 @@ onMounted(async () => {
       <v-row>
         <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
         <v-col cols="4" class="pa-0 text-right font-weight-medium"
-          >0.00 THB</v-col
+          >{{ OrderStore.sumPrice }}.00 THB</v-col
         >
       </v-row>
 
