@@ -4,7 +4,6 @@ import type { VForm } from "vuetify/components";
 import { useAuthStore } from "@/stores/auth";
 const authStore = useAuthStore();
 
-
 const loginName = ref("");
 const password = ref("");
 const valid = ref(true);
@@ -22,7 +21,9 @@ const reset = () => {
 
 <template>
   <v-app>
-    <v-img src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png">
+    <v-img
+      src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
+    >
       <v-main style="padding-top: 70px">
         <v-card
           height="550"
@@ -63,17 +64,27 @@ const reset = () => {
                 <p class="textp">Email</p>
                 <v-form ref="form" v-model="valid">
                   <v-text-field
+                    density="compact"
+                    label="Email"
+                    single-line
+                    hide-details
                     v-model="loginName"
                     :rules="[
                       (v) => !!v || 'Email is required',
                       (v) =>
-                        /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(v) ||
-                        'Email is not valid!!',
+                        /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(
+                          v
+                        ) || 'Email is not valid!!',
                     ]"
                     required
                   ></v-text-field>
+                  <br />
                   <p class="textp">Password</p>
                   <v-text-field
+                    density="compact"
+                    label="Email"
+                    single-line
+                    hide-details
                     type="password"
                     v-model="password"
                     :rules="[
