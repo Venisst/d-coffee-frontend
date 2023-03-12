@@ -11,7 +11,43 @@ onMounted(async () => {
 </script>
 <template>
   <ProductDialog></ProductDialog>
-  <v-btn @click="productStore.dialog = true" color="green">Add New</v-btn>
+  <v-container>
+    <v-row class="justify-center align-center">
+      <v-col class="ma-2 ml-16 mt-5">
+        <div style="width: 250px">
+          <v-select
+            density="compact"
+            label="Category"
+            :items="['Drinks', 'Foods', 'Bakerys']"
+            variant="solo"
+          ></v-select>
+        </div>
+      </v-col>
+      <v-col>
+        <div style="width: 450px">
+          <v-text-field
+            density="compact"
+            variant="solo"
+            label="Search"
+            append-inner-icon="mdi-magnify"
+            single-line
+            hide-details
+          ></v-text-field>
+        </div>
+      </v-col>
+
+      <v-col>
+        <div>
+          <v-btn @click="productStore.dialog = true" color="green"
+            >Add New</v-btn
+          >
+        </div>
+      </v-col>
+    </v-row>
+  </v-container>
+
+  <v-card-text> </v-card-text>
+
   <v-table>
     <thead>
       <tr>
