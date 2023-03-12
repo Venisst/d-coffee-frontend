@@ -72,11 +72,13 @@ onMounted(async () => {
           <td>{{ item.price }}</td>
           <td>
             <v-btn
+              color="green-darken-1"
               class="mr-5"
               @click="productStore.editProduct(item)"
-              color="secondary"
               >Edit</v-btn
-            ><v-btn @click="productStore.deleteProduct(item.id!)" color="error"
+            ><v-btn
+              @click="productStore.deleteProduct(item.id!)"
+              color="red-darken-2"
               >Delete</v-btn
             >
           </td>
