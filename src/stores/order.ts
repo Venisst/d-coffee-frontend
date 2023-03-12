@@ -4,15 +4,28 @@ import type OrderItem from "@/types/OrderItem";
 import type Product from "@/types/Product";
 import type Order from "@/types/Order";
 import OrderService from "@/services/order";
+import { useLoadingStore } from "./loading";
+import { useMessageStore } from "./message";
+import { useAuthStore } from "./auth";
+
 export const useOrderStore = defineStore("Order", () => {
   const OrderItem = ref<OrderItem[]>([]);
   const OrderView = ref<OrderItem[]>([]);
+  const loadingStore = useLoadingStore();
+  const messageStore = useMessageStore();
+  const authStore = useAuthStore();
   const dialog = ref(false);
   const member = ref();
   const model = ref(false);
   const orderList = ref<{ product: Product; amount: number; sum: number }[]>(
     []
   );
+  const getUser = () => {
+    const userString = localStorage.getItem("user");
+    if (!userString) return null;
+    const user = JSON.parse(userString ?? "");
+    console.log(user);
+  };
 
   watch(dialog, (newDialog) => {
     if (!newDialog) {
@@ -92,6 +105,31 @@ export const useOrderStore = defineStore("Order", () => {
     return sum;
   });
 
+  async function openOrder() {
+    loadingStore.isLoading = true;
+    const user: { id: number } = authStore.getUser();
+
+    loadingStore.isLoading = true;
+    const orderItem = orderList.value.map(
+      (item) =>
+        <{ productId: number; amount: number }>{
+          productId: item.product.id,
+          amount: item.amount,
+        }
+    );
+    const order = { userId: user.id, orderItem: orderItem };
+    try {
+      const res = await OrderService.saveOrder(order);
+
+      dialog.value = false;
+      await getOrders();
+    } catch (e) {
+      messageStore.showError("ไม่สามารถบันทึก Order ได้");
+      console.log(e);
+    }
+    loadingStore.isLoading = false;
+  }
+
   return {
     OrderItem,
     addNewOrderItem,
@@ -105,5 +143,9 @@ export const useOrderStore = defineStore("Order", () => {
     sumPrice,
     sumAmount,
     orderList,
+    getUser,
   };
 });
+function getOrders() {
+  throw new Error("Function not implemented.");
+}

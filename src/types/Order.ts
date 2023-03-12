@@ -2,6 +2,14 @@ import type Customer from "./Customer";
 import type OrderItem from "./OrderItem";
 
 export default interface Order {
-  userId: number;
-  orderItems: OrderItem[];
+  id?: number;
+  amount?: number;
+  total?: number;
+  customer?: Customer;
+  createdDate?: Date;
+  updatedDate?: Date;
+  deletedDate?: Date;
+
+  userId?: number;
+  orderItems?: OrderItem[];
 }
