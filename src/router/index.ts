@@ -7,7 +7,7 @@ const router = createRouter({
   routes: [
     {
       path: "/",
-      name: "home",
+      name: "Dashbord",
       components: {
         default: () => import("@/views/DashBoardVue.vue"),
         menu: () => import("@/components/menus/MainMenu.vue"),

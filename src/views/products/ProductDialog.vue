@@ -29,24 +29,42 @@ onMounted(async () => {
           <v-container>
             <v-row>
               <v-col cols="12">
-                <v-text-field label="Name*" required v-model="productStore.editedProduct.name" :rules="[
-                  (v) => !!v || 'Item is required',
-                  (v) => v.length >= 3 || 'Length must more than 3',
-                ]"></v-text-field>
+                <v-text-field
+                  label="Name*"
+                  required
+                  v-model="productStore.editedProduct.name"
+                  :rules="[
+                    (v) => !!v || 'Item is required',
+                    (v) => v.length >= 3 || 'Length must more than 3',
+                  ]"
+                ></v-text-field>
               </v-col>
               <v-col cols="12">
-                <v-text-field label="Price*" required v-model.number="productStore.editedProduct.price"
-                  :rules="[(v) => !!v || 'Item is required']"></v-text-field>
+                <v-text-field
+                  label="Price*"
+                  required
+                  v-model.number="productStore.editedProduct.price"
+                  :rules="[(v) => !!v || 'Item is required']"
+                ></v-text-field>
               </v-col>
 
               <v-col cols="12">
-                <v-select v-model="productStore.editedProduct.categoryId" :items="categoryStore.categories"
-                  item-title="name" item-value="id" label="Select" single-line></v-select>
+                <v-select
+                  v-model="productStore.editedProduct.categoryId"
+                  :items="categoryStore.categories"
+                  item-title="name"
+                  item-value="id"
+                  label="Select"
+                  single-line
+                ></v-select>
               </v-col>
 
               <v-col cols="12">
-                <v-file-input v-model="productStore.editedProduct.files" accept="image/*"
-                  label="Image Input"></v-file-input>
+                <v-file-input
+                  v-model="productStore.editedProduct.files"
+                  accept="image/*"
+                  label="Image Input"
+                ></v-file-input>
               </v-col>
             </v-row>
           </v-container>
@@ -55,7 +73,11 @@ onMounted(async () => {
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
-        <v-btn color="blue-darken-1" variant="text" @click="productStore.dialog = false">
+        <v-btn
+          color="blue-darken-1"
+          variant="text"
+          @click="productStore.dialog = false"
+        >
           Close
         </v-btn>
         <v-btn color="blue-darken-1" variant="text" @click="save"> Save </v-btn>
