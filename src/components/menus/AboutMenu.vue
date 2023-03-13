@@ -29,7 +29,7 @@ const rail = ref(true);
 
     <v-list density="compact" nav>
       <v-list-item
-        prepend-icon="mdi-archive-check-outline"
+        prepend-icon="mdi-home-city"
         title="Dashbord"
         value="dashbord"
         to="/"
@@ -43,7 +43,7 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-archive-check-outline"
+        prepend-icon="mdi-archive-check"
         title="Stock manager"
         value="product"
         to="/product"

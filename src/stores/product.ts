@@ -34,7 +34,7 @@ export const useProductStore = defineStore("Product", () => {
   });
   watch(category, async (newCategory, oldCategory) => {
     await getProductsByCategory(newCategory);
-  })
+  });
   async function getProductsByCategory(category: number) {
     //เป็นการ get product จากตัวserver
     loadingStore.isLoading = true;
