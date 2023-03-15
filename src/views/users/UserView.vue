@@ -15,9 +15,15 @@ onMounted(async () => {
   <v-table>
     <thead>
       <tr>
+        <th>No.</th>
         <th>ID</th>
         <th>Name</th>
+        <th>Role</th>
         <th>Email</th>
+        <th>Check-in</th>
+        <th>Check-out</th>
+
+
         <th>Operations</th>
       </tr>
     </thead>
