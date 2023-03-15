@@ -201,7 +201,22 @@ onMounted(async () => {
           </div>
         </v-btn>
       </div>
+      <v-btn
+        pill
+        outlined
+        color="green"
+        style="height: 55px; width: 100%"
+        @Click="OrderStore.openOrder()"
+      >
+        <div class="btn-top"></div>
+        <div>
+          <v-card-text class="text-center mt-2">
+            <strong>summit</strong>
+          </v-card-text>
+        </div>
+      </v-btn>
     </v-container>
+    <div></div>
   </v-navigation-drawer>
 </template>
 

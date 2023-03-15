@@ -81,9 +81,9 @@ export const useOrderStore = defineStore("Order", () => {
     OrderItem.value.splice(index, 1);
     OrderView.value.splice(index, 1);
   }
+
   async function submitOrder(Id?: number) {
     const Order = ref<Order>({ userId: Id!, orderItems: OrderItem.value });
-    const res = await OrderService.saveOrder(Order.value);
 
     OrderView.value = [];
     OrderItem.value = [];
@@ -107,30 +107,31 @@ export const useOrderStore = defineStore("Order", () => {
     return sum;
   });
 
-  // async function openOrder() {
-  //   loadingStore.isLoading = true;
-  //   const user: { id: number } = authStore.getUser();
+  async function openOrder() {
+    console.log(openOrder);
+    loadingStore.isLoading = true;
+    const user: { id: number } = authStore.getUser();
 
-  //   loadingStore.isLoading = true;
-  //   const orderItem = orderList.value.map(
-  //     (item) =>
-  //       <{ productId: number; amount: number }>{
-  //         productId: item.product.id,
-  //         amount: item.amount,
-  //       }
-  //   );
-  //   const order = { userId: user.id, orderItem: orderItem };
-  //   try {
-  //     const res = await OrderService.saveOrder(order);
+    loadingStore.isLoading = true;
+    const orderItem = orderList.value.map(
+      (item) =>
+        <{ productId: number; amount: number }>{
+          productId: item.product.id,
+          amount: item.amount,
+        }
+    );
+    const order = { userId: user.id, orderItem: orderItem };
+    try {
+      const res = await OrderService.saveOrder(order);
 
-  //     dialog.value = false;
-  //     await getOrders();
-  //   } catch (e) {
-  //     messageStore.showError("ไม่สามารถบันทึก Order ได้");
-  //     console.log(e);
-  //   }
-  //   loadingStore.isLoading = false;
-  // }
+      dialog.value = false;
+      await getOrders();
+    } catch (e) {
+      messageStore.showError("ไม่สามารถบันทึก Order ได้");
+      console.log(e);
+    }
+    loadingStore.isLoading = false;
+  }
 
   return {
     OrderItem,
@@ -146,6 +147,7 @@ export const useOrderStore = defineStore("Order", () => {
     sumAmount,
     orderList,
     getUser,
+    openOrder,
   };
 });
 function getOrders() {
