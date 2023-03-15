@@ -10,12 +10,12 @@ export const useCategoryStore = defineStore("Category", () => {
   const messageStore = useMessageStore();
   const dialog = ref(false);
   const categories = ref<Category[]>([]);
-  const editedCategory = ref<Category>({ name: ""});
+  const editedCategory = ref<Category>({ name: "" });
 
   watch(dialog, (newDialog, oldDialog) => {
     console.log(newDialog);
     if (!newDialog) {
-      editedCategory.value = { name: ""};
+      editedCategory.value = { name: "" };
     }
   });
   async function getCategories() {
@@ -63,7 +63,7 @@ export const useCategoryStore = defineStore("Category", () => {
     loadingStore.isLoading = false;
   }
 
-  function editCategory(category : Category) {
+  function editCategory(category: Category) {
     editedCategory.value = JSON.parse(JSON.stringify(category));
     dialog.value = true;
   }
@@ -76,6 +76,5 @@ export const useCategoryStore = defineStore("Category", () => {
     saveCategory,
     editCategory,
     deleteCategory,
-    
   };
 });

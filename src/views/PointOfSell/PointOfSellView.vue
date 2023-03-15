@@ -33,8 +33,17 @@ onMounted(async () => {
     <v-row>
       <v-col>
         <v-card
-          ><v-tabs v-model="productStore.category" bg-color="brown-darken-2" grow>
-            <v-tab v-for="item of categoryStore.categories" :value="item.id" :key="item.id"><h3>{{item.name}}</h3></v-tab>
+          ><v-tabs
+            v-model="productStore.category"
+            bg-color="brown-darken-2"
+            grow
+          >
+            <v-tab
+              v-for="item of categoryStore.categories"
+              :value="item.id"
+              :key="item.id"
+              ><h3>{{ item.name }}</h3></v-tab
+            >
           </v-tabs></v-card
         >
       </v-col>

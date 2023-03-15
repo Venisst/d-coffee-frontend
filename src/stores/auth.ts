@@ -10,11 +10,19 @@ export const useAuthStore = defineStore("auth", () => {
   const messageStore = useMessageStore();
   const authName = ref("");
 
+  // const getUser = () => {
+  //   const userString = localStorage.getItem("user");
+  //   if (!userString) return null;
+  //   const user = JSON.parse(userString ?? "");
+  //   console.log(user);
+  // };
+
   const getUser = () => {
+    console.log(getUser);
     const userString = localStorage.getItem("user");
     if (!userString) return null;
-    const user = JSON.parse(userString ?? "");
-    console.log(user);
+    const user = JSON.parse(userString);
+    return user;
   };
 
   const isLogin = () => {

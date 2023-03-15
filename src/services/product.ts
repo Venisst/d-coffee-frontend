@@ -13,7 +13,7 @@ function saveProduct(product: Product & { files: File[] }) {
   formData.append("name", product.name);
   formData.append("price", `${product.price}`);
   formData.append("file", product.files[0]); //ดูจากpostman
-  formData.append("categoryId",  `${product.categoryId}`);
+  formData.append("categoryId", `${product.categoryId}`);
   return http.post("/products", formData, {
     headers: { "Content-Type": "multipart/form-data" },
   });
@@ -27,4 +27,10 @@ function deleteProduct(id: number) {
   return http.delete(`/products/${id}`);
 }
 
-export default { getProducts, saveProduct, updateProduct, deleteProduct ,getProductsByCategory};
+export default {
+  getProducts,
+  saveProduct,
+  updateProduct,
+  deleteProduct,
+  getProductsByCategory,
+};

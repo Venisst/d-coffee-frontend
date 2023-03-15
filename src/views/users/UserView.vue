@@ -11,13 +11,19 @@ onMounted(async () => {
 </script>
 <template>
   <UserDialog></UserDialog>
-  <v-btn @click="userStore.dialog = true" color="green">Add New</v-btn>
+  <v-btn @click="userStore.dialog = true">Add New</v-btn>
   <v-table>
     <thead>
       <tr>
+        <th>No.</th>
         <th>ID</th>
         <th>Name</th>
+        <th>Role</th>
         <th>Email</th>
+        <th>Check-in</th>
+        <th>Check-out</th>
+
+
         <th>Operations</th>
       </tr>
     </thead>
@@ -27,14 +33,8 @@ onMounted(async () => {
         <td>{{ item.name }}</td>
         <td>{{ item.email }}</td>
         <td>
-          <v-btn
-            class="mr-5"
-            @click="userStore.editUser(item)"
-            color="secondary"
-            >Edit</v-btn
-          ><v-btn @click="userStore.deleteUser(item.id!)" color="error"
-            >Delete</v-btn
-          >
+          <v-btn class="mr-5" @click="userStore.editUser(item)">Edit</v-btn
+          ><v-btn @click="userStore.deleteUser(item.id!)">Delete</v-btn>
         </td>
       </tr>
     </tbody>

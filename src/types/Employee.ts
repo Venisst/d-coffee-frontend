@@ -1,7 +1,7 @@
 export default interface Employee {
   id?: number;
   name: string;
-  age: string;
+  age: number;
   tel: string;
   gender: string;
   createdAt?: Date;

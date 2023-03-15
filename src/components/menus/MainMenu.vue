@@ -35,7 +35,7 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-archive-check-outline"
+        prepend-icon="mdi-archive-check"
         title="Stock manager"
         value="product"
         to="/product"
