@@ -1,3 +1,8 @@
+<script setup lang="ts">
+    const userString = localStorage.getItem("user");
+    const emailString = localStorage.getItem("email");
+</script>
+
 <template>
   <v-app-bar :elevation="3">
     <v-img
@@ -14,8 +19,8 @@
     <div>
       <v-list-item
         prepend-avatar="https://randomuser.me/api/portraits/women/85.jpg"
-        title="Sandra Adams"
-        subtitle="sandra_a88@gmailcom"
+        :title="`${userString}`"
+        :subtitle="`${emailString}`"
       ></v-list-item>
     </div>
   </v-app-bar>
