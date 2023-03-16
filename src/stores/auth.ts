@@ -39,6 +39,7 @@ export const useAuthStore = defineStore("auth", () => {
       const res = await auth.login(username, password);
       console.log(res);
       localStorage.setItem("user", JSON.stringify(res.data.User));
+      localStorage.setItem("name", res.data.User.name);
       localStorage.setItem("email", res.data.User.email);
       localStorage.setItem("token", res.data.access_token);
       router.push("/");
