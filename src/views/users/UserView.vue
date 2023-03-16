@@ -23,7 +23,6 @@ onMounted(async () => {
         <th>Check-in</th>
         <th>Check-out</th>
 
-
         <th>Operations</th>
       </tr>
     </thead>
