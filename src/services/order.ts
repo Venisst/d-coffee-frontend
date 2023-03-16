@@ -5,7 +5,7 @@ function getOrder() {
   return http.get("/orders");
 }
 function saveOrder(Order: {
-  orderItem: { productId: number; amount: number }[];
+  orderItems: { productId: number; amount: number }[];
   userId: number;
 }) {
   return http.post("/orders", Order);

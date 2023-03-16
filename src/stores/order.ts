@@ -109,19 +109,21 @@ export const useOrderStore = defineStore("Order", () => {
   });
 
   async function openOrder() {
-    console.log(openOrder);
     loadingStore.isLoading = true;
-    const user: { id: number } = authStore.getUser();
-
+    console.log("open order");
+    const user: { id: number; email: string } = authStore.getUser();
+    console.log("get user");
     loadingStore.isLoading = true;
-    const orderItem = orderList.value.map(
+    const orderItems = OrderView.value.map(
       (item) =>
         <{ productId: number; amount: number }>{
-          productId: item.product.id,
+          productId: item.productId,
           amount: item.amount,
         }
     );
-    const order = { userId: user.id, orderItem: orderItem };
+
+    const order = { userId: user.id, orderItems: orderItems };
+    console.log(order);
     try {
       const res = await OrderService.saveOrder(order);
 
