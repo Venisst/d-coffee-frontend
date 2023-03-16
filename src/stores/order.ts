@@ -38,20 +38,21 @@ export const useOrderStore = defineStore("Order", () => {
       (orderItems) => orderItems.productId === item.id
     );
     console.log(index);
+
     if (index === -1) {
-      OrderView.value.push({
+      const newOrderItem = { productId: item.id!, amount: 1 };
+      OrderItem.value.push(newOrderItem);
+
+      const newOrderView = {
         productId: item.id!,
         product: item,
         price: item.price,
         amount: 1,
         total: item.price,
-      });
-      //
-      OrderItem.value.push({ productId: item.id!, amount: 1 });
+      };
+      OrderView.value.push(newOrderView);
     } else {
-      console.log(OrderItem);
       OrderItem.value[index].amount++;
-      //
       OrderView.value[index].amount++;
       OrderView.value[index].total =
         OrderView.value[index].amount * OrderView.value[index].price!;
