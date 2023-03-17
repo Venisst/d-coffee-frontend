@@ -15,7 +15,6 @@ onMounted(async () => {
   <v-table>
     <thead>
       <tr>
-        <th>No.</th>
         <th>ID</th>
         <th>Name</th>
         <th>Role</th>
@@ -31,9 +30,11 @@ onMounted(async () => {
       <tr v-for="item of userStore.users" :key="item.id">
         <td>{{ item.id }}</td>
         <td>{{ item.name }}</td>
+        <td>{{ item.role }}</td>
         <td>{{ item.email }}</td>
-        <td>
-          <v-btn class="mr-5" @click="userStore.editUser(item)">Edit</v-btn
+        <td>{{ item.createdAt }}</td>
+        <td>{{ item.updatedAt }}</td>
+          <td><v-btn class="mr-5" @click="userStore.editUser(item)">Edit</v-btn
           ><v-btn @click="userStore.deleteUser(item.id!)">Delete</v-btn>
         </td>
       </tr>
