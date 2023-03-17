@@ -72,7 +72,12 @@ const rail = ref(true);
     </v-list>
     <template v-slot:append>
       <div class="pa-2">
-        <v-btn color="error" block prepend-icon="mdi-logout"></v-btn>
+        <v-btn
+          color="error"
+          block
+          prepend-icon="mdi-logout"
+          to="/login"
+        ></v-btn>
       </div>
     </template>
   </v-navigation-drawer>
