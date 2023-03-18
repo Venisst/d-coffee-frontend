@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LoginView from "@/views/LoginView.vue";
 import { ref } from "vue";
 
 const drawer = ref(true);
@@ -28,17 +29,24 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-food"
+        prepend-icon="mdi-cash-register"
         title="Point Of Sell"
         value="pos"
         to="/pos"
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-archive-check"
-        title="Stock manager"
+        prepend-icon="mdi-food"
+        title="Product"
         value="product"
         to="/product"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-basket-outline"
+        title="Material"
+        value="material"
+        to="/material"
       ></v-list-item>
 
       <v-list-item
@@ -61,10 +69,32 @@ const rail = ref(true);
         value="employee"
         to="/employee"
       ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-clipboard-list"
+        title="Stock"
+        value="stock"
+        to="/stock"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-storefront"
+        title="Store"
+        value="store"
+        to="/store"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-timer-check"
+        title="CheckIn-CheckOut"
+        value="cio"
+        to="/cio"
+      ></v-list-item>
     </v-list>
     <template v-slot:append>
       <div class="pa-2">
-        <v-btn color="error" block prepend-icon="mdi-logout"></v-btn>
+        <v-btn color="error" block prepend-icon="mdi-logout" to="/login">
+        </v-btn>
       </div>
     </template>
   </v-navigation-drawer>

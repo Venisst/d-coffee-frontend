@@ -10,18 +10,10 @@ export const useAuthStore = defineStore("auth", () => {
   const messageStore = useMessageStore();
   const authName = ref("");
 
-  // const getUser = () => {
-  //   const userString = localStorage.getItem("user");
-  //   if (!userString) return null;
-  //   const user = JSON.parse(userString ?? "");
-  //   console.log(user);
-  // };
-
   const getUser = () => {
-    console.log(getUser);
     const userString = localStorage.getItem("user");
     if (!userString) return null;
-    const user = JSON.parse(userString);
+    const user = JSON.parse(userString ?? "");
     return user;
   };
 
@@ -39,7 +31,8 @@ export const useAuthStore = defineStore("auth", () => {
       const res = await auth.login(username, password);
       console.log(res);
       localStorage.setItem("user", JSON.stringify(res.data.User));
-      localStorage.setItem("email", res.data.User.email);
+      localStorage.setItem("name", res.data.User.name);
+      localStorage.setItem("role", res.data.User.role);
       localStorage.setItem("token", res.data.access_token);
       router.push("/");
     } catch (e) {
