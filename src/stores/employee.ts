@@ -11,16 +11,27 @@ export const useEmployeeStore = defineStore("Employee", () => {
   const dialog = ref(false);
   const employees = ref<Employee[]>([]);
   const editedEmployee = ref<Employee>({
+    id: "",
     name: "",
-    age: "",
+    address: "",
     tel: "",
-    gender: "",
+    email: "",
+    position: "",
+    wage: 0,
   });
 
   watch(dialog, (newDialog, oldDialog) => {
     console.log(newDialog);
     if (!newDialog) {
-      editedEmployee.value = { name: "", age: "", tel: "", gender: "" };
+      editedEmployee.value = {
+        id: "",
+        name: "",
+        address: "",
+        tel: "",
+        email: "",
+        position: "",
+        wage: 0,
+      };
     }
   });
   async function getEmployee() {
@@ -38,9 +49,9 @@ export const useEmployeeStore = defineStore("Employee", () => {
   async function saveEmployee() {
     loadingStore.isLoading = true;
     try {
-      if (editedEmployee.value.id) {
+      if (editedEmployee.value.no) {
         const res = await employeeService.updateEmployee(
-          editedEmployee.value.id,
+          editedEmployee.value.no,
           editedEmployee.value
         );
       } else {

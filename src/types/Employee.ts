@@ -1,9 +1,12 @@
 export default interface Employee {
-  id?: number;
+  no?: number;
+  id: string;
   name: string;
-  age: number;
+  address: string;
   tel: string;
-  gender: string;
+  email: string;
+  position: string;
+  wage: number;
   createdAt?: Date;
   updatedAt?: Date;
   deletedAt?: Date;
