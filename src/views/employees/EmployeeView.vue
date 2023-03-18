@@ -47,7 +47,7 @@ onMounted(async () => {
         <th>Tel.</th>
         <th>Email</th>
         <th>Position</th>
-        <th>Wage</th>
+        <th>age</th>
         <th>Operations</th>
       </tr>
     </thead>

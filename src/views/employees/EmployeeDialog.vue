@@ -34,13 +34,13 @@ async function save() {
               </v-col>
 
               <v-col cols="12">
-                <div>Age</div>
+                <div>Address.</div>
                 <v-text-field
                   required
-                  v-model="employeeStore.editedEmployee.age"
+                  v-model="employeeStore.editedEmployee.address"
                   :rules="[
                     (v) => !!v || 'Item is required',
-                    (v) => v.length >= 1 || 'Length must more than 1',
+                    (v) => v.length == 10 || 'Tel. must contain 10 digits',
                   ]"
                 ></v-text-field>
               </v-col>
@@ -56,15 +56,37 @@ async function save() {
                   ]"
                 ></v-text-field>
               </v-col>
+
               <v-col cols="12">
-                <div>Gender</div>
+                <div>Email.</div>
                 <v-text-field
                   required
-                  v-model="employeeStore.editedEmployee.gender"
+                  v-model="employeeStore.editedEmployee.email"
+                  :rules="[
+                    (v) => !!v || 'Item is required',
+                    (v) => v.length >= 1 || 'Length must more than 1',
+                  ]"
+                ></v-text-field>
+              </v-col>
+
+              <v-col cols="12">
+                <div>Position.</div>
+                <v-text-field
+                  required
+                  v-model="employeeStore.editedEmployee.position"
                   :rules="[
                     (v) => !!v || 'Item is required',
                     (v) => v.length >= 4 || 'Length must more than 4',
                   ]"
+                ></v-text-field>
+              </v-col>
+
+              <v-col cols="12">
+                <div>Age.</div>
+                <v-text-field
+                  required
+                  v-model="employeeStore.editedEmployee.age"
+                  :rules="[(v) => !!v || 'Item is required']"
                 ></v-text-field>
               </v-col>
             </v-row>
