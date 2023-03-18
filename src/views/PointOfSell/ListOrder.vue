@@ -44,75 +44,120 @@ onMounted(async () => {
 
             <td class="border-bt">
               <v-chip color="brown" text-color="white">
-                {{ item.amount }}</v-chip>
+                {{ item.amount }}</v-chip
+              >
             </td>
 
             <td class="border-bt">
-        <tbody>
-          <tr>
-            <v-btn icon="mdi-plus-box " variant="text" size="small" color="green"
-              @Click="OrderStore.addNewOrderItem(item.product!)"></v-btn>
-          </tr>
-          <tr>
-            <v-btn icon="mdi-minus-box-outline" variant="text" size="small" color="error"
-              @Click="OrderStore.RemoveOrderItem(item)"></v-btn>
-          </tr>
-        </tbody>
-        </td>
+              <tbody>
+                <tr>
+                  <v-btn
+                    icon="mdi-plus-box "
+                    variant="text"
+                    size="small"
+                    color="green"
+                    @Click="OrderStore.addNewOrderItem(item.product!)"
+                  ></v-btn>
+                </tr>
+                <tr>
+                  <v-btn
+                    icon="mdi-minus-box-outline"
+                    variant="text"
+                    size="small"
+                    color="error"
+                    @Click="OrderStore.RemoveOrderItem(item)"
+                  ></v-btn>
+                </tr>
+              </tbody>
+            </td>
 
-        <td class="border-bt">
-          <v-chip color="brown" text-color="white">{{ item.total }} THB
-          </v-chip>
-        </td>
+            <td class="border-bt">
+              <v-chip color="brown" text-color="white"
+                >{{ item.total }} THB
+              </v-chip>
+            </td>
 
-        <td class="border-bt">
-          <v-btn icon="mdi-delete-forever " class="ml-2" variant="text"
-            @Click="OrderStore.btnRemoveOrderItem(item)"></v-btn>
-        </td>
-        </tr>
+            <td class="border-bt">
+              <v-btn
+                icon="mdi-delete-forever "
+                class="ml-2"
+                variant="text"
+                @Click="OrderStore.btnRemoveOrderItem(item)"
+              ></v-btn>
+            </td>
+          </tr>
         </tbody>
       </v-table>
     </v-card>
     <v-container></v-container>
 
     <v-container style="height: 165px" class="pt-6">
-      <v-row justify="end"><v-col class="pa-0 ma-1 font-weight-medium">Amount</v-col><v-col cols="4"
-          class="pa-0 text-right font-weight-medium">
-          THB</v-col></v-row>
-      <v-row justify="end"><v-col class="pa-0 ma-1 text-medium-emphasis">{{ OrderStore.sumAmount }} </v-col><v-col
-          cols="4" class="pa-0 text-right text-medium-emphasis">
-          {{ OrderStore.sumPrice }}</v-col></v-row>
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 font-weight-medium">Amount</v-col
+        ><v-col cols="4" class="pa-0 text-right font-weight-medium">
+          THB</v-col
+        ></v-row
+      >
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 text-medium-emphasis"
+          >{{ OrderStore.sumAmount }} </v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">
+          {{ OrderStore.sumPrice }}</v-col
+        ></v-row
+      >
 
       <v-divider class="ma-5 border-opacity-25"></v-divider>
-      <v-row justify="end"><v-col class="pa-0 ma-1 font-weight-medium">Member</v-col></v-row>
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 font-weight-medium">Member</v-col></v-row
+      >
 
-      <v-row justify="end"><v-col class="pa-0 ma-1 text-medium-emphasis">Name:</v-col><v-col cols="4"
-          class="pa-0 text-right text-medium-emphasis">Jennie Kim</v-col></v-row>
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 text-medium-emphasis">Name:</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >Jennie Kim</v-col
+        ></v-row
+      >
 
-      <v-row justify="end"><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col><v-col cols="4"
-          class="pa-0 text-right text-medium-emphasis">{{
-            discount
-          }}</v-col></v-row>
+      <v-row justify="end"
+        ><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
+          discount
+        }}</v-col></v-row
+      >
       <v-divider class="ma-5 border-opacity-25"></v-divider>
       <v-row>
         <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
-        <v-col cols="4" class="pa-0 text-right font-weight-medium">{{ OrderStore.sumPrice }}.00 THB</v-col>
+        <v-col cols="4" class="pa-0 text-right font-weight-medium"
+          >{{ OrderStore.sumPrice }}.00 THB</v-col
+        >
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Cash</v-col>
-        <v-col cols="4" class="pa-0 text-right text-medium-emphasis">0.00 THB</v-col>
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >0.00 THB</v-col
+        >
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Change</v-col>
-        <v-col cols="4" class="pa-0 text-right text-medium-emphasis">0.00 THB</v-col>
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >0.00 THB</v-col
+        >
       </v-row>
       <v-divider class="ma-5 border-opacity-25"></v-divider>
 
       <!-- payment method -->
-      <div class="d-flex justify-space-around align-center flex-column flex-sm-row mb-5">
-        <v-btn pill outlined class="btn-payment" color="brown-darken-1" style="height: 45px; width: 110px">
+      <div
+        class="d-flex justify-space-around align-center flex-column flex-sm-row mb-5"
+      >
+        <v-btn
+          pill
+          outlined
+          class="btn-payment"
+          color="brown-darken-1"
+          style="height: 45px; width: 110px"
+        >
           <div class="btn-top">
             <v-icon icon="mdi-cash" size="x-large"></v-icon>
           </div>
@@ -123,29 +168,41 @@ onMounted(async () => {
           </div>
         </v-btn>
 
-        <v-btn pill outlined class="btn-payment" color="brown-darken-1" style="height: 45px; width: 110px">
+        <v-btn
+          pill
+          outlined
+          class="btn-payment"
+          color="brown-darken-1"
+          style="height: 45px; width: 110px"
+        >
           <div class="btn-top">
             <v-icon icon="mdi-credit-card" size="x-large"></v-icon>
           </div>
-        <div>
-          <v-card-text class="text-center mt-2">
-            <strong>Credit Card</strong>
-          </v-card-text>
-        </div>
-      </v-btn>
+          <div>
+            <v-card-text class="text-center mt-2">
+              <strong>Credit Card</strong>
+            </v-card-text>
+          </div>
+        </v-btn>
 
-      <v-btn pill outlined class="btn-payment" color="brown-darken-1" style="height: 45px; width: 110px">
-        <div class="btn-top">
-          <v-icon icon="mdi-qrcode" size="x-large"></v-icon>
-        </div>
-        <div>
-          <v-card-text class="text-center mt-2">
+        <v-btn
+          pill
+          outlined
+          class="btn-payment"
+          color="brown-darken-1"
+          style="height: 45px; width: 110px"
+        >
+          <div class="btn-top">
+            <v-icon icon="mdi-qrcode" size="x-large"></v-icon>
+          </div>
+          <div>
+            <v-card-text class="text-center mt-2">
               <strong>QRcode</strong>
             </v-card-text>
           </div>
         </v-btn>
       </div>
-      
+
       <!-- button -->
       <!-- <v-btn
           pill
@@ -161,22 +218,38 @@ onMounted(async () => {
             </v-card-text>
           </div>
         </v-btn> -->
-        <div><v-row>
+      <div>
+        <v-row>
           <v-col cols="7">
-            <v-btn rounded="lg" color="#E4C520" class="mb-3" height="40px" width="130px" block>
-                    Member
-                  </v-btn>
-                  <v-btn rounded="lg" color="#9CC89E" height="40px" width="130px" block>
-                    Register
-                  </v-btn>
+            <v-btn
+              rounded="lg"
+              color="#E4C520"
+              class="mb-3"
+              height="40px"
+              width="130px"
+              block
+            >
+              Member
+            </v-btn>
+            <v-btn
+              rounded="lg"
+              color="#9CC89E"
+              height="40px"
+              width="130px"
+              block
+            >
+              Register
+            </v-btn>
           </v-col>
           <v-col class="d-flex justify-center align-center">
-                  <v-btn icon color="error" class="mr-3" size="70"><v-icon icon="mdi-close-thick" size="45"></v-icon>
-                  </v-btn>
-                  <v-btn icon color="success" size="70"><v-icon icon="mdi-check-bold" size="45"></v-icon></v-btn>
-                </v-col>
+            <v-btn icon color="error" class="mr-3" size="70"
+              ><v-icon icon="mdi-close-thick" size="45"></v-icon>
+            </v-btn>
+            <v-btn icon color="success" size="70"
+              ><v-icon icon="mdi-check-bold" size="45"></v-icon
+            ></v-btn>
+          </v-col>
         </v-row>
-        
       </div>
     </v-container>
     <div></div>

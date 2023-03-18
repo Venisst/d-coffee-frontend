@@ -63,8 +63,8 @@ onMounted(async () => {
         <tr v-for="item of productStore.products" :key="item.id">
           <td>{{ item.id }}</td>
           <td>
-            <v-img  
-              :src="`http://localhost:3000/products/image/${item.image}`" 
+            <v-img
+              :src="`http://localhost:3000/products/image/${item.image}`"
             ></v-img>
             <!-- เรียกตัวservice -->
           </td>
