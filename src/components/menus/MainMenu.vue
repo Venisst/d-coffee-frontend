@@ -62,6 +62,13 @@ const rail = ref(true);
         value="employee"
         to="/employee"
       ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-clipboard-list"
+        title="Stock"
+        value="stock"
+        to="/stock"
+      ></v-list-item>
     </v-list>
     <template v-slot:append>
       <div class="pa-2">
