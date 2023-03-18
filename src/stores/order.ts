@@ -60,6 +60,7 @@ export const useOrderStore = defineStore("Order", () => {
   }
 
   function RemoveOrderItem(item: OrderItem) {
+    loadingStore.isLoading = true;
     const index = OrderItem.value.findIndex(
       (orderItems) => orderItems.productId === item.productId
     );

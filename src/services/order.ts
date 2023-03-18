@@ -1,6 +1,6 @@
 import type Order from "@/types/Order";
+import type OrderItem from "@/types/OrderItem";
 import http from "./axios";
-
 function getOrder() {
   return http.get("/orders");
 }
@@ -13,7 +13,7 @@ function saveOrder(Order: {
 function updateOrder(id: number, Order: Order) {
   return http.patch(`/orders/${id}`, Order);
 }
-function deleteOrder(id: number) {
-  return http.delete(`/orders/${id}`);
+function deleteOrder(item: OrderItem) {
+  return http.delete(`/orders/${item}`);
 }
 export default { getOrder, saveOrder, updateOrder, deleteOrder };
