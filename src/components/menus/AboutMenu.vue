@@ -84,6 +84,14 @@ const rail = ref(true);
         to="/stock"
       ></v-list-item>
     </v-list>
+
+    <v-list-item
+      prepend-icon="mdi-storefront"
+      title="Store"
+      value="store"
+      to="/store"
+    ></v-list-item>
+
     <template v-slot:append>
       <div class="pa-2">
         <v-btn
