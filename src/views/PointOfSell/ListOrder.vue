@@ -272,4 +272,7 @@ onMounted(async () => {
 .font {
   font-size: 14px;
 }
+.bold {
+  font-weight: 600;
+}
 </style>
