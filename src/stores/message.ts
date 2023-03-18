@@ -4,9 +4,11 @@ export enum DialogType {
   info,
   error,
   confirm,
+  success,
 }
 export const useMessageStore = defineStore("message", () => {
   const isShow = ref(false);
+  const isShows = ref(false);
   const message = ref("");
   const type = ref<DialogType>(DialogType.info);
 
@@ -14,6 +16,12 @@ export const useMessageStore = defineStore("message", () => {
     type.value = DialogType.error;
     message.value = text;
     isShow.value = true;
+  }
+
+  function showSuccess(text: string) {
+    type.value = DialogType.success;
+    message.value = text;
+    isShows.value = true;
   }
 
   function showInfo(text: string) {
@@ -27,5 +35,5 @@ export const useMessageStore = defineStore("message", () => {
     message.value = text;
     isShow.value = true;
   }
-  return { isShow, message, showError, showInfo };
+  return { isShow, message, showError, showInfo, showSuccess, isShows };
 });

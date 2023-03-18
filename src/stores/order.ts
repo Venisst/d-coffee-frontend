@@ -36,6 +36,8 @@ export const useOrderStore = defineStore("Order", () => {
 
   function clearOrder() {
     orderList.value = [];
+    OrderItem.value.splice(0, OrderItem.value.length);
+    OrderView.value.splice(0, OrderView.value.length);
   }
 
   function addNewOrderItem(item: Product) {
@@ -88,13 +90,6 @@ export const useOrderStore = defineStore("Order", () => {
     OrderView.value.splice(index, 1);
   }
 
-  // async function submitOrder(Id?: number) {
-  //   const Order = ref<Order>({ userId: Id!, orderItems: OrderItem.value });
-  //   OrderView.value = [];
-  //   OrderItem.value = [];
-  //   dialog.value = false;
-  // }
-
   const sumAmount = computed(() => {
     let sum = 0;
     for (let i = 0; i < OrderItem.value.length; i++) {
@@ -128,6 +123,7 @@ export const useOrderStore = defineStore("Order", () => {
     try {
       const res = await OrderService.saveOrder(order);
       dialog.value = false;
+      messageStore.showSuccess("บันทึก Order สำเร็จ!");
       clearOrder();
     } catch (e) {
       messageStore.showError("ไม่สามารถบันทึก Order ได้");

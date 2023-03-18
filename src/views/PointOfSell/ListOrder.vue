@@ -241,7 +241,12 @@ onMounted(async () => {
             </v-btn>
           </v-col>
           <v-col class="d-flex justify-center align-center">
-            <v-btn icon color="error" class="mr-3" size="70"
+            <v-btn
+              icon
+              color="error"
+              class="mr-3"
+              size="70"
+              @click="OrderStore.clearOrder()"
               ><v-icon icon="mdi-close-thick" size="45"></v-icon>
             </v-btn>
             <v-btn

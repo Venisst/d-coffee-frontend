@@ -14,4 +14,15 @@ const messageStore = useMessageStore();
       </v-btn>
     </template>
   </v-snackbar>
+
+  <v-snackbar v-model="messageStore.isShows" multi-line>
+    <v-icon size="32" color="green">mdi-check-bold</v-icon
+    >{{ messageStore.message }}
+
+    <template v-slot:actions>
+      <v-btn color="red" variant="text" @click="messageStore.isShows = false">
+        Close
+      </v-btn>
+    </template>
+  </v-snackbar>
 </template>
