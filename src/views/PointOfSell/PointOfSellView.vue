@@ -72,7 +72,7 @@ onMounted(async () => {
                     >
                       <v-card-item>
                         <div>
-                          <div>
+                          <div class="card-img-container">
                             <v-img
                               :src="`http://localhost:3000/products/image/${item.image}`"
                             ></v-img>
@@ -96,3 +96,17 @@ onMounted(async () => {
 
   <ListOrder />
 </template>
+
+<style>
+.card-img-container {
+  height: 315px; /* กำหนดขนาดสูงเท่ากัน */
+  width: 315px; /* กำหนดขนาดกว้างเท่ากัน */
+  margin: auto; /* กำหนดให้รูปอยู่ตรงกลาง */
+  overflow: hidden; /* กำหนดให้ภาพขยายเต็มกรอบ */
+}
+.card-img-container v-img {
+  height: 100%; /* กำหนดขนาดสูงเท่ากับความสูงของพื้นที่ */
+  width: 100%; /* กำหนดขนาดกว้างเท่ากับความกว้างของพื้นที่ */
+  object-fit: cover; /* กำหนดให้ภาพขยายเต็มกรอบและตัดทิ้งส่วนที่เกิน */
+}
+</style>
