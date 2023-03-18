@@ -29,15 +29,15 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-food"
+        prepend-icon="mdi-cash-register"
         title="Point Of Sell"
         value="pos"
         to="/pos"
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-archive-check"
-        title="Stock manager"
+        prepend-icon="mdi-food"
+        title="Product"
         value="product"
         to="/product"
       ></v-list-item>
