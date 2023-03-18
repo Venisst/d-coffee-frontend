@@ -1,29 +1,105 @@
-<script lang="ts" setup>
-import { useProductStore } from "@/stores/product";
-import { onMounted } from "vue";
-
-const productStore = useProductStore();
-
-onMounted(async () => {
-  await productStore.getProducts();
-});
-</script>
+<script lang="ts" setup></script>
 <template>
-  <ProductDialog></ProductDialog>
+  <v-container fluid>
+    <v-row>
+      <v-col cols="4">
+        <v-hover v-slot="{ isHovering, props }" close-delay="200">
+          <v-card
+            :elevation="isHovering ? 6 : 2"
+            :class="{ 'on-hover': isHovering }"
+            class="mx-auto"
+            v-bind="props"
+            color="green-lighten-4"
+            width="250px"
+            height="90px"
+          >
+            <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
+              <template v-slot:subtitle>
+                <v-icon
+                  icon="mdi-coffee-maker-check"
+                  size="30"
+                  color="green-darken-2"
+                  class="me-1 pb-1"
+                ></v-icon>
+
+                999
+              </template>
+            </v-card-item></v-card
+          >
+        </v-hover>
+      </v-col>
+
+      <v-col cols="4">
+        <v-hover v-slot="{ isHovering, props }" close-delay="200">
+          <v-card
+            :elevation="isHovering ? 6 : 2"
+            :class="{ 'on-hover': isHovering }"
+            class="mx-auto"
+            v-bind="props"
+            width="250px"
+            height="90px"
+            color="amber-lighten-4"
+          >
+            <v-card-item title="จำนวนสินค้าที่ใกล้หมด">
+              <template v-slot:subtitle>
+                <v-icon
+                  icon="mdi-alert"
+                  size="30"
+                  color="yellow-darken-2"
+                  class="me-1 pb-1"
+                ></v-icon>
+
+                999
+              </template>
+            </v-card-item></v-card
+          >
+        </v-hover></v-col
+      >
+
+      <v-col cols="4">
+        <v-hover v-slot="{ isHovering, props }" close-delay="200"
+          ><v-card
+            :elevation="isHovering ? 6 : 2"
+            :class="{ 'on-hover': isHovering }"
+            class="mx-auto"
+            v-bind="props"
+            width="250px"
+            height="90px"
+            color="red-lighten-4"
+          >
+            <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
+              <template v-slot:subtitle>
+                <v-icon
+                  icon="mdi-coffee-off"
+                  size="30"
+                  color="red-darken-4"
+                  class="me-1 pb-1"
+                ></v-icon>
+
+                999
+              </template>
+            </v-card-item></v-card
+          >
+        </v-hover>
+      </v-col>
+    </v-row>
+  </v-container>
+
   <v-container>
-    <v-row class="justify-center align-center">
-      <v-col class="ma-2 ml-16 mt-5">
+    <v-row no-gutters class="ml-15">
+      <v-col cols="2" class="ma-2 pa-2 ml-16">
         <div style="width: 250px">
           <v-select
             density="compact"
-            label="Category"
-            :items="['Drinks', 'Foods', 'Bakerys']"
+            label="Status"
+            :items="['สินค้าทั้งหมด', 'สินค้าที่ใกล้หมด', 'สินค้าที่หมดแล้ว']"
             variant="solo"
           ></v-select>
         </div>
       </v-col>
-      <v-col>
-        <div style="width: 450px">
+
+      <v-col class="ma-2 ml-lg-16 pa-2">
+        <div style="width: 500px">
           <v-text-field
             density="compact"
             variant="solo"
@@ -35,11 +111,11 @@ onMounted(async () => {
         </div>
       </v-col>
 
-      <v-col>
+      <v-col class="ma-2 pa-2">
         <div>
-          <v-btn @click="productStore.dialog = true" color="green"
-            >Add New</v-btn
-          >
+          <v-btn color="green"
+            ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon
+          ></v-btn>
         </div>
       </v-col>
     </v-row>
