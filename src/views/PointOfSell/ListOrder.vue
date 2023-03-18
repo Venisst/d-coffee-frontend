@@ -3,7 +3,7 @@ import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
 import { useUserStore } from "@/stores/user";
 import { ref, onMounted } from "vue";
-const amout = ref(0);
+const amount = ref(0);
 const total = ref(0);
 const discount = ref(0);
 const value = ref(0);
