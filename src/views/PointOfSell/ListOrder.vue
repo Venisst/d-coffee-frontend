@@ -76,7 +76,7 @@ onMounted(async () => {
     <v-container></v-container>
 
     <v-container style="height: 165px" class="pt-6">
-      <v-row justify="end"><v-col class="pa-0 ma-1 font-weight-medium">Amout</v-col><v-col cols="4"
+      <v-row justify="end"><v-col class="pa-0 ma-1 font-weight-medium">Amount</v-col><v-col cols="4"
           class="pa-0 text-right font-weight-medium">
           THB</v-col></v-row>
       <v-row justify="end"><v-col class="pa-0 ma-1 text-medium-emphasis">{{ OrderStore.sumAmount }} </v-col><v-col
