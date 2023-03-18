@@ -1,7 +1,6 @@
 <script setup lang="ts">
 const userString = localStorage.getItem("user");
 const emailString = localStorage.getItem("email");
-
 const nameString = localStorage.getItem("name");
 const roleString = localStorage.getItem("role");
 </script>
