@@ -10,12 +10,12 @@ export const useUserStore = defineStore("User", () => {
   const messageStore = useMessageStore();
   const dialog = ref(false);
   const users = ref<User[]>([]);
-  const editedUser = ref<User>({ role:"",name: "", email: "", password: "" });
+  const editedUser = ref<User>({ role: "", name: "", email: "", password: "" });
 
   watch(dialog, (newDialog, oldDialog) => {
     console.log(newDialog);
     if (!newDialog) {
-      editedUser.value = { role:"",name: "", email: "", password: "" };
+      editedUser.value = { role: "", name: "", email: "", password: "" };
     }
   });
   async function getUsers() {
@@ -76,4 +76,3 @@ export const useUserStore = defineStore("User", () => {
     deleteUser,
   };
 });
-

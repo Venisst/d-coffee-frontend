@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    const nameString = localStorage.getItem("name");
-    const emailString = localStorage.getItem("email");
+const nameString = localStorage.getItem("name");
+const emailString = localStorage.getItem("email");
 </script>
 
 <template>

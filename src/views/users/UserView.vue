@@ -22,7 +22,6 @@ onMounted(async () => {
         <th>Check-in</th>
         <th>Check-out</th>
 
-
         <th>Operations</th>
       </tr>
     </thead>
@@ -34,7 +33,8 @@ onMounted(async () => {
         <td>{{ item.email }}</td>
         <td>{{ item.createdAt }}</td>
         <td>{{ item.updatedAt }}</td>
-          <td><v-btn class="mr-5" @click="userStore.editUser(item)">Edit</v-btn
+        <td>
+          <v-btn class="mr-5" @click="userStore.editUser(item)">Edit</v-btn
           ><v-btn @click="userStore.deleteUser(item.id!)">Delete</v-btn>
         </td>
       </tr>
