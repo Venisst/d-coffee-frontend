@@ -107,19 +107,7 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
-    {
-      path: "/stock",
-      name: "stock",
 
-      components: {
-        default: () => import("../views/stocks/StockView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
-        header: () => import("@/components/headers/MainHeader.vue"),
-      },
-      meta: {
-        layout: "MainLayout",
-      },
-    },
     {
       path: "/store",
       name: "store",
