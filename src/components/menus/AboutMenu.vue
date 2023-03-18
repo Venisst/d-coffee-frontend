@@ -50,6 +50,13 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
+        prepend-icon="mdi-basket-outline"
+        title="Material"
+        value="material"
+        to="/material"
+      ></v-list-item>
+
+      <v-list-item
         prepend-icon="mdi-account"
         title="User"
         value="user"
