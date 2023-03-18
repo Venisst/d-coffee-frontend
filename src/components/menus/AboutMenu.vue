@@ -83,7 +83,6 @@ const rail = ref(true);
         value="stock"
         to="/stock"
       ></v-list-item>
-
     </v-list>
     <template v-slot:append>
       <div class="pa-2">

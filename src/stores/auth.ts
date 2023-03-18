@@ -13,7 +13,7 @@ export const useAuthStore = defineStore("auth", () => {
   const getUser = () => {
     const userString = localStorage.getItem("user");
     if (!userString) return null;
-    const user = JSON.parse(userString);
+    const user = JSON.parse(userString ?? "");
     return user;
   };
 

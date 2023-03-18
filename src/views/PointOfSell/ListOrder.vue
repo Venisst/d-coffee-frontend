@@ -20,7 +20,7 @@ onMounted(async () => {
 <template>
   <v-navigation-drawer location="right" width="450">
     <v-divider></v-divider>
-    <v-card class="mx-auto font" >
+    <v-card class="mx-auto font">
       <v-table fixed-header height="240px">
         <thead>
           <tr>
@@ -35,8 +35,8 @@ onMounted(async () => {
         <tbody>
           <tr v-for="item in OrderStore.OrderView" :key="item.productId">
             <td class="border-bt">
-              <v-card variant="text" max-width="100" width="100" >
-                <p >{{ item.product?.name }}</p>
+              <v-card variant="text" max-width="100" width="100">
+                <p>{{ item.product?.name }}</p>
                 <p style="color: gray">{{ item.product?.price }} THB</p>
               </v-card>
             </td>
@@ -89,16 +89,16 @@ onMounted(async () => {
       </v-table>
     </v-card>
     <v-container></v-container>
-    
-    <v-container style="height: 165px" class="pt-1 font" >
+
+    <v-container style="height: 165px" class="pt-1 font">
       <v-row justify="end"
         ><v-col class="pa-0 ma-1 font-weight-medium">Amount</v-col
-        ><v-col cols="4" class="pa-0 text-right font-weight-medium" >
+        ><v-col cols="4" class="pa-0 text-right font-weight-medium">
           THB</v-col
         ></v-row
       >
       <v-row justify="end"
-        ><v-col class="pa-0 ma-1 text-medium-emphasis font" 
+        ><v-col class="pa-0 ma-1 text-medium-emphasis font"
           >{{ OrderStore.sumAmount }} </v-col
         ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">
           {{ OrderStore.sumPrice }}</v-col
@@ -195,8 +195,8 @@ onMounted(async () => {
             <v-icon icon="mdi-qrcode" size="x-large"></v-icon>
           </div>
           <div>
-            <v-card-text class="text-center mt-2 font" >
-              <strong >QRcode</strong>
+            <v-card-text class="text-center mt-2 font">
+              <strong>QRcode</strong>
             </v-card-text>
           </div>
         </v-btn>
@@ -244,7 +244,11 @@ onMounted(async () => {
             <v-btn icon color="error" class="mr-3" size="70"
               ><v-icon icon="mdi-close-thick" size="45"></v-icon>
             </v-btn>
-            <v-btn icon color="success" size="70"
+            <v-btn
+              icon
+              color="success"
+              size="70"
+              @click="OrderStore.openOrder()"
               ><v-icon icon="mdi-check-bold" size="45"></v-icon
             ></v-btn>
           </v-col>
