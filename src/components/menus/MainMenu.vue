@@ -83,6 +83,13 @@ const rail = ref(true);
         value="store"
         to="/store"
       ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-timer-check"
+        title="CheckIn-CheckOut"
+        value="cio"
+        to="/cio"
+      ></v-list-item>
     </v-list>
     <template v-slot:append>
       <div class="pa-2">
