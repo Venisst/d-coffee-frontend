@@ -133,6 +133,19 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
+    {
+      path: "/cio",
+      name: "cio",
+
+      components: {
+        default: () => import("../views/check_in_outs/CioView.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
   ],
 });
 
