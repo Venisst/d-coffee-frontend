@@ -20,6 +20,7 @@ export const useOrderStore = defineStore("Order", () => {
   const orderList = ref<{ product: Product; amount: number; sum: number }[]>(
     []
   );
+
   const getUser = () => {
     const userString = localStorage.getItem("user");
     if (!userString) return null;
@@ -110,9 +111,7 @@ export const useOrderStore = defineStore("Order", () => {
 
   async function openOrder() {
     loadingStore.isLoading = true;
-    console.log("open order");
     const user: { id: number; email: string } = authStore.getUser();
-    console.log("get user");
     loadingStore.isLoading = true;
     const orderItems = OrderView.value.map(
       (item) =>
@@ -124,14 +123,16 @@ export const useOrderStore = defineStore("Order", () => {
 
     const order = { userId: user.id, orderItems: orderItems };
     console.log(order);
-    try {
-      const res = await OrderService.saveOrder(order);
+    async function getOrders() {
+      try {
+        const res = await OrderService.saveOrder(order);
 
-      dialog.value = false;
-      await getOrders();
-    } catch (e) {
-      messageStore.showError("ไม่สามารถบันทึก Order ได้");
-      console.log(e);
+        dialog.value = false;
+        await getOrders();
+      } catch (e) {
+        messageStore.showError("ไม่สามารถบันทึก Order ได้");
+        console.log(e);
+      }
     }
     loadingStore.isLoading = false;
   }

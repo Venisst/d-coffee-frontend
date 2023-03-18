@@ -21,6 +21,7 @@ export const useMessageStore = defineStore("message", () => {
     message.value = text;
     isShow.value = true;
   }
+
   function showConfirm(text: string) {
     type.value = DialogType.confirm;
     message.value = text;
