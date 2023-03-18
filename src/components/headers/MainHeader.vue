@@ -1,11 +1,9 @@
 <script setup lang="ts">
-<<<<<<< HEAD
 const userString = localStorage.getItem("user");
 const emailString = localStorage.getItem("email");
-=======
+
 const nameString = localStorage.getItem("name");
 const roleString = localStorage.getItem("role");
->>>>>>> 9b268c5e8d3873e7d898893175c123577cab52b5
 </script>
 
 <template>

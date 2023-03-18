@@ -41,7 +41,6 @@ onMounted(async () => {
   <v-table>
     <thead>
       <tr>
-        <th>No.</th>
         <th>ID</th>
         <th>Name</th>
         <th>Address</th>
@@ -53,22 +52,21 @@ onMounted(async () => {
       </tr>
     </thead>
     <tbody>
-      <tr v-for="item of employeeStore.employees" :key="item.no">
-        <td>{{ item.no }}</td>
+      <tr v-for="item of employeeStore.employees" :key="item.id">
         <td>{{ item.id }}</td>
         <td>{{ item.name }}</td>
         <td>{{ item.address }}</td>
         <td>{{ item.tel }}</td>
         <td>{{ item.email }}</td>
         <td>{{ item.position }}</td>
-        <td>{{ item.wage }}</td>
+        <td>{{ item.age }}</td>
         <td>
           <v-btn
             class="mr-5"
             @click="employeeStore.editEmployee(item)"
             color="secondary"
             >Edit</v-btn
-          ><v-btn @click="employeeStore.deleteEmployee(item.no!)" color="error"
+          ><v-btn @click="employeeStore.deleteEmployee(item.id!)" color="error"
             >Delete</v-btn
           >
         </td>
