@@ -12,10 +12,10 @@ onMounted(async () => {
   <CustomerDialog></CustomerDialog>
   <v-btn @click="custoemrStore.dialog = true" color="green">Add New</v-btn>
   <v-table>
-    <thead >
+    <thead>
       <tr>
-        <th>No.</th>
         <th>ID Customer</th>
+        <th>Name</th>
         <th>Tel</th>
 
         <th>Operations</th>

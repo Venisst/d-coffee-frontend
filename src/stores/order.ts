@@ -20,18 +20,23 @@ export const useOrderStore = defineStore("Order", () => {
   const orderList = ref<{ product: Product; amount: number; sum: number }[]>(
     []
   );
-  const getUser = () => {
-    const userString = localStorage.getItem("user");
-    if (!userString) return null;
-    const user = JSON.parse(userString ?? "");
-    console.log(user);
-  };
+
+  // const getUser = () => {
+  //   const userString = localStorage.getItem("user");
+  //   if (!userString) return null;
+  //   const user = JSON.parse(userString ?? "");
+  //   console.log(user);
+  // };
 
   watch(dialog, (newDialog) => {
     if (!newDialog) {
       model.value = false;
     }
   });
+
+  function clearOrder() {
+    orderList.value = [];
+  }
 
   function addNewOrderItem(item: Product) {
     const index = OrderItem.value.findIndex(
@@ -84,13 +89,12 @@ export const useOrderStore = defineStore("Order", () => {
     OrderView.value.splice(index, 1);
   }
 
-  async function submitOrder(Id?: number) {
-    const Order = ref<Order>({ userId: Id!, orderItems: OrderItem.value });
-
-    OrderView.value = [];
-    OrderItem.value = [];
-    dialog.value = false;
-  }
+  // async function submitOrder(Id?: number) {
+  //   const Order = ref<Order>({ userId: Id!, orderItems: OrderItem.value });
+  //   OrderView.value = [];
+  //   OrderItem.value = [];
+  //   dialog.value = false;
+  // }
 
   const sumAmount = computed(() => {
     let sum = 0;
@@ -110,24 +114,22 @@ export const useOrderStore = defineStore("Order", () => {
   });
 
   async function openOrder() {
-    console.log(openOrder);
     loadingStore.isLoading = true;
     const user: { id: number } = authStore.getUser();
-
-    loadingStore.isLoading = true;
-    const orderItem = orderList.value.map(
+    const orderItems = OrderView.value.map(
       (item) =>
         <{ productId: number; amount: number }>{
-          productId: item.product.id,
+          productId: item.productId,
           amount: item.amount,
         }
     );
-    const order = { userId: user.id, orderItem: orderItem };
+
+    const order = { userId: user.id, orderItems: orderItems };
+    console.log(order);
     try {
       const res = await OrderService.saveOrder(order);
-
       dialog.value = false;
-      await getOrders();
+      clearOrder();
     } catch (e) {
       messageStore.showError("ไม่สามารถบันทึก Order ได้");
       console.log(e);
@@ -141,15 +143,14 @@ export const useOrderStore = defineStore("Order", () => {
     btnRemoveOrderItem,
     RemoveOrderItem,
     OrderView,
-    submitOrder,
     dialog,
     member,
     model,
     sumPrice,
     sumAmount,
     orderList,
-    getUser,
     openOrder,
+    clearOrder,
   };
 });
 function getOrders() {

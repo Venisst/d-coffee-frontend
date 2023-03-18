@@ -3,7 +3,7 @@ import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
 import { useUserStore } from "@/stores/user";
 import { ref, onMounted } from "vue";
-const amout = ref(0);
+const amount = ref(0);
 const total = ref(0);
 const discount = ref(0);
 const value = ref(0);
@@ -19,9 +19,8 @@ onMounted(async () => {
 
 <template>
   <v-navigation-drawer location="right" width="450">
-    <v-card-text>List</v-card-text>
     <v-divider></v-divider>
-    <v-card class="mx-auto">
+    <v-card class="mx-auto font">
       <v-table fixed-header height="240px">
         <thead>
           <tr>
@@ -37,7 +36,7 @@ onMounted(async () => {
           <tr v-for="item in OrderStore.OrderView" :key="item.productId">
             <td class="border-bt">
               <v-card variant="text" max-width="100" width="100">
-                <p style="font-size: 20px">{{ item.product?.name }}</p>
+                <p>{{ item.product?.name }}</p>
                 <p style="color: gray">{{ item.product?.price }} THB</p>
               </v-card>
             </td>
@@ -71,7 +70,7 @@ onMounted(async () => {
               </tbody>
             </td>
 
-            <td class="border-bt">
+            <td class="border-bt font">
               <v-chip color="brown" text-color="white"
                 >{{ item.total }} THB
               </v-chip>
@@ -91,15 +90,15 @@ onMounted(async () => {
     </v-card>
     <v-container></v-container>
 
-    <v-container style="height: 165px" class="pt-6">
+    <v-container style="height: 165px" class="pt-1 font">
       <v-row justify="end"
-        ><v-col class="pa-0 ma-1 font-weight-medium">Amout</v-col
+        ><v-col class="pa-0 ma-1 font-weight-medium">Amount</v-col
         ><v-col cols="4" class="pa-0 text-right font-weight-medium">
           THB</v-col
         ></v-row
       >
       <v-row justify="end"
-        ><v-col class="pa-0 ma-1 text-medium-emphasis"
+        ><v-col class="pa-0 ma-1 text-medium-emphasis font"
           >{{ OrderStore.sumAmount }} </v-col
         ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">
           {{ OrderStore.sumPrice }}</v-col
@@ -145,17 +144,18 @@ onMounted(async () => {
           >0.00 THB</v-col
         >
       </v-row>
+      <v-divider class="ma-5 border-opacity-25"></v-divider>
 
       <!-- payment method -->
       <div
-        class="d-flex justify-space-around align-center flex-column flex-sm-row fill-height"
+        class="d-flex justify-space-around align-center flex-column flex-sm-row mb-5"
       >
         <v-btn
           pill
           outlined
           class="btn-payment"
           color="brown-darken-1"
-          style="height: 44px; width: 110px"
+          style="height: 45px; width: 110px"
         >
           <div class="btn-top">
             <v-icon icon="mdi-cash" size="x-large"></v-icon>
@@ -172,13 +172,13 @@ onMounted(async () => {
           outlined
           class="btn-payment"
           color="brown-darken-1"
-          style="height: 44px; width: 110px"
+          style="height: 45px; width: 110px"
         >
           <div class="btn-top">
             <v-icon icon="mdi-credit-card" size="x-large"></v-icon>
           </div>
           <div>
-            <v-card-text class="text-center mt-2">
+            <v-card-text class="text-center mt-2 font">
               <strong>Credit Card</strong>
             </v-card-text>
           </div>
@@ -189,32 +189,71 @@ onMounted(async () => {
           outlined
           class="btn-payment"
           color="brown-darken-1"
-          style="height: 44px; width: 110px"
+          style="height: 45px; width: 110px"
         >
           <div class="btn-top">
             <v-icon icon="mdi-qrcode" size="x-large"></v-icon>
           </div>
           <div>
-            <v-card-text class="text-center mt-2">
+            <v-card-text class="text-center mt-2 font">
               <strong>QRcode</strong>
             </v-card-text>
           </div>
         </v-btn>
       </div>
-      <v-btn
-        pill
-        outlined
-        color="green"
-        style="height: 55px; width: 100%"
-        @Click="OrderStore.openOrder()"
-      >
-        <div class="btn-top"></div>
-        <div>
-          <v-card-text class="text-center mt-2">
-            <strong>summit</strong>
-          </v-card-text>
-        </div>
-      </v-btn>
+
+      <!-- button -->
+      <!-- <v-btn
+          pill
+          outlined
+          color="green"
+          style="height: 55px; width: 100%"
+          @Click="OrderStore.openOrder()"
+        >
+          <div class="btn-top"></div>
+          <div>
+            <v-card-text class="text-center mt-2">
+              <strong>summit</strong>
+            </v-card-text>
+          </div>
+        </v-btn> -->
+      <div>
+        <v-row>
+          <v-col cols="7">
+            <v-btn
+              rounded="lg"
+              color="#E4C520"
+              class="mb-3"
+              height="40px"
+              width="130px"
+              block
+            >
+              Member
+            </v-btn>
+            <v-btn
+              rounded="lg"
+              color="#9CC89E"
+              height="40px"
+              width="130px"
+              block
+            >
+              Register
+            </v-btn>
+          </v-col>
+          <v-col class="d-flex justify-center align-center">
+            <v-btn icon color="error" class="mr-3" size="70"
+              ><v-icon icon="mdi-close-thick" size="45"></v-icon>
+            </v-btn>
+            <v-btn
+              icon
+              color="success"
+              size="70"
+              @click="OrderStore.openOrder()"
+              ><v-icon icon="mdi-check-bold" size="45"></v-icon
+            ></v-btn>
+          </v-col>
+        </v-row>
+      </div>
     </v-container>
     <div></div>
   </v-navigation-drawer>
@@ -224,5 +263,8 @@ onMounted(async () => {
 .btn-top {
   position: absolute;
   top: 0;
+}
+.font {
+  font-size: 14px;
 }
 </style>

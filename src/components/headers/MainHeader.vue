@@ -1,6 +1,6 @@
 <script setup lang="ts">
-    const userString = localStorage.getItem("user");
-    const emailString = localStorage.getItem("email");
+const nameString = localStorage.getItem("name");
+const roleString = localStorage.getItem("role");
 </script>
 
 <template>
@@ -19,8 +19,8 @@
     <div>
       <v-list-item
         prepend-avatar="https://randomuser.me/api/portraits/women/85.jpg"
-        :title="`${userString}`"
-        :subtitle="`${emailString}`"
+        :title="`${nameString}`"
+        :subtitle="`${roleString}`"
       ></v-list-item>
     </div>
   </v-app-bar>
