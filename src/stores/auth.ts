@@ -32,7 +32,7 @@ export const useAuthStore = defineStore("auth", () => {
       console.log(res);
       localStorage.setItem("user", JSON.stringify(res.data.User));
       localStorage.setItem("name", res.data.User.name);
-      localStorage.setItem("email", res.data.User.email);
+      localStorage.setItem("role", res.data.User.role);
       localStorage.setItem("token", res.data.access_token);
       router.push("/");
     } catch (e) {

@@ -83,7 +83,7 @@ const router = createRouter({
 
     {
       path: "/customer",
-      name: "ustomer",
+      name: "customer",
 
       components: {
         default: () => import("../views/customers/CustomerView.vue"),
@@ -100,6 +100,19 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/employees/EmployeeView.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
+    {
+      path: "/stock",
+      name: "stock",
+
+      components: {
+        default: () => import("../views/stocks/StockView.vue"),
         menu: () => import("@/components/menus/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
