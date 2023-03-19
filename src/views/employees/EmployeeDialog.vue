@@ -34,13 +34,12 @@ async function save() {
               </v-col>
 
               <v-col cols="12">
-                <div>Address.</div>
+                <div>Address</div>
                 <v-text-field
                   required
                   v-model="employeeStore.editedEmployee.address"
                   :rules="[
                     (v) => !!v || 'Item is required',
-                    (v) => v.length == 10 || 'Tel. must contain 10 digits',
                   ]"
                 ></v-text-field>
               </v-col>
@@ -58,7 +57,7 @@ async function save() {
               </v-col>
 
               <v-col cols="12">
-                <div>Email.</div>
+                <div>Email</div>
                 <v-text-field
                   required
                   v-model="employeeStore.editedEmployee.email"
@@ -70,22 +69,21 @@ async function save() {
               </v-col>
 
               <v-col cols="12">
-                <div>Position.</div>
-                <v-text-field
-                  required
-                  v-model="employeeStore.editedEmployee.position"
-                  :rules="[
-                    (v) => !!v || 'Item is required',
-                    (v) => v.length >= 4 || 'Length must more than 4',
-                  ]"
-                ></v-text-field>
+                <div>Position</div>
+                <v-select
+                    :items="['Manager', 'Staff']"
+                    label="Position"
+                    v-model="employeeStore.editedEmployee.position"
+                    required
+                    :rules="[(v) => !!v || 'Item is required']"
+                  ></v-select>
               </v-col>
 
               <v-col cols="12">
-                <div>Age.</div>
+                <div>Hourly wage</div>
                 <v-text-field
                   required
-                  v-model="employeeStore.editedEmployee.age"
+                  v-model="employeeStore.editedEmployee.wage"
                   :rules="[(v) => !!v || 'Item is required']"
                 ></v-text-field>
               </v-col>

@@ -12,11 +12,11 @@ export const useEmployeeStore = defineStore("Employee", () => {
   const employees = ref<Employee[]>([]);
   const editedEmployee = ref<Employee>({
     name: "",
-    age: 0,
     tel: "",
     email: "",
     address: "",
     position: "",
+    wage: 0
   });
 
   watch(dialog, (newDialog, oldDialog) => {
@@ -24,11 +24,11 @@ export const useEmployeeStore = defineStore("Employee", () => {
     if (!newDialog) {
       editedEmployee.value = {
         name: "",
-        age: 0,
         tel: "",
         email: "",
         address: "",
         position: "",
+        wage: 0
       };
     }
   });

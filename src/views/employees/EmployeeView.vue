@@ -47,7 +47,7 @@ onMounted(async () => {
         <th>Tel.</th>
         <th>Email</th>
         <th>Position</th>
-        <th>age</th>
+        <th>Hourly wage</th>
         <th>Operations</th>
       </tr>
     </thead>
@@ -59,7 +59,7 @@ onMounted(async () => {
         <td>{{ item.tel }}</td>
         <td>{{ item.email }}</td>
         <td>{{ item.position }}</td>
-        <td>{{ item.age }}</td>
+        <td>{{ item.wage }}</td>
         <td>
           <v-btn
             class="mr-5"

@@ -5,7 +5,7 @@ export default interface Employee {
   tel: string;
   email: string;
   position: string;
-  age: number;
+  wage: number;
 
   createdAt?: Date;
   updatedAt?: Date;
