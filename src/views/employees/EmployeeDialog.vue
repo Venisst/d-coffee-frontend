@@ -38,9 +38,7 @@ async function save() {
                 <v-text-field
                   required
                   v-model="employeeStore.editedEmployee.address"
-                  :rules="[
-                    (v) => !!v || 'Item is required',
-                  ]"
+                  :rules="[(v) => !!v || 'Item is required']"
                 ></v-text-field>
               </v-col>
 
@@ -71,12 +69,12 @@ async function save() {
               <v-col cols="12">
                 <div>Position</div>
                 <v-select
-                    :items="['Manager', 'Staff']"
-                    label="Position"
-                    v-model="employeeStore.editedEmployee.position"
-                    required
-                    :rules="[(v) => !!v || 'Item is required']"
-                  ></v-select>
+                  :items="['Manager', 'Staff']"
+                  label="Position"
+                  v-model="employeeStore.editedEmployee.position"
+                  required
+                  :rules="[(v) => !!v || 'Item is required']"
+                ></v-select>
               </v-col>
 
               <v-col cols="12">
@@ -86,6 +84,14 @@ async function save() {
                   v-model="employeeStore.editedEmployee.wage"
                   :rules="[(v) => !!v || 'Item is required']"
                 ></v-text-field>
+              </v-col>
+
+              <v-col cols="12">
+                <v-file-input
+                  v-model="employeeStore.editedEmployee.files"
+                  accept="image/*"
+                  label="Image Input"
+                ></v-file-input>
               </v-col>
             </v-row>
           </v-container>

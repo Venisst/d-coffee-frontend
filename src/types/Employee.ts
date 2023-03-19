@@ -6,7 +6,7 @@ export default interface Employee {
   email: string;
   position: string;
   wage: number;
-
+  image?: string;
   createdAt?: Date;
   updatedAt?: Date;
   deletedAt?: Date;
