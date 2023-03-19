@@ -22,8 +22,8 @@ async function save() {
           <v-container>
             <v-row>
               <v-col cols="12">
-                <div>Name</div>
                 <v-text-field
+                  label="Name*"
                   required
                   v-model="employeeStore.editedEmployee.name"
                   :rules="[
@@ -34,8 +34,8 @@ async function save() {
               </v-col>
 
               <v-col cols="12">
-                <div>Address</div>
                 <v-text-field
+                  label="Address*"
                   required
                   v-model="employeeStore.editedEmployee.address"
                   :rules="[(v) => !!v || 'Item is required']"
@@ -43,31 +43,32 @@ async function save() {
               </v-col>
 
               <v-col cols="12">
-                <div>Tel.</div>
                 <v-text-field
+                  label="Tel.*"
                   required
                   v-model="employeeStore.editedEmployee.tel"
                   :rules="[
                     (v) => !!v || 'Item is required',
-                    (v) => v.length == 10 || 'Tel. must contain 10 digits',
+                    (v) => v.length == 10 || 'Length must be lenght 10',
                   ]"
                 ></v-text-field>
               </v-col>
 
               <v-col cols="12">
-                <div>Email</div>
                 <v-text-field
+                  label="E-mail*"
                   required
                   v-model="employeeStore.editedEmployee.email"
                   :rules="[
                     (v) => !!v || 'Item is required',
-                    (v) => v.length >= 1 || 'Length must more than 1',
+                    (v) =>
+                      /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(v) ||
+                      'Email is not valid!!',
                   ]"
                 ></v-text-field>
               </v-col>
 
               <v-col cols="12">
-                <div>Position</div>
                 <v-select
                   :items="['Manager', 'Staff']"
                   label="Position"
@@ -78,8 +79,8 @@ async function save() {
               </v-col>
 
               <v-col cols="12">
-                <div>Hourly wage</div>
                 <v-text-field
+                  label="Hourly wage"
                   required
                   v-model="employeeStore.editedEmployee.wage"
                   :rules="[(v) => !!v || 'Item is required']"
