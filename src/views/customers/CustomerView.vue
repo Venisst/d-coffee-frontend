@@ -2,10 +2,10 @@
 import { useCustomerStore } from "@/stores/customer";
 import { onMounted } from "vue";
 import CustomerDialog from "./CustomerDialog.vue";
-const custoemrStore = useCustomerStore();
+const customerStore = useCustomerStore();
 
 onMounted(async () => {
-  await custoemrStore.getCustomers();
+  await customerStore.getCustomers();
 });
 </script>
 <template>
@@ -31,7 +31,7 @@ onMounted(async () => {
           icon="mdi-account-multiple-plus"
           variant="text"
           color="green"
-          @click="custoemrStore.dialog = true"
+          @click="customerStore.dialog = true"
         ></v-btn>
       </v-col>
     </v-row>
@@ -48,7 +48,7 @@ onMounted(async () => {
       </tr>
     </thead>
     <tbody>
-      <tr v-for="item of custoemrStore.customers" :key="item.id">
+      <tr v-for="item of customerStore.customers" :key="item.id">
         <td>{{ item.id }}</td>
         <td>{{ item.name }}</td>
         <td>{{ item.tel }}</td>
@@ -59,14 +59,14 @@ onMounted(async () => {
             variant="text"
             size="normal"
             color="green"
-            @click="custoemrStore.editCustomer(item)"
+            @click="customerStore.editCustomer(item)"
           ></v-btn>
           <v-btn
             icon="mdi-delete-forever"
             variant="text"
             size="normal"
             color="error"
-            @click="custoemrStore.deleteCustomer(item.id!)"
+            @click="customerStore.deleteCustomer(item.id!)"
           ></v-btn>
         </td>
       </tr>
