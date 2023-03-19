@@ -10,5 +10,13 @@ onMounted(async () => {
 </script>
 <template>
   <RegisterDialog></RegisterDialog>
-  <v-btn @click="custoemrStore.dialog = true" color="#9CC89E" height="40px" width="233px">REGISTER</v-btn>
+  <v-btn
+    @click="custoemrStore.dialog = true"
+    color="#9CC89E"
+    rounded="lg"
+    class="mb-3"
+    height="40px"
+    width="225px"
+    >REGISTER</v-btn
+  >
 </template>

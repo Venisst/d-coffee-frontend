@@ -231,15 +231,8 @@ onMounted(async () => {
             >
               Member
             </v-btn>
-            <v-btn
-              rounded="lg"
-              color="#9CC89E"
-              height="40px"
-              width="130px"
-              block
-            >
-              <RegisterViewVue></RegisterViewVue>
-            </v-btn>
+
+            <RegisterViewVue></RegisterViewVue>
           </v-col>
           <v-col class="d-flex justify-center align-center">
             <v-btn
