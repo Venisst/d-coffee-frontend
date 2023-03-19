@@ -1,17 +1,20 @@
 <script lang="ts" setup>
+import { useCheckInOut } from "@/stores/checkInOut";
 import { useUserStore } from "@/stores/user";
 import { onMounted } from "vue";
 
-const userStore = useUserStore();
+const CioStore = useCheckInOut();
 
 onMounted(async () => {
-  await userStore.getUsers();
+  await CioStore.getCio();
 });
+const x = localStorage.getItem("id" )
 </script>
 <template>
   <br />
-  <v-btn @click="userStore.dialog = true">Checkin</v-btn>
+  <v-btn @click="CioStore.saveCio(parseInt(x))">Checkin</v-btn>
   <br />
+
   <v-table>
     <thead>
       <tr>
@@ -19,9 +22,17 @@ onMounted(async () => {
         <th>Date</th>
         <th>Time-In</th>
         <th>Time-Out</th>
+        <th>Total-Hour</th>
       </tr>
     </thead>
-
-    <tbody></tbody>
-  </v-table>
+    <tbody>
+      <tr v-for="item of CioStore.cio" :key="item.id">
+        <td>{{ item.id }}</td>
+        <td>{{ item.date }}</td>
+        <td>{{ item.time_in }}</td>
+        <td>{{ item.time_out }}</td>
+        <td>{{ item.total_hour }}</td>
+      </tr>
+    </tbody></v-table
+  >
 </template>

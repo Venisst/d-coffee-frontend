@@ -1,0 +1,14 @@
+import type CheckInOut from "@/types/CheckInOut";
+import http from "./axios";
+function getCio() {
+  return http.get("/check-in-out");
+}
+
+function saveCio(Cio: CheckInOut) {
+  return http.post("/check-in-out", Cio);
+}
+
+function updateCio(id: number, Cio: CheckInOut) {
+  return http.patch(`/check-in-out/${id}`, Cio);
+}
+export default { getCio, saveCio, updateCio };
