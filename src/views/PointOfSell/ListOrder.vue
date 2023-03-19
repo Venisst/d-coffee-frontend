@@ -4,6 +4,7 @@ import { useProductStore } from "@/stores/product";
 import { useUserStore } from "@/stores/user";
 import { ref, onMounted } from "vue";
 import RegisterViewVue from "../Member/RegisterView.vue";
+import SearchMember from "../Member/SearchMember.vue";
 const amount = ref(0);
 const total = ref(0);
 const discount = ref(0);
@@ -220,18 +221,8 @@ onMounted(async () => {
         </v-btn> -->
       <div>
         <v-row>
-          <v-col cols="7">
-            <v-btn
-              rounded="lg"
-              color="#E4C520"
-              class="mb-3"
-              height="40px"
-              width="130px"
-              block
-            >
-              Member
-            </v-btn>
-
+          <v-col >             
+            <SearchMember></SearchMember>
             <RegisterViewVue></RegisterViewVue>
           </v-col>
           <v-col class="d-flex justify-center align-center">
