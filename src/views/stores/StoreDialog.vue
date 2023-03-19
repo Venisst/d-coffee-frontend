@@ -37,7 +37,7 @@ async function save() {
                 <VTextField
                   label="Address*"
                   required
-                  v-model="storeStore.editedStore.tel"
+                  v-model="storeStore.editedStore.address"
                   :rules="[
                     (v) => !!v || 'Item is required',
                     (v) => v.length >= 10 || 'Length must be lenght 10',
