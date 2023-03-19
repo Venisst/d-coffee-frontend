@@ -8,11 +8,11 @@ const CioStore = useCheckInOut();
 onMounted(async () => {
   await CioStore.getCio();
 });
-const x = localStorage.getItem("id" )
+const userId = localStorage.getItem("id");
 </script>
 <template>
   <br />
-  <v-btn @click="CioStore.saveCio(parseInt(x))">Checkin</v-btn>
+  <v-btn @click="CioStore.saveCio(parseInt(userId!))">Checkin</v-btn>
   <br />
 
   <v-table>

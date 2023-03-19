@@ -9,13 +9,14 @@ const MEMBER = ref("");
   <div class="text-center">
     <v-dialog v-model="dialog" width="auto">
       <template v-slot:activator="{ props }">
-        <v-btn 
-            color="#E4C520" 
-            v-bind="props" 
-            rounded="lg"
-            class="mb-3"
-            height="40px"
-            width="225px" >
+        <v-btn
+          color="#E4C520"
+          v-bind="props"
+          rounded="lg"
+          class="mb-3"
+          height="40px"
+          width="225px"
+        >
           MEMBER
         </v-btn>
       </template>

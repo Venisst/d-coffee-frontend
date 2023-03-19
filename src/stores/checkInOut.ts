@@ -1,4 +1,4 @@
- import { ref, computed } from "vue";
+import { ref, computed } from "vue";
 import { defineStore } from "pinia";
 import type CheckInOut from "@/types/CheckInOut";
 import CheckInOuts from "@/services/checkInOut";
@@ -20,9 +20,9 @@ export const useCheckInOut = defineStore("Cio", () => {
     loadingStore.isLoading = false;
   }
 
-  async function saveCio(id:number) {
+  async function saveCio(id: number) {
     loadingStore.isLoading = true;
-    const js = {id:id}
+    const js = { id: id };
     try {
       const ress = await CheckInOuts.saveCio(js);
     } catch (e) {
@@ -32,5 +32,5 @@ export const useCheckInOut = defineStore("Cio", () => {
     await getCio();
   }
 
-  return { cio, getCio ,saveCio};
+  return { cio, getCio, saveCio };
 });
