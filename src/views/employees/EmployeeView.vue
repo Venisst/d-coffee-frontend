@@ -9,12 +9,12 @@ onMounted(async () => {
   await employeeStore.getEmployee();
 });
 </script>
+
 <template>
   <EmployeeDialog></EmployeeDialog>
   <v-container>
-    <v-row class="justify-center align-center">
-      <v-col></v-col>
-      <v-col></v-col>
+    <v-row>
+      <v-spacer></v-spacer>
       <v-col>
         <div style="width: 450px">
           <v-text-field
@@ -29,11 +29,12 @@ onMounted(async () => {
       </v-col>
 
       <v-col>
-        <div>
-          <v-btn @click="employeeStore.dialog = true" color="green"
-            >Add New</v-btn
-          >
-        </div>
+        <v-btn
+          icon="mdi-account-multiple-plus"
+          variant="text"
+          color="green"
+          @click="employeeStore.dialog = true"
+        ></v-btn>
       </v-col>
     </v-row>
   </v-container>
@@ -42,33 +43,45 @@ onMounted(async () => {
     <thead>
       <tr>
         <th>ID</th>
+        <th>img</th>
         <th>Name</th>
         <th>Address</th>
         <th>Tel.</th>
         <th>Email</th>
         <th>Position</th>
-        <th>age</th>
+        <th>Hourly wage</th>
         <th>Operations</th>
       </tr>
     </thead>
     <tbody>
       <tr v-for="item of employeeStore.employees" :key="item.id">
         <td>{{ item.id }}</td>
+        <td>
+          <v-img
+            :src="`http://localhost:3000/employee/image${item.image}`"
+          ></v-img>
+        </td>
         <td>{{ item.name }}</td>
         <td>{{ item.address }}</td>
         <td>{{ item.tel }}</td>
         <td>{{ item.email }}</td>
         <td>{{ item.position }}</td>
-        <td>{{ item.age }}</td>
+        <td>{{ item.wage }}</td>
         <td>
           <v-btn
-            class="mr-5"
+            icon="mdi-account-edit"
+            variant="text"
+            size="normal"
+            color="green"
             @click="employeeStore.editEmployee(item)"
-            color="secondary"
-            >Edit</v-btn
-          ><v-btn @click="employeeStore.deleteEmployee(item.id!)" color="error"
-            >Delete</v-btn
-          >
+          ></v-btn>
+          <v-btn
+            icon="mdi-delete-forever"
+            variant="text"
+            size="normal"
+            color="error"
+            @click="employeeStore.deleteEmployee(item.id!)"
+          ></v-btn>
         </td>
       </tr>
     </tbody>
