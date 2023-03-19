@@ -37,7 +37,7 @@ onMounted(async () => {
       </v-col>
     </v-row>
   </v-container>
-  <v-btn @click="userStore.dialog = true">Add New</v-btn>
+
   <v-table>
     <thead>
       <tr>
@@ -57,8 +57,20 @@ onMounted(async () => {
         <td>{{ item.email }}</td>
 
         <td>
-          <v-btn class="mr-5" @click="userStore.editUser(item)">Edit</v-btn
-          ><v-btn @click="userStore.deleteUser(item.id!)">Delete</v-btn>
+          <v-btn
+            icon="mdi-account-edit"
+            variant="text"
+            size="normal"
+            color="green"
+            @click="userStore.editUser(item)"
+          ></v-btn>
+          <v-btn
+            icon="mdi-delete-forever"
+            variant="text"
+            size="normal"
+            color="error"
+            @click="userStore.deleteUser(item.id!)"
+          ></v-btn>
         </td>
       </tr>
     </tbody>

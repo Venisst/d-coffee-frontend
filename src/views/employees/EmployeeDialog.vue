@@ -49,7 +49,7 @@ async function save() {
                   v-model="employeeStore.editedEmployee.tel"
                   :rules="[
                     (v) => !!v || 'Item is required',
-                    (v) => v.length == 10 || 'Tel. must contain 10 digits',
+                    (v) => v.length == 10 || 'Length must be lenght 10',
                   ]"
                 ></v-text-field>
               </v-col>

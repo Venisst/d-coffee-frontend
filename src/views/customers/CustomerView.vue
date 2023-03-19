@@ -10,7 +10,33 @@ onMounted(async () => {
 </script>
 <template>
   <CustomerDialog></CustomerDialog>
-  <v-btn @click="custoemrStore.dialog = true" color="green">Add New</v-btn>
+  <v-container>
+    <v-row>
+      <v-spacer></v-spacer>
+      <v-col>
+        <div style="width: 450px">
+          <v-text-field
+            density="compact"
+            variant="solo"
+            label="Search"
+            append-inner-icon="mdi-magnify"
+            single-line
+            hide-details
+          ></v-text-field>
+        </div>
+      </v-col>
+
+      <v-col>
+        <v-btn
+          icon="mdi-account-multiple-plus"
+          variant="text"
+          color="green"
+          @click="custoemrStore.dialog = true"
+        ></v-btn>
+      </v-col>
+    </v-row>
+  </v-container>
+
   <v-table>
     <thead>
       <tr>
@@ -29,13 +55,19 @@ onMounted(async () => {
 
         <td>
           <v-btn
-            class="mr-5"
+            icon="mdi-account-edit"
+            variant="text"
+            size="normal"
+            color="green"
             @click="custoemrStore.editCustomer(item)"
-            color="secondary"
-            >Edit</v-btn
-          ><v-btn @click="custoemrStore.deleteCustomer(item.id!)" color="error"
-            >Delete</v-btn
-          >
+          ></v-btn>
+          <v-btn
+            icon="mdi-delete-forever"
+            variant="text"
+            size="normal"
+            color="error"
+            @click="custoemrStore.deleteCustomer(item.id!)"
+          ></v-btn>
         </td>
       </tr>
     </tbody>
