@@ -11,6 +11,32 @@ onMounted(async () => {
 </script>
 <template>
   <UserDialog></UserDialog>
+  <v-container>
+    <v-row>
+      <v-spacer></v-spacer>
+      <v-col>
+        <div style="width: 450px">
+          <v-text-field
+            density="compact"
+            variant="solo"
+            label="Search"
+            append-inner-icon="mdi-magnify"
+            single-line
+            hide-details
+          ></v-text-field>
+        </div>
+      </v-col>
+
+      <v-col>
+        <v-btn
+          icon="mdi-account-multiple-plus"
+          variant="text"
+          color="green"
+          @click="userStore.dialog = true"
+        ></v-btn>
+      </v-col>
+    </v-row>
+  </v-container>
   <v-btn @click="userStore.dialog = true">Add New</v-btn>
   <v-table>
     <thead>
