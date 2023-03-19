@@ -2,16 +2,16 @@
 import { useCustomerStore } from "@/stores/customer";
 import { onMounted } from "vue";
 import RegisterDialog from "./RegisterDialog.vue";
-const custoemrStore = useCustomerStore();
+const customerStore = useCustomerStore();
 
 onMounted(async () => {
-  await custoemrStore.getCustomers();
+  await customerStore.getCustomers();
 });
 </script>
 <template>
   <RegisterDialog></RegisterDialog>
   <v-btn
-    @click="custoemrStore.dialog = true"
+    @click="customerStore.dialog = true"
     color="#9CC89E"
     height="40px"
     width="233px"
