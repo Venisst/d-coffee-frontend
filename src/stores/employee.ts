@@ -17,7 +17,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
     address: "",
     position: "",
     wage: 0,
-    image: "search-empty.png",
+    image: "search-empty.jpg",
     files: [],
   });
 
