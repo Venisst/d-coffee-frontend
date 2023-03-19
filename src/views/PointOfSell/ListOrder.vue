@@ -3,6 +3,7 @@ import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
 import { useUserStore } from "@/stores/user";
 import { ref, onMounted } from "vue";
+import RegisterViewVue from "../Member/RegisterView.vue";
 const amount = ref(0);
 const total = ref(0);
 const discount = ref(0);
@@ -237,7 +238,7 @@ onMounted(async () => {
               width="130px"
               block
             >
-              Register
+              <RegisterViewVue></RegisterViewVue>
             </v-btn>
           </v-col>
           <v-col class="d-flex justify-center align-center">
