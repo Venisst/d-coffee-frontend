@@ -71,13 +71,6 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-clipboard-list"
-        title="Stock"
-        value="stock"
-        to="/stock"
-      ></v-list-item>
-
-      <v-list-item
         prepend-icon="mdi-storefront"
         title="Store"
         value="store"
