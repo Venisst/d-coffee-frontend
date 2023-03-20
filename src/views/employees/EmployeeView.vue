@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useEmployeeStore } from "@/stores/employee";
 import { onMounted } from "vue";
-import EmployeeDialog from "./EmployeeDialog.vue";
+import EmployeeNav from "./EmployeeNav.vue";
 
 const employeeStore = useEmployeeStore();
 
@@ -11,8 +11,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <EmployeeDialog></EmployeeDialog>
-  <v-container>
+  <EmployeeNav></EmployeeNav>
+  <v-container fluid>
     <v-row>
       <v-spacer></v-spacer>
       <v-col>

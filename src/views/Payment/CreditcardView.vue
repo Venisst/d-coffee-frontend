@@ -30,6 +30,15 @@ const dialog = ref(false);
         <v-card-title>
           <div>
             <span class="text-h5">Credit/Debit</span>
+<<<<<<< HEAD
+
+            <v-img
+              src="public/img/55555.png"
+              width="180"
+              class="img-right"
+            ></v-img>
+=======
+>>>>>>> 1e05cd6f1ca791df7831c0cf8b7cc1098c93e5e2
             <v-img src="/img/55555.png" width="180" class="img-right"></v-img>
           </div>
         </v-card-title>
@@ -74,6 +83,33 @@ const dialog = ref(false);
               </v-col>
 
               <v-row>
+<<<<<<< HEAD
+                <v-col cols="12">
+                  <p>Name on card</p>
+                  <v-text-field
+                    label="Name"
+                    required
+                    clearable
+                    :rules="[
+                      (v) => !!v || 'Item is required',
+                      (v) => v.length == 3 || 'Length must be lenght 3',
+                    ]"
+                  ></v-text-field>
+                </v-col>
+                
+                <v-col cols="12">
+                  <p>Name on card</p>
+                  <v-text-field
+                    label="Name"
+                    required
+                    clearable
+                    :rules="[
+                      (v) => !!v || 'Item is required',
+                      (v) => v.length >= 3 || 'Length must be lenght 3',
+                    ]"
+                  ></v-text-field>
+                </v-col>
+=======
               <v-col cols="12">
                 <p>Name on card</p>
                 <v-text-field label="Name" required clearable :rules="[
@@ -81,6 +117,7 @@ const dialog = ref(false);
                   (v) => v.length >= 3 || 'Length must be lenght 3',
                 ]"></v-text-field>
               </v-col>
+>>>>>>> 1e05cd6f1ca791df7831c0cf8b7cc1098c93e5e2
               </v-row>
             </v-row>
           </v-container>
