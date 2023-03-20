@@ -90,6 +90,13 @@ const rail = ref(true);
         value="cio"
         to="/cio"
       ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account-group"
+        title="Salary"
+        value="salary"
+        to="/salary"
+      ></v-list-item>
     </v-list>
     <template v-slot:append>
       <div class="pa-2">

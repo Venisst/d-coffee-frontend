@@ -146,6 +146,19 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
+    {
+      path: "/salary",
+      name: "salary",
+
+      components: {
+        default: () => import("../views/Salary/SalaryView.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
   ],
 });
 
