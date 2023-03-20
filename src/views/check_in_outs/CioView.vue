@@ -8,7 +8,7 @@ const CioStore = useCheckInOut();
 onMounted(async () => {
   await CioStore.getCio();
 });
-const x = localStorage.getItem("id" )
+const x = localStorage.getItem("id");
 </script>
 <template>
   <br />

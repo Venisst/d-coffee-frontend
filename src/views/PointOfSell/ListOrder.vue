@@ -221,7 +221,7 @@ onMounted(async () => {
         </v-btn> -->
       <div>
         <v-row>
-          <v-col >             
+          <v-col>
             <SearchMember></SearchMember>
             <RegisterViewVue></RegisterViewVue>
           </v-col>

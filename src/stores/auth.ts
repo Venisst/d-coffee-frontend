@@ -33,7 +33,7 @@ export const useAuthStore = defineStore("auth", () => {
       localStorage.setItem("user", JSON.stringify(res.data.User));
       localStorage.setItem("name", res.data.User.name);
       localStorage.setItem("role", res.data.User.role);
-      localStorage.setItem("token", res.data.access_token);     
+      localStorage.setItem("token", res.data.access_token);
       localStorage.setItem("id", res.data.User.id); //กำหนดว่าหลังบ้านส่งอะไรกลับมา
       router.push("/");
     } catch (e) {
