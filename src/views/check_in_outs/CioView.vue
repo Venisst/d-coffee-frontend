@@ -8,9 +8,13 @@ const CioStore = useCheckInOut();
 onMounted(async () => {
   await CioStore.getCio();
 });
+<<<<<<< HEAD
 const x = localStorage.getItem("id");
+=======
+>>>>>>> 7d597b29d1fc50fa55440f85c45f1f28d669b76c
 const userId = localStorage.getItem("id");
 </script>
+
 <template>
   <br />
   <v-btn @click="CioStore.saveCio(parseInt(userId!))">Checkin</v-btn>

@@ -40,7 +40,7 @@ onMounted(async () => {
   <v-table>
     <thead>
       <tr>
-        <th>ID Customer</th>
+        <th>ID</th>
         <th>Name</th>
         <th>Tel</th>
 

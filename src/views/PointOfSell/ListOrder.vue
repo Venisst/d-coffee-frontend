@@ -4,6 +4,7 @@ import { useProductStore } from "@/stores/product";
 import { ref, onMounted } from "vue";
 import RegisterViewVue from "../Member/RegisterView.vue";
 import SearchMember from "../Member/SearchMember.vue";
+import CreditcardView from "../Payment/CreditcardView.vue";
 import QrcodeView from "../Payment/QrcodeView.vue";
 const amount = ref(0);
 const total = ref(0);
@@ -169,22 +170,7 @@ onMounted(async () => {
           </div>
         </v-btn>
 
-        <v-btn
-          pill
-          outlined
-          class="btn-payment"
-          color="brown-darken-1"
-          style="height: 45px; width: 110px"
-        >
-          <div class="btn-top">
-            <v-icon icon="mdi-credit-card" size="x-large"></v-icon>
-          </div>
-          <div>
-            <v-card-text class="text-center mt-2 font">
-              <strong>Credit Card</strong>
-            </v-card-text>
-          </div>
-        </v-btn>
+        <CreditcardView></CreditcardView>
 
         <QrcodeView></QrcodeView>
       </div>
