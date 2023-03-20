@@ -3,6 +3,8 @@ import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
 import { ref, onMounted } from "vue";
 import RegisterViewVue from "../Member/RegisterView.vue";
+import SearchMember from "../Member/SearchMember.vue";
+import QrcodeView from "../Payment/QrcodeView.vue";
 const amount = ref(0);
 const total = ref(0);
 const discount = ref(0);
@@ -184,22 +186,7 @@ onMounted(async () => {
           </div>
         </v-btn>
 
-        <v-btn
-          pill
-          outlined
-          class="btn-payment"
-          color="brown-darken-1"
-          style="height: 45px; width: 110px"
-        >
-          <div class="btn-top">
-            <v-icon icon="mdi-qrcode" size="x-large"></v-icon>
-          </div>
-          <div>
-            <v-card-text class="text-center mt-2 font">
-              <strong>QRcode</strong>
-            </v-card-text>
-          </div>
-        </v-btn>
+        <QrcodeView></QrcodeView>
       </div>
 
       <!-- button -->
@@ -219,26 +206,9 @@ onMounted(async () => {
         </v-btn> -->
       <div>
         <v-row>
-          <v-col cols="7">
-            <v-btn
-              rounded="lg"
-              color="#E4C520"
-              class="mb-3"
-              height="40px"
-              width="130px"
-              block
-            >
-              Member
-            </v-btn>
-            <v-btn
-              rounded="lg"
-              color="#9CC89E"
-              height="40px"
-              width="130px"
-              block
-            >
-              <RegisterViewVue></RegisterViewVue>
-            </v-btn>
+          <v-col>
+            <SearchMember></SearchMember>
+            <RegisterViewVue></RegisterViewVue>
           </v-col>
           <v-col class="d-flex justify-center align-center">
             <v-btn

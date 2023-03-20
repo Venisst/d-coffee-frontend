@@ -23,6 +23,18 @@ async function save() {
             <v-row>
               <v-col cols="12">
                 <v-text-field
+                  label="Name*"
+                  required
+                  v-model="userStore.editedUser.name"
+                  :rules="[
+                    (v) => !!v || 'Item is required',
+                    (v) => v.length >= 3 || 'Length must more than 3',
+                  ]"
+                ></v-text-field>
+              </v-col>
+
+              <v-col cols="12">
+                <v-text-field
                   label="E-Mail*"
                   required
                   v-model="userStore.editedUser.email"
@@ -34,17 +46,7 @@ async function save() {
                   ]"
                 ></v-text-field>
               </v-col>
-              <v-col cols="12">
-                <v-text-field
-                  label="Name*"
-                  required
-                  v-model="userStore.editedUser.name"
-                  :rules="[
-                    (v) => !!v || 'Item is required',
-                    (v) => v.length >= 3 || 'Length must more than 3',
-                  ]"
-                ></v-text-field>
-              </v-col>
+
               <v-col cols="12">
                 <v-text-field
                   label="Password*"

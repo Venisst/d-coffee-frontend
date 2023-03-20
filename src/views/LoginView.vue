@@ -82,7 +82,7 @@ const reset = () => {
                   <p class="textp">Password</p>
                   <v-text-field
                     density="compact"
-                    label="Email"
+                    label="Password"
                     single-line
                     hide-details
                     type="password"

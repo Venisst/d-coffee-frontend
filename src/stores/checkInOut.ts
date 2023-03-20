@@ -1,0 +1,36 @@
+import { ref, computed } from "vue";
+import { defineStore } from "pinia";
+import type CheckInOut from "@/types/CheckInOut";
+import CheckInOuts from "@/services/checkInOut";
+import { useLoadingStore } from "./loading";
+import { useMessageStore } from "./message";
+export const useCheckInOut = defineStore("Cio", () => {
+  const loadingStore = useLoadingStore();
+  const messageStore = useMessageStore();
+  const cio = ref<CheckInOut[]>([]);
+  async function getCio() {
+    loadingStore.isLoading = true;
+    try {
+      const res = await CheckInOuts.getCio();
+      cio.value = res.data;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล CheckInOut ได้");
+    }
+    loadingStore.isLoading = false;
+  }
+
+  async function saveCio(id: number) {
+    loadingStore.isLoading = true;
+    const js = { id: id };
+    try {
+      const ress = await CheckInOuts.saveCio(js);
+    } catch (e) {
+      console.log(e);
+    }
+    loadingStore.isLoading = false;
+    await getCio();
+  }
+
+  return { cio, getCio, saveCio };
+});

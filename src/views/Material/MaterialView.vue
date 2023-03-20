@@ -1,4 +1,13 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import { useMaterialStore } from "@/stores/materia";
+import { onMounted } from "vue";
+
+const materialStore = useMaterialStore();
+
+onMounted(async () => {
+  await materialStore.getMaterials();
+});
+</script>
 <template>
   <v-container fluid>
     <v-row>
@@ -123,22 +132,27 @@
 
   <v-card-text> </v-card-text>
 
+  <!-- Show List Stock -->
   <v-container>
     <v-table>
       <thead>
         <tr>
           <th>ID</th>
-          <th>Image</th>
           <th>Name</th>
-          <th>Price</th>
-          <th>Operations</th>
+          <th>Quantity</th>
+          <th>Unit</th>
+          <th>Price Per Unit</th>
+          <th>Status</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td></td>
-          <td></td>
-          <td></td>
+        <tr v-for="item of materialStore.materials" :key="item.mat_id">
+          <td>{{ item.mat_id }}</td>
+          <td>{{ item.mat_name }}</td>
+          <td>{{ item.mat_quantity }}</td>
+          <td>{{ item.mat_unit }}</td>
+          <td>{{ item.mat_price_per_unit }}</td>
+          <td>{{ item.mat_min_quantity }}</td>
           <td></td>
         </tr>
       </tbody>

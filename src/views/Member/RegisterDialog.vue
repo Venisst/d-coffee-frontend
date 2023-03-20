@@ -23,24 +23,24 @@ async function save() {
             <v-row>
               <v-col cols="12">
                 <v-text-field
-                  label="Tel*"
-                  required
-                  v-model="customerStore.editedCustomer.tel"
-                  :rules="[
-                    (v) => !!v || 'Item is required',
-                    (v) => v.length == 10 || 'Length must be lenght 10',
-                  ]"
-                ></v-text-field>
-              </v-col>
-
-              <v-col cols="12">
-                <v-text-field
                   label="Name*"
                   required
                   v-model="customerStore.editedCustomer.name"
                   :rules="[
                     (v) => !!v || 'Item is required',
                     (v) => v.length >= 3 || 'Length must more than 3',
+                  ]"
+                ></v-text-field>
+              </v-col>
+
+              <v-col cols="12">
+                <v-text-field
+                  label="Tel*"
+                  required
+                  v-model="customerStore.editedCustomer.tel"
+                  :rules="[
+                    (v) => !!v || 'Item is required',
+                    (v) => v.length == 10 || 'Length must be lenght 10',
                   ]"
                 ></v-text-field>
               </v-col>

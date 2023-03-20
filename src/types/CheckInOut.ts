@@ -1,0 +1,11 @@
+export default interface CheckInOut {
+  id?: number;
+
+  date?: string;
+
+  time_in?: string;
+
+  time_out?: string;
+
+  total_hour?: number;
+}
