@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { useMaterialStore } from "@/stores/materia";
 import { onMounted } from "vue";
+import MaterialNav from "./MaterialNav.vue";
 
 const materialStore = useMaterialStore();
 
@@ -9,6 +10,7 @@ onMounted(async () => {
 });
 </script>
 <template>
+  <MaterialNav />
   <v-container fluid>
     <v-row>
       <v-col cols="4">
@@ -96,7 +98,7 @@ onMounted(async () => {
 
   <v-container>
     <v-row no-gutters class="ml-15">
-      <v-col cols="2" class="ma-2 pa-2 ml-16">
+      <!-- <v-col cols="2" class="ma-2 pa-2 ml-16">
         <div style="width: 250px">
           <v-select
             density="compact"
@@ -105,7 +107,7 @@ onMounted(async () => {
             variant="solo"
           ></v-select>
         </div>
-      </v-col>
+      </v-col> -->
 
       <v-col class="ma-2 ml-lg-16 pa-2">
         <div style="width: 500px">
@@ -122,7 +124,7 @@ onMounted(async () => {
 
       <v-col class="ma-2 pa-2">
         <div>
-          <v-btn color="green"
+          <v-btn @click="materialStore.navDraw = true" color="green"
             ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon
           ></v-btn>
         </div>
@@ -143,6 +145,7 @@ onMounted(async () => {
           <th>Unit</th>
           <th>Price Per Unit</th>
           <th>Status</th>
+          <th>Operational</th>
         </tr>
       </thead>
       <tbody>
@@ -153,7 +156,20 @@ onMounted(async () => {
           <td>{{ item.mat_unit }}</td>
           <td>{{ item.mat_price_per_unit }}</td>
           <td>{{ item.mat_min_quantity }}</td>
-          <td></td>
+          <td>
+            <v-btn
+              class="ma-2"
+              variant="text"
+              icon="mdi-pencil-circle"
+              color="green"
+            ></v-btn>
+            <v-btn
+              class="ma-2"
+              variant="text"
+              icon="mdi-delete-circle"
+              color="error"
+            ></v-btn>
+          </td>
         </tr>
       </tbody>
     </v-table>

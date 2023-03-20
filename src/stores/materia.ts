@@ -6,6 +6,7 @@ import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
 
 export const useMaterialStore = defineStore("Material", () => {
+  const navDraw = ref(false);
   const materials = ref<Material[]>([]);
   const editedMaterial = ref<Material>({
     mat_name: "",
@@ -26,5 +27,5 @@ export const useMaterialStore = defineStore("Material", () => {
     }
   }
 
-  return { materials, getMaterials, editedMaterial };
+  return { materials, getMaterials, editedMaterial, navDraw };
 });
