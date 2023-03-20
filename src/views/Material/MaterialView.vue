@@ -161,13 +161,15 @@ onMounted(async () => {
               class="ma-2"
               variant="text"
               icon="mdi-pencil-circle"
-              color="green"
+              color="green-lighten-1"
+              @click="materialStore.fixMaterial(item)"
             ></v-btn>
             <v-btn
               class="ma-2"
               variant="text"
               icon="mdi-delete-circle"
-              color="error"
+              color="red-lighten-2"
+              @click="materialStore.deleteMaterial(item.mat_id!)"
             ></v-btn>
           </td>
         </tr>
