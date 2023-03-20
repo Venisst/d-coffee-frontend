@@ -70,7 +70,7 @@ async function save() {
 
               <v-col cols="12">
                 <v-select
-                  :items="['Manager', 'Staff']"
+                  :items="['Cashier', 'Barista', 'Waitress', 'Chef']"
                   label="Position"
                   v-model="employeeStore.editedEmployee.position"
                   required
@@ -108,7 +108,7 @@ async function save() {
         >
           Close
         </v-btn>
-        <v-btn color="blue-darken-1" variant="text" @click="save"> Save </v-btn>
+        <v-btn color="blue-darken-1" variant="text" @click="save">Save</v-btn>
       </v-card-actions>
     </v-card>
   </v-dialog>
