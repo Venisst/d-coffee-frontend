@@ -6,6 +6,7 @@ import RegisterViewVue from "../Member/RegisterView.vue";
 import SearchMember from "../Member/SearchMember.vue";
 import CreditcardView from "../Payment/CreditcardView.vue";
 import QrcodeView from "../Payment/QrcodeView.vue";
+import CashDialog from "../Payment/CashDialog.vue";
 const amount = ref(0);
 const total = ref(0);
 const discount = ref(0);
@@ -153,22 +154,7 @@ onMounted(async () => {
       <div
         class="d-flex justify-space-around align-center flex-column flex-sm-row mb-5"
       >
-        <v-btn
-          pill
-          outlined
-          class="btn-payment"
-          color="brown-darken-1"
-          style="height: 45px; width: 110px"
-        >
-          <div class="btn-top">
-            <v-icon icon="mdi-cash" size="x-large"></v-icon>
-          </div>
-          <div>
-            <v-card-text class="text-center mt-2">
-              <strong>Cash</strong>
-            </v-card-text>
-          </div>
-        </v-btn>
+        <CashDialog></CashDialog>
 
         <CreditcardView></CreditcardView>
 

@@ -30,7 +30,11 @@ const dialog = ref(false);
         <v-card-title>
           <div>
             <span class="text-h5">Credit/Debit</span>
+<<<<<<< HEAD
             <v-img src="/img/55555.png" width="180" class="img-right"></v-img>
+=======
+            <v-img src="/img/cc.png" width="180" class="img-right"></v-img>
+>>>>>>> 217980a79fe4e1e3a19f4f33267685a8679af507
           </div>
         </v-card-title>
         <v-card-text>
