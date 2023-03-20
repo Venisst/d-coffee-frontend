@@ -9,7 +9,7 @@ const dialog = ref(false);
     <v-dialog v-model="dialog" persistent width="500">
       <template v-slot:activator="{ props }">
         <v-btn
-          v-bind = props
+          v-bind="props"
           pill
           outlined
           class="btn-payment"
@@ -30,47 +30,67 @@ const dialog = ref(false);
         <v-card-title>
           <div>
             <span class="text-h5">Credit/Debit</span>
-            <v-img src="public/img/55555.png" width="180" class="img-right"></v-img>
+            <v-img
+              src="public/img/55555.png"
+              width="180"
+              class="img-right"
+            ></v-img>
           </div>
         </v-card-title>
         <v-card-text>
           <v-container>
             <v-row>
               <v-col cols="12">
-                <p>Credit/debit card number</p>   
-                <v-text-field label="0000 0000 0000 0000" required :rules="[
-                (v) => !!v || 'Item is required',
-                (v) => v.length == 16 || 'Length must be lenght 16',
-                ]" clearable></v-text-field>
+                <p>Credit/debit card number</p>
+                <v-text-field
+                  label="0000 0000 0000 0000"
+                  required
+                  :rules="[
+                    (v) => !!v || 'Item is required',
+                    (v) => v.length == 16 || 'Length must be lenght 16',
+                  ]"
+                  clearable
+                ></v-text-field>
               </v-col>
-            </v-row>           
+            </v-row>
             <v-row>
-              <v-col cols="6" >
+              <v-col cols="6">
                 <p>expiration date</p>
-                <v-text-field label="MM/YY" required :rules="[
-                  (v) => !!v || 'Item is required',
-                  (v) => v.length == 4 || 'Length must be lenght 4',
-                ]"></v-text-field>
+                <v-text-field
+                  label="MM/YY"
+                  required
+                  :rules="[
+                    (v) => !!v || 'Item is required',
+                    (v) => v.length == 4 || 'Length must be lenght 4',
+                  ]"
+                ></v-text-field>
               </v-col>
-              <v-col cols="6" >
+              <v-col cols="6">
                 <p>CCV</p>
-                <v-text-field label="000" required :rules="[
-                  (v) => !!v || 'Item is required',
-                  (v) => v.length == 3 || 'Length must be lenght 3',
-                ]"></v-text-field>
+                <v-text-field
+                  label="000"
+                  required
+                  :rules="[
+                    (v) => !!v || 'Item is required',
+                    (v) => v.length == 3 || 'Length must be lenght 3',
+                  ]"
+                ></v-text-field>
               </v-col>
 
               <v-row>
-              <v-col cols="12">
-                <p>Name on card</p>
-                <v-text-field label="Name" required clearable :rules="[
-                  (v) => !!v || 'Item is required',
-                  (v) => v.length == 3 || 'Length must be lenght 3',
-                ]"></v-text-field>
-              </v-col>
+                <v-col cols="12">
+                  <p>Name on card</p>
+                  <v-text-field
+                    label="Name"
+                    required
+                    clearable
+                    :rules="[
+                      (v) => !!v || 'Item is required',
+                      (v) => v.length == 3 || 'Length must be lenght 3',
+                    ]"
+                  ></v-text-field>
+                </v-col>
               </v-row>
-              
-              
             </v-row>
           </v-container>
           <small>*indicates required field</small>
@@ -95,7 +115,7 @@ const dialog = ref(false);
   top: 0;
 }
 
-.img-right{
+.img-right {
   float: right;
 }
 
