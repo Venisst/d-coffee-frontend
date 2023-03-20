@@ -9,8 +9,8 @@ onMounted(async () => {
   await CioStore.getCio();
 });
 const userId = localStorage.getItem("id");
-
 </script>
+
 <template>
   <br />
   <v-btn @click="CioStore.saveCio(parseInt(userId!))">Checkin</v-btn>
