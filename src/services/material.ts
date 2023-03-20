@@ -11,12 +11,12 @@ function saveMaterial(material: Material) {
   return http.post("/materials", material);
 }
 
-function updateMaterial(id: number, material: Material) {
-  return http.patch(`/materials/${id}`, material);
+function updateMaterial(mat_id: number, material: Material) {
+  return http.patch(`/materials/${mat_id}`, material);
 }
 
-function deleteMaterial(id: number) {
-  return http.delete(`/materials/${id}`);
+function deleteMaterial(mat_id: number) {
+  return http.delete(`/materials/${mat_id}`);
 }
 
 export default {
