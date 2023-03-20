@@ -1,4 +1,4 @@
-import { ref, computed, watch } from "vue";
+import { ref, watch } from "vue";
 import { defineStore } from "pinia";
 import type Employee from "@/types/Employee";
 import employeeService from "@/services/employee";
@@ -37,6 +37,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
       };
     }
   });
+
   async function getEmployee() {
     loadingStore.isLoading = true;
     try {
