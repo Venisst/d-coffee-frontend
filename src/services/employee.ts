@@ -11,7 +11,6 @@ function saveEmployee(employee: Employee & { files: File[] }) {
   formData.append("email", employee.email);
   formData.append("address", employee.address);
   formData.append("position", employee.position);
-  formData.append("", employee.position);
   formData.append("file", employee.files[0]);
   return http.post("/employee", formData, {
     headers: { "Content-Type": "multipart/form-data" },
