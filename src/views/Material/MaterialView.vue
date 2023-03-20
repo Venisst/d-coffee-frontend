@@ -20,9 +20,9 @@ onMounted(async () => {
             :class="{ 'on-hover': isHovering }"
             class="mx-auto"
             v-bind="props"
-            color="green-lighten-4"
             width="250px"
             height="90px"
+            color="green-lighten-5"
           >
             <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
               <template v-slot:subtitle>
@@ -49,7 +49,7 @@ onMounted(async () => {
             v-bind="props"
             width="250px"
             height="90px"
-            color="amber-lighten-4"
+            color="amber-lighten-5"
           >
             <v-card-item title="จำนวนสินค้าที่ใกล้หมด">
               <template v-slot:subtitle>
@@ -76,7 +76,8 @@ onMounted(async () => {
             v-bind="props"
             width="250px"
             height="90px"
-            color="red-lighten-4"
+            color="red-lighten-5
+"
           >
             <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
               <template v-slot:subtitle>
@@ -145,7 +146,7 @@ onMounted(async () => {
           <th>Unit</th>
           <th>Price Per Unit</th>
           <th>Status</th>
-          <th>Operational</th>
+          <th></th>
         </tr>
       </thead>
       <tbody>
@@ -155,12 +156,35 @@ onMounted(async () => {
           <td>{{ item.mat_quantity }}</td>
           <td>{{ item.mat_unit }}</td>
           <td>{{ item.mat_price_per_unit }}</td>
-          <td>{{ item.mat_min_quantity }}</td>
+          <td>
+            <v-icon
+              icon="mdi-coffee-off"
+              v-if="item.mat_quantity === 0"
+              class="ma-2"
+              color="red-darken-2"
+            >
+            </v-icon>
+            <v-icon
+              icon=" mdi-alert"
+              v-else-if="item.mat_quantity <= item.mat_min_quantity"
+              class="ma-2"
+              color="orange-accent-3"
+            >
+            </v-icon>
+            <v-icon
+              icon="mdi-coffee-maker-check"
+              v-else
+              class="ma-2"
+              color="green-darken-1"
+            >
+            </v-icon>
+          </td>
+
           <td>
             <v-btn
               class="ma-2"
               variant="text"
-              icon="mdi-pencil-circle"
+              icon="mdi-pencil-outline"
               color="green-lighten-1"
               @click="materialStore.fixMaterial(item)"
             ></v-btn>
@@ -177,3 +201,13 @@ onMounted(async () => {
     </v-table>
   </v-container>
 </template>
+
+<style scoped>
+.green-bg {
+  background-color: #d8f3dc;
+}
+
+.blue-bg {
+  background-color: #cfe1f2;
+}
+</style>
