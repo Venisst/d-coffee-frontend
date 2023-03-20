@@ -55,9 +55,7 @@ async function save() {
                   variant="outlined"
                   color="brown-darken-3"
                   label="Material Quantity*"
-                  required
                   v-model="materialStore.editMaterial.mat_quantity"
-                  :rules="[(v) => !!v || 'Item is require']"
                 ></v-text-field>
               </v-col>
               <v-col cols="12">
