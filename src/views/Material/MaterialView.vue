@@ -1,5 +1,16 @@
-<script lang="ts" setup></script>
+<script lang="ts" setup>
+import { useMaterialStore } from "@/stores/materia";
+import { onMounted } from "vue";
+import MaterialNav from "./MaterialNav.vue";
+
+const materialStore = useMaterialStore();
+
+onMounted(async () => {
+  await materialStore.getMaterials();
+});
+</script>
 <template>
+  <MaterialNav />
   <v-container fluid>
     <v-row>
       <v-col cols="4">
@@ -87,7 +98,7 @@
 
   <v-container>
     <v-row no-gutters class="ml-15">
-      <v-col cols="2" class="ma-2 pa-2 ml-16">
+      <!-- <v-col cols="2" class="ma-2 pa-2 ml-16">
         <div style="width: 250px">
           <v-select
             density="compact"
@@ -96,7 +107,7 @@
             variant="solo"
           ></v-select>
         </div>
-      </v-col>
+      </v-col> -->
 
       <v-col class="ma-2 ml-lg-16 pa-2">
         <div style="width: 500px">
@@ -113,7 +124,7 @@
 
       <v-col class="ma-2 pa-2">
         <div>
-          <v-btn color="green"
+          <v-btn @click="materialStore.navDraw = true" color="green"
             ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon
           ></v-btn>
         </div>
@@ -123,23 +134,42 @@
 
   <v-card-text> </v-card-text>
 
+  <!-- Show List Stock -->
   <v-container>
     <v-table>
       <thead>
         <tr>
           <th>ID</th>
-          <th>Image</th>
           <th>Name</th>
-          <th>Price</th>
-          <th>Operations</th>
+          <th>Quantity</th>
+          <th>Unit</th>
+          <th>Price Per Unit</th>
+          <th>Status</th>
+          <th>Operational</th>
         </tr>
       </thead>
       <tbody>
-        <tr>
-          <td></td>
-          <td></td>
-          <td></td>
-          <td></td>
+        <tr v-for="item of materialStore.materials" :key="item.mat_id">
+          <td>{{ item.mat_id }}</td>
+          <td>{{ item.mat_name }}</td>
+          <td>{{ item.mat_quantity }}</td>
+          <td>{{ item.mat_unit }}</td>
+          <td>{{ item.mat_price_per_unit }}</td>
+          <td>{{ item.mat_min_quantity }}</td>
+          <td>
+            <v-btn
+              class="ma-2"
+              variant="text"
+              icon="mdi-pencil-circle"
+              color="green"
+            ></v-btn>
+            <v-btn
+              class="ma-2"
+              variant="text"
+              icon="mdi-delete-circle"
+              color="error"
+            ></v-btn>
+          </td>
         </tr>
       </tbody>
     </v-table>

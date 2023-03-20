@@ -66,6 +66,18 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
+    {
+      path: "/checkMaterial",
+      name: "Check Material",
+      components: {
+        default: () => import("../views/Material/CheckMaterialView.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
 
     {
       path: "/user",

@@ -67,14 +67,12 @@ export const useOrderStore = defineStore("Order", () => {
   }
 
   function RemoveOrderItem(item: OrderItem) {
-    loadingStore.isLoading = true;
     const index = OrderItem.value.findIndex(
       (orderItems) => orderItems.productId === item.productId
     );
+    // console.log(index);
     if (OrderItem.value[index].amount > 1) {
       OrderItem.value[index].amount--;
-
-      //
       OrderView.value[index].amount--;
       OrderView.value[index].total =
         OrderView.value[index].amount * OrderView.value[index].price!;

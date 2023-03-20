@@ -11,17 +11,13 @@ onMounted(async () => {
 <template>
   <RegisterDialog></RegisterDialog>
   <v-btn
+
     @click="customerStore.dialog = true"
     color="#9CC89E"
-<<<<<<< HEAD
-    height="40px"
-    width="233px"
-=======
-    rounded="lg"
-    class="mb-3"
     height="40px"
     width="225px"
->>>>>>> daa223a61fffeb7837a63553187edf3fc54335c2
+   
+
     >REGISTER</v-btn
   >
 </template>

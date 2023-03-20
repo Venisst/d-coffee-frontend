@@ -99,6 +99,8 @@ onMounted(async () => {
 
 <style>
 .card-img-container {
+  height: 300px; /* กำหนดขนาดสูงเท่ากัน */
+  width: 330px; /* กำหนดขนาดกว้างเท่ากัน */
   height: 225px; /* กำหนดขนาดสูงเท่ากัน */
   width: 200px; /* กำหนดขนาดกว้างเท่ากัน */
   margin: auto; /* กำหนดให้รูปอยู่ตรงกลาง */
