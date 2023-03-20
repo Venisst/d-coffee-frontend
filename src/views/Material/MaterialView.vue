@@ -9,6 +9,7 @@ onMounted(async () => {
   await materialStore.getMaterials();
 });
 </script>
+
 <template>
   <MaterialNav />
   <v-container fluid>
