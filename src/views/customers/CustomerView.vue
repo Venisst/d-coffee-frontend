@@ -1,12 +1,21 @@
 <script lang="ts" setup>
 import { useCustomerStore } from "@/stores/customer";
-import { onMounted } from "vue";
+import { onMounted,ref } from "vue";
 import CustomerDialog from "./CustomerDialog.vue";
-const customerStore = useCustomerStore();
+import ConfirmDialog from "../ConfirmDialog.vue";
 
+const customerStore = useCustomerStore();
+const confirmDlg = ref();
 onMounted(async () => {
   await customerStore.getCustomers();
 });
+
+const deleteCustomer = async (id: number) => {
+  try{
+    await confirmDlg.value.openDialog("Please Confirm", `คุณต้องการลบ ${id} หรือไม่`)
+    await customerStore.deleteCustomer(id);
+  } catch (e) { /* empty */ }
+};
 </script>
 <template>
   <CustomerDialog></CustomerDialog>
@@ -66,10 +75,11 @@ onMounted(async () => {
             variant="text"
             size="normal"
             color="error"
-            @click="customerStore.deleteCustomer(item.id!)"
+            @click="deleteCustomer(item.id!)"
           ></v-btn>
         </td>
       </tr>
     </tbody>
   </v-table>
+  <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
