@@ -3,12 +3,14 @@ import { useMaterialStore } from "@/stores/materia";
 import { onMounted } from "vue";
 import MaterialNav from "./MaterialNav.vue";
 
+
 const materialStore = useMaterialStore();
 
 onMounted(async () => {
   await materialStore.getMaterials();
 });
 </script>
+
 <template>
   <MaterialNav />
   <v-container fluid>
