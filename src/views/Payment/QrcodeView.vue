@@ -30,7 +30,7 @@ const dialog = ref(false);
       <v-card>
         <v-card-text>
           <v-img
-            src="https://www.hs3lzx.com/qrcode/qrcodes/338154552d49eac830bdf659ea43e71c.png?1679237657264"
+            src="/img/Qr.png"
           ></v-img>
         </v-card-text>
         <v-card-actions>
