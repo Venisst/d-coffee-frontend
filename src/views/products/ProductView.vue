@@ -1,14 +1,42 @@
 <script lang="ts" setup>
 import { useProductStore } from "@/stores/product";
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
 import ProductDialog from "./ProductDialog.vue";
+import ConfirmDialog from "../ConfirmDialog.vue";
 
 const productStore = useProductStore();
+const confirmDlg = ref();
+const select = ref("All");
 
 onMounted(async () => {
   await productStore.getProducts();
 });
+
+async function onCategoryChange(cat: String) {
+  switch (cat) {
+    case "All":
+      await productStore.getProducts();
+      break;
+    case "Drinks":
+      await productStore.getProductsByCategory(1);
+      break;
+    case "Food":
+      await productStore.getProductsByCategory(2);
+      break;
+    case "Bakery":
+      await productStore.getProductsByCategory(3);
+      break;
+  }
+}
+
+const deleteProduct = async (id: number) => {
+  try{
+    await confirmDlg.value.openDialog("Please Confirm", `คุณต้องการลบ ${id} หรือไม่`)
+    await productStore.deleteProduct(id);
+  } catch (e) { /* empty */ }
+};
 </script>
+
 <template>
   <ProductDialog></ProductDialog>
   <v-container>
@@ -18,8 +46,10 @@ onMounted(async () => {
           <v-select
             density="compact"
             label="Category"
-            :items="['Drinks', 'Foods', 'Bakerys']"
+            :items="['All', 'Drinks', 'Food', 'Bakery']"
             variant="solo"
+            @update:modelValue="onCategoryChange"
+            v-model="select"
           ></v-select>
         </div>
       </v-col>
@@ -77,7 +107,7 @@ onMounted(async () => {
               @click="productStore.editProduct(item)"
               >Edit</v-btn
             ><v-btn
-              @click="productStore.deleteProduct(item.id!)"
+              @click="deleteProduct(item.id!)"
               color="red-darken-2"
               >Delete</v-btn
             >
@@ -86,4 +116,5 @@ onMounted(async () => {
       </tbody>
     </v-table>
   </v-container>
+  <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
