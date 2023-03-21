@@ -32,11 +32,8 @@ onMounted(async () => {
                   color="green-darken-2"
                   class="me-1 pb-1"
                 ></v-icon>
-
-                999
-              </template>
-            </v-card-item></v-card
-          >
+              </template> </v-card-item
+          ></v-card>
         </v-hover>
       </v-col>
 
@@ -76,8 +73,7 @@ onMounted(async () => {
             v-bind="props"
             width="250px"
             height="90px"
-            color="red-lighten-5
-"
+            color="red-lighten-5"
           >
             <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
               <template v-slot:subtitle>
@@ -87,11 +83,8 @@ onMounted(async () => {
                   color="red-darken-4"
                   class="me-1 pb-1"
                 ></v-icon>
-
-                999
-              </template>
-            </v-card-item></v-card
-          >
+              </template> </v-card-item
+          ></v-card>
         </v-hover>
       </v-col>
     </v-row>
@@ -200,6 +193,7 @@ onMounted(async () => {
       </tbody>
     </v-table>
   </v-container>
+  <v-contaimer> </v-contaimer>
 </template>
 
 <style scoped>
