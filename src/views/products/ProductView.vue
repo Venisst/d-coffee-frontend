@@ -2,9 +2,10 @@
 import { useProductStore } from "@/stores/product";
 import { onMounted, ref } from "vue";
 import ProductDialog from "./ProductDialog.vue";
+import ConfirmDialog from "../ConfirmDialog.vue";
 
 const productStore = useProductStore();
-
+const confirmDlg = ref();
 const select = ref("All");
 
 onMounted(async () => {
@@ -27,6 +28,13 @@ async function onCategoryChange(cat: String) {
       break;
   }
 }
+
+const deleteProduct = async (id: number) => {
+  try{
+    await confirmDlg.value.openDialog("Please Confirm", `คุณต้องการลบ ${id} หรือไม่`)
+    await productStore.deleteProduct(id);
+  } catch (e) { /* empty */ }
+};
 </script>
 
 <template>
@@ -99,7 +107,7 @@ async function onCategoryChange(cat: String) {
               @click="productStore.editProduct(item)"
               >Edit</v-btn
             ><v-btn
-              @click="productStore.deleteProduct(item.id!)"
+              @click="deleteProduct(item.id!)"
               color="red-darken-2"
               >Delete</v-btn
             >
@@ -108,4 +116,5 @@ async function onCategoryChange(cat: String) {
       </tbody>
     </v-table>
   </v-container>
+  <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
