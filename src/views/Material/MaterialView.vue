@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useMaterialStore } from "@/stores/materia";
-import { onMounted,ref } from "vue";
+import { onMounted, ref } from "vue";
 import MaterialNav from "./MaterialNav.vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
 
@@ -12,10 +12,15 @@ onMounted(async () => {
 });
 
 const deleteMaterial = async (id: number) => {
-  try{
-    await confirmDlg.value.openDialog("Please Confirm", `คุณต้องการลบ ${id} หรือไม่`)
+  try {
+    await confirmDlg.value.openDialog(
+      "Please Confirm",
+      `คุณต้องการลบ ${id} หรือไม่`
+    );
     await materialStore.deleteMaterial(id);
-  } catch (e) { /* empty */ }
+  } catch (e) {
+    /* empty */
+  }
 };
 </script>
 
