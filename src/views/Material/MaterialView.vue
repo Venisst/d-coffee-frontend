@@ -2,10 +2,7 @@
 import { useMaterialStore } from "@/stores/materia";
 import { onMounted,ref } from "vue";
 import MaterialNav from "./MaterialNav.vue";
-<<<<<<< HEAD
-=======
 import ConfirmDialog from "../ConfirmDialog.vue";
->>>>>>> 74da07eb27403f96fc2035fa91247351d6a86d2a
 
 const materialStore = useMaterialStore();
 const confirmDlg = ref();

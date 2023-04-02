@@ -29,7 +29,7 @@ async function onCategoryChange(cat: String) {
   }
 }
 
-const deleteProduct = async (id: number) => {
+const deleteProduct = async (id: number) => { 
   try{
     await confirmDlg.value.openDialog("Please Confirm", `คุณต้องการลบ ${id} หรือไม่`)
     await productStore.deleteProduct(id);
@@ -100,6 +100,7 @@ const deleteProduct = async (id: number) => {
           </td>
           <td>{{ item.name }}</td>
           <td>{{ item.price }}</td>
+          
           <td>
             <v-btn
               color="green-darken-1"

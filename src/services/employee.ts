@@ -1,6 +1,6 @@
 import type Employee from "@/types/Employee";
 import http from "./axios";
-function getEmployees() {
+function getEmployee() {
   return http.get("/employee");
 }
 
@@ -16,4 +16,4 @@ function deleteEmployee(id: number) {
   return http.delete(`/employee/${id}`);
 }
 
-export default { getEmployees, saveEmployee, updateEmployee, deleteEmployee };
+export default { getEmployee, saveEmployee, updateEmployee, deleteEmployee };

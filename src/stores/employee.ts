@@ -35,7 +35,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
   async function getEmployee() {
     loadingStore.isLoading = true;
     try {
-      const res = await employeeService.getEmployees();
+      const res = await employeeService.getEmployee();
       employees.value = res.data;
     } catch (e) {
       console.log(e);
