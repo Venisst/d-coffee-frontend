@@ -3,7 +3,6 @@ import { useMaterialStore } from "@/stores/materia";
 import { onMounted } from "vue";
 import MaterialNav from "./MaterialNav.vue";
 
-
 const materialStore = useMaterialStore();
 
 onMounted(async () => {
