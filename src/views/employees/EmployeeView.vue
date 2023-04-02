@@ -2,6 +2,7 @@
 import { useEmployeeStore } from "@/stores/employee";
 import { onMounted } from "vue";
 import EmployeeNav from "./EmployeeNav.vue";
+import EmployeeDialog from "./EmployeeDialog.vue";
 
 const employeeStore = useEmployeeStore();
 
@@ -11,8 +12,8 @@ onMounted(async () => {
 </script>
 
 <template>
-  <EmployeeNav></EmployeeNav>
-  <v-container fluid>
+  <EmployeeDialog></EmployeeDialog>
+  <v-container>
     <v-row>
       <v-spacer></v-spacer>
       <v-col>
@@ -43,7 +44,6 @@ onMounted(async () => {
     <thead>
       <tr>
         <th>ID</th>
-        <th>img</th>
         <th>Name</th>
         <th>Address</th>
         <th>Tel.</th>
@@ -56,11 +56,6 @@ onMounted(async () => {
     <tbody>
       <tr v-for="item of employeeStore.employees" :key="item.id">
         <td>{{ item.id }}</td>
-        <td>
-          <v-img
-            :src="`http://localhost:3000/employee/image${item.image}`"
-          ></v-img>
-        </td>
         <td>{{ item.name }}</td>
         <td>{{ item.address }}</td>
         <td>{{ item.tel }}</td>

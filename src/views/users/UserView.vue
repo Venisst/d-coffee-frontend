@@ -1,13 +1,21 @@
 <script lang="ts" setup>
 import { useUserStore } from "@/stores/user";
-import { onMounted } from "vue";
+import { onMounted,ref } from "vue";
 import UserDialog from "./UserDialog.vue";
+import ConfirmDialog from "../ConfirmDialog.vue";
 
 const userStore = useUserStore();
-
+const confirmDlg = ref();
 onMounted(async () => {
   await userStore.getUsers();
 });
+
+const deleteUser = async (id: number) => {
+  try{
+    await confirmDlg.value.openDialog("Please Confirm", `คุณต้องการลบ ${id} หรือไม่`)
+    await userStore.deleteUser(id);
+  } catch (e) { /* empty */ }
+};
 </script>
 <template>
   <UserDialog></UserDialog>
@@ -69,10 +77,11 @@ onMounted(async () => {
             variant="text"
             size="normal"
             color="error"
-            @click="userStore.deleteUser(item.id!)"
+            @click="deleteUser(item.id!)"
           ></v-btn>
         </td>
       </tr>
     </tbody>
   </v-table>
+  <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>

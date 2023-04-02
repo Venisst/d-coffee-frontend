@@ -1,13 +1,25 @@
 <script lang="ts" setup>
 import { useMaterialStore } from "@/stores/materia";
-import { onMounted } from "vue";
+import { onMounted,ref } from "vue";
 import MaterialNav from "./MaterialNav.vue";
+<<<<<<< HEAD
+=======
+import ConfirmDialog from "../ConfirmDialog.vue";
+>>>>>>> 74da07eb27403f96fc2035fa91247351d6a86d2a
 
 const materialStore = useMaterialStore();
+const confirmDlg = ref();
 
 onMounted(async () => {
   await materialStore.getMaterials();
 });
+
+const deleteMaterial = async (id: number) => {
+  try{
+    await confirmDlg.value.openDialog("Please Confirm", `คุณต้องการลบ ${id} หรือไม่`)
+    await materialStore.deleteMaterial(id);
+  } catch (e) { /* empty */ }
+};
 </script>
 
 <template>
@@ -33,11 +45,8 @@ onMounted(async () => {
                   color="green-darken-2"
                   class="me-1 pb-1"
                 ></v-icon>
-
-                999
-              </template>
-            </v-card-item></v-card
-          >
+              </template> </v-card-item
+          ></v-card>
         </v-hover>
       </v-col>
 
@@ -77,8 +86,7 @@ onMounted(async () => {
             v-bind="props"
             width="250px"
             height="90px"
-            color="red-lighten-5
-"
+            color="red-lighten-5"
           >
             <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
               <template v-slot:subtitle>
@@ -88,11 +96,8 @@ onMounted(async () => {
                   color="red-darken-4"
                   class="me-1 pb-1"
                 ></v-icon>
-
-                999
-              </template>
-            </v-card-item></v-card
-          >
+              </template> </v-card-item
+          ></v-card>
         </v-hover>
       </v-col>
     </v-row>
@@ -194,13 +199,15 @@ onMounted(async () => {
               variant="text"
               icon="mdi-delete-circle"
               color="red-lighten-2"
-              @click="materialStore.deleteMaterial(item.mat_id!)"
+              @click="deleteMaterial(item.mat_id!)"
             ></v-btn>
           </td>
         </tr>
       </tbody>
     </v-table>
   </v-container>
+  <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
+  <v-contaimer> </v-contaimer>
 </template>
 
 <style scoped>

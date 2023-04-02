@@ -8,32 +8,27 @@ import { useMessageStore } from "./message";
 export const useEmployeeStore = defineStore("Employee", () => {
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
-  const navDraw = ref(false);
   const dialog = ref(false);
   const employees = ref<Employee[]>([]);
-  const editedEmployee = ref<Employee & { files: File[] }>({
+  const editedEmployee = ref<Employee>({
     name: "",
     tel: "",
     email: "",
     address: "",
     position: "",
-    wage: 0,
-    image: "search-empty.png",
-    files: [],
+    wage: 0
   });
 
-  watch(navDraw, (newNav, oldNav) => {
-    console.log(newNav);
-    if (!newNav) {
+  watch(dialog, (newDialog, oldDialog) => {
+    console.log(newDialog);
+    if (!newDialog) {
       editedEmployee.value = {
         name: "",
         tel: "",
         email: "",
         address: "",
         position: "",
-        wage: 0,
-        image: "search-empty.png",
-        files: [],
+        wage: 0
       };
     }
   });
@@ -50,7 +45,6 @@ export const useEmployeeStore = defineStore("Employee", () => {
   }
 
   async function saveEmployee() {
-    console.log(editedEmployee);
     loadingStore.isLoading = true;
     try {
       if (editedEmployee.value.id) {
@@ -93,7 +87,6 @@ export const useEmployeeStore = defineStore("Employee", () => {
     editedEmployee,
     saveEmployee,
     editEmployee,
-    navDraw,
     deleteEmployee,
   };
 });
