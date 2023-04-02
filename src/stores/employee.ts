@@ -1,4 +1,4 @@
-import { ref, computed, watch } from "vue";
+import { ref, watch } from "vue";
 import { defineStore } from "pinia";
 import type Employee from "@/types/Employee";
 import employeeService from "@/services/employee";
@@ -8,6 +8,7 @@ import { useMessageStore } from "./message";
 export const useEmployeeStore = defineStore("Employee", () => {
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
+  const navDraw = ref(false);
   const dialog = ref(false);
   const employees = ref<Employee[]>([]);
   const editedEmployee = ref<Employee & { files: File[] }>({
@@ -17,13 +18,13 @@ export const useEmployeeStore = defineStore("Employee", () => {
     address: "",
     position: "",
     wage: 0,
-    image: "search-empty.jpg",
+    image: "search-empty.png",
     files: [],
   });
 
-  watch(dialog, (newDialog, oldDialog) => {
-    console.log(newDialog);
-    if (!newDialog) {
+  watch(navDraw, (newNav, oldNav) => {
+    console.log(newNav);
+    if (!newNav) {
       editedEmployee.value = {
         name: "",
         tel: "",
@@ -31,11 +32,12 @@ export const useEmployeeStore = defineStore("Employee", () => {
         address: "",
         position: "",
         wage: 0,
-        image: "search-empty.jpg",
+        image: "search-empty.png",
         files: [],
       };
     }
   });
+
   async function getEmployee() {
     loadingStore.isLoading = true;
     try {
@@ -92,6 +94,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
     editedEmployee,
     saveEmployee,
     editEmployee,
+    navDraw,
     deleteEmployee,
   };
 });

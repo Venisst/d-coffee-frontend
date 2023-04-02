@@ -1,14 +1,34 @@
 <script lang="ts" setup>
 import { useProductStore } from "@/stores/product";
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
 import ProductDialog from "./ProductDialog.vue";
 
 const productStore = useProductStore();
 
+const select = ref("All");
+
 onMounted(async () => {
   await productStore.getProducts();
 });
+
+async function onCategoryChange(cat: String) {
+  switch (cat) {
+    case "All":
+      await productStore.getProducts();
+      break;
+    case "Drinks":
+      await productStore.getProductsByCategory(1);
+      break;
+    case "Food":
+      await productStore.getProductsByCategory(2);
+      break;
+    case "Bakery":
+      await productStore.getProductsByCategory(3);
+      break;
+  }
+}
 </script>
+
 <template>
   <ProductDialog></ProductDialog>
   <v-container>
@@ -18,8 +38,10 @@ onMounted(async () => {
           <v-select
             density="compact"
             label="Category"
-            :items="['Drinks', 'Foods', 'Bakerys']"
+            :items="['All', 'Drinks', 'Food', 'Bakery']"
             variant="solo"
+            @update:modelValue="onCategoryChange"
+            v-model="select"
           ></v-select>
         </div>
       </v-col>
