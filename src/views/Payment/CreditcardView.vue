@@ -36,6 +36,8 @@ const dialog = ref(false);
               class="img-right"
             ></v-img>
             <v-img src="/img/55555.png" width="180" class="img-right"></v-img>
+            <v-img src="/img/55555.png" width="180" class="img-right"></v-img>
+            <v-img src="/img/cc.png" width="180" class="img-right"></v-img>
             <v-img src="/img/cc.png" width="180" class="img-right"></v-img>
           </div>
         </v-card-title>
@@ -80,6 +82,19 @@ const dialog = ref(false);
               </v-col>
 
               <v-row>
+                <v-col cols="12">
+                  <p>Name on card</p>
+                  <v-text-field
+                    label="Name"
+                    required
+                    clearable
+                    :rules="[
+                      (v) => !!v || 'Item is required',
+                      (v) => v.length >= 3 || 'Length must be lenght 3',
+                    ]"
+                  ></v-text-field>
+                </v-col>
+
                 <v-col cols="12">
                   <p>Name on card</p>
                   <v-text-field

@@ -86,14 +86,6 @@ async function save() {
                   :rules="[(v) => !!v || 'Item is required']"
                 ></v-text-field>
               </v-col>
-
-              <v-col cols="12">
-                <v-file-input
-                  v-model="employeeStore.editedEmployee.files"
-                  accept="image/*"
-                  label="Image Input"
-                ></v-file-input>
-              </v-col>
             </v-row>
           </v-container>
         </v-form>

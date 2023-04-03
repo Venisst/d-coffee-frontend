@@ -70,7 +70,7 @@ onMounted(async () => {
                       v-bind="props"
                       @Click="OrderStore.addNewOrderItem(item)"
                     >
-                      <v-card-item>
+                      <v-card-item> 
                         <div>
                           <div class="card-img-container">
                             <v-img
@@ -79,8 +79,9 @@ onMounted(async () => {
                           </div>
                           <div class="text-h7 mb-1">{{ item.name }}</div>
                           <div class="float-end text-subtitle-2">
-                            {{ item.price }} THB
+                            {{ item.price }} THB        
                           </div>
+                          
                         </div>
                       </v-card-item>
                     </v-card>
