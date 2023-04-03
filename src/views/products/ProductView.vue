@@ -29,11 +29,16 @@ async function onCategoryChange(cat: String) {
   }
 }
 
-const deleteProduct = async (id: number) => { 
-  try{
-    await confirmDlg.value.openDialog("Please Confirm", `คุณต้องการลบ ${id} หรือไม่`)
+const deleteProduct = async (id: number) => {
+  try {
+    await confirmDlg.value.openDialog(
+      "Please Confirm",
+      `คุณต้องการลบ ${id} หรือไม่`
+    );
     await productStore.deleteProduct(id);
-  } catch (e) { /* empty */ }
+  } catch (e) {
+    /* empty */
+  }
 };
 </script>
 
@@ -100,16 +105,14 @@ const deleteProduct = async (id: number) => {
           </td>
           <td>{{ item.name }}</td>
           <td>{{ item.price }}</td>
-          
+
           <td>
             <v-btn
               color="green-darken-1"
               class="mr-5"
               @click="productStore.editProduct(item)"
               >Edit</v-btn
-            ><v-btn
-              @click="deleteProduct(item.id!)"
-              color="red-darken-2"
+            ><v-btn @click="deleteProduct(item.id!)" color="red-darken-2"
               >Delete</v-btn
             >
           </td>

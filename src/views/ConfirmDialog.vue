@@ -2,13 +2,18 @@
 import { ref } from "vue";
 
 const dialog = ref(false);
-const title = ref("Title")
-const desc = ref("Desc")
-const ok = ref("Ok")
-const cancle = ref("Cancle")
+const title = ref("Title");
+const desc = ref("Desc");
+const ok = ref("Ok");
+const cancle = ref("Cancle");
 let onOk: (value: unknown) => void;
 let onCancle: (reason?: any) => void;
-const openDialog = (titleStr: string, descStr: string, okStr: string = "Ok", cancleStr: string = "Cancle") => {
+const openDialog = (
+  titleStr: string,
+  descStr: string,
+  okStr: string = "Ok",
+  cancleStr: string = "Cancle"
+) => {
   title.value = titleStr;
   desc.value = descStr;
   ok.value = okStr;
@@ -17,7 +22,7 @@ const openDialog = (titleStr: string, descStr: string, okStr: string = "Ok", can
   return new Promise((resolve, reject) => {
     onOk = resolve;
     onCancle = reject;
-  })
+  });
 };
 defineExpose({ openDialog });
 function cancleFunc() {
@@ -38,18 +43,16 @@ function okFunc() {
       </template> -->
       <v-card>
         <v-card-title class="text-h5">
-          {{title}}
+          {{ title }}
         </v-card-title>
-        <v-card-text
-          >{{desc}}</v-card-text
-        >
+        <v-card-text>{{ desc }}</v-card-text>
         <v-card-actions>
           <v-spacer></v-spacer>
           <v-btn color="green-darken-1" variant="text" @click="cancleFunc">
-            {{cancle}}
+            {{ cancle }}
           </v-btn>
           <v-btn color="green-darken-1" variant="text" @click="okFunc">
-            {{ok}}
+            {{ ok }}
           </v-btn>
         </v-card-actions>
       </v-card>
