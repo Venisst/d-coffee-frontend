@@ -6,11 +6,9 @@ import RegisterViewVue from "../Member/RegisterView.vue";
 import SearchMember from "../Member/SearchMember.vue";
 import CreditcardView from "../Payment/CreditcardView.vue";
 import QrcodeView from "../Payment/QrcodeView.vue";
-import CashDialog from "../Payment/CashDialog.vue";
-const amount = ref(0);
+//import CashDialog from "../Payment/CashDialog.vue";
 const total = ref(0);
 const discount = ref(0);
-const value = ref(0);
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
 //const UserStore = useUserStore();
@@ -19,6 +17,9 @@ onMounted(async () => {
   //await UserStore.getUsers();
   console.log(OrderStore.sumPrice);
 });
+
+const dialog = ref(false);
+const CASH = ref(0);
 </script>
 
 <template>
@@ -132,21 +133,34 @@ onMounted(async () => {
       <v-row>
         <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
         <v-col cols="4" class="pa-0 text-right font-weight-medium"
-          >{{ OrderStore.sumPrice }}.00 THB</v-col
+          >{{
+            OrderStore.sumPrice + (OrderStore.sumPrice * 7) / 100
+          }}
+          THB</v-col
+        >
+      </v-row>
+
+      <v-row>
+        <v-col class="pa-0 ma-1 text-medium-emphasis">VAT 7%</v-col>
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >{{ (OrderStore.sumPrice * 7) / 100 }} THB</v-col
         >
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Cash</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >0.00 THB</v-col
+          >{{ CASH }} THB</v-col
         >
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Change</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >0.00 THB</v-col
+          >{{
+            CASH - OrderStore.sumPrice - (OrderStore.sumPrice * 7) / 100
+          }}
+          THB</v-col
         >
       </v-row>
       <v-divider class="ma-5 border-opacity-25"></v-divider>
@@ -155,7 +169,54 @@ onMounted(async () => {
       <div
         class="d-flex justify-space-around align-center flex-column flex-sm-row mb-5"
       >
-        <CashDialog></CashDialog>
+        <!--Dialog CASH-->
+        <v-dialog v-model="dialog" width="auto">
+          <template v-slot:activator="{ props }">
+            <v-btn
+              v-bind="props"
+              pill
+              outlined
+              class="btn-payment"
+              color="brown-darken-1"
+              style="height: 45px; width: 110px"
+            >
+              <div class="btn-top">
+                <v-icon icon="mdi-cash" size="x-large"></v-icon>
+              </div>
+              <div>
+                <v-card-text class="text-center mt-2">
+                  <strong>Cash</strong>
+                </v-card-text>
+              </div>
+            </v-btn>
+          </template>
+
+          <v-card>
+            <v-card-title>
+              <span class="text-h5">Cash</span>
+            </v-card-title>
+            <v-card-text>
+              <v-sheet width="300" class="mx-auto">
+                <v-form @submit.prevent>
+                  <v-text-field
+                    label="Cash"
+                    v-model="CASH"
+                    prefix="฿"
+                    clearable
+                  ></v-text-field>
+                  <v-btn
+                    type="submit"
+                    block
+                    class="mt-2"
+                    color="green"
+                    @click="dialog = false"
+                    >Confirm</v-btn
+                  >
+                </v-form>
+              </v-sheet>
+            </v-card-text>
+          </v-card>
+        </v-dialog>
 
         <CreditcardView></CreditcardView>
 
