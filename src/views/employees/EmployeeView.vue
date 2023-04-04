@@ -60,7 +60,7 @@ onMounted(async () => {
         <td>{{ item.id }}</td>
         <td>
           <v-img
-            :src="`${backendURL}/products/image/${item.image}`"
+            :src="`${backendURL}/employee/image/${item.image}`"
             max-height="50"
             max-width="50"
           ></v-img>
