@@ -30,7 +30,14 @@ const dialog = ref(false);
         <v-card-title>
           <div>
             <span class="text-h5">Credit/Debit</span>
+<<<<<<< HEAD
             <v-img src="/img/cc.png" width="180" class="img-right"></v-img>
+=======
+
+            <v-img src="/img/55555.png" width="180" class="img-right"></v-img>
+            <v-img src="/img/cc.png" width="180" class="img-right"></v-img>
+            <v-img src="/img/cc.png" width="180" class="img-right"></v-img>
+>>>>>>> 856170d8c8a036c0ba6517f50f63a67abd115b2b
           </div>
         </v-card-title>
         <v-card-text>
@@ -74,6 +81,18 @@ const dialog = ref(false);
               </v-col>
 
               <v-row>
+                <v-col cols="12">
+                  <p>Name on card</p>
+                  <v-text-field
+                    label="Name"
+                    required
+                    clearable
+                    :rules="[
+                      (v) => !!v || 'Item is required',
+                      (v) => v.length >= 3 || 'Length must be lenght 3',
+                    ]"
+                  ></v-text-field>
+                </v-col>
                 <v-col cols="12">
                   <p>Name on card</p>
                   <v-text-field
