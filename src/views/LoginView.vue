@@ -2,7 +2,10 @@
 import { ref } from "vue";
 import type { VForm } from "vuetify/components";
 import { useAuthStore } from "@/stores/auth";
+import { useUserStore } from "@/stores/user";
+
 const authStore = useAuthStore();
+const userStore = useUserStore();
 
 const loginName = ref("");
 const password = ref("");
@@ -80,12 +83,33 @@ const reset = () => {
                   ></v-text-field>
                   <br />
                   <p class="textp">Password</p>
-                  <v-text-field
+                  <!-- <v-text-field
                     density="compact"
                     label="Password"
                     single-line
                     hide-details
                     type="password"
+                    v-model="password"
+                    :rules="[
+                      (v) => !!v || 'Password is required',
+                      (v) =>
+                        v.length >= 8 ||
+                        'Password must be more than or equal 8 characters',
+                    ]"
+                    required
+                  ></v-text-field> -->
+                  <v-text-field
+                    :append-inner-icon="
+                      userStore.showPassword ? 'mdi-eye-off' : 'mdi-eye'
+                    "
+                    :type="userStore.showPassword ? 'text' : 'password'"
+                    density="compact"
+                    placeholder="Enter your password"
+                    prepend-inner-icon="mdi-lock-outline"
+                    variant="outlined"
+                    @click:append-inner="
+                      userStore.showPassword = !userStore.showPassword
+                    "
                     v-model="password"
                     :rules="[
                       (v) => !!v || 'Password is required',
