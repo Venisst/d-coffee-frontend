@@ -18,7 +18,15 @@ function saveEmployee(employee: Employee & { files: File[] }) {
   });
 }
 
-function updateEmployee(id: number, employee: Employee) {
+function updateEmployee(id: number, employee: Employee & { files: File[] }) {
+  const formData = new FormData();
+  formData.append("name", employee.name);
+  formData.append("address", employee.address);
+  formData.append("tel", employee.tel);
+  formData.append("email", employee.email);
+  formData.append("position", employee.position);
+  formData.append("wage", `${employee.wage}`);
+  formData.append("file", employee.files[0]);
   return http.patch(`/employee/${id}`, employee);
 }
 

@@ -86,6 +86,18 @@ const dialog = ref(false);
                     ]"
                   ></v-text-field>
                 </v-col>
+                <v-col cols="12">
+                  <p>Name on card</p>
+                  <v-text-field
+                    label="Name"
+                    required
+                    clearable
+                    :rules="[
+                      (v) => !!v || 'Item is required',
+                      (v) => v.length >= 3 || 'Length must be lenght 3',
+                    ]"
+                  ></v-text-field>
+                </v-col>
               </v-row>
             </v-row>
           </v-container>

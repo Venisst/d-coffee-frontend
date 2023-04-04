@@ -94,7 +94,6 @@ async function save() {
                   label="Image Input"
                 ></v-file-input>
               </v-col>
-
             </v-row>
           </v-container>
         </v-form>
