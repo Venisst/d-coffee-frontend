@@ -31,7 +31,6 @@ const dialog = ref(false);
           <div>
             <span class="text-h5">Credit/Debit</span>
             <v-img src="/img/cc.png" width="180" class="img-right"></v-img>
-
           </div>
         </v-card-title>
         <v-card-text>
