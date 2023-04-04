@@ -48,11 +48,11 @@ async function save() {
               </v-col>
 
               <v-col cols="12">
-                
                 <v-select
-                label="Select"
+                  label="Role*"
                   required
                   v-model="userStore.editedUser.role"
+                  :rules="[(v) => !!v || 'Please select one']"
                   :items="['Manager', 'Staff']"
                 ></v-select>
 
