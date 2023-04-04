@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useEmployeeStore } from "@/stores/employee";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import type { VForm } from "vuetify/components";
 const form = ref<VForm | null>(null);
 const employeeStore = useEmployeeStore();
@@ -86,6 +86,15 @@ async function save() {
                   :rules="[(v) => !!v || 'Item is required']"
                 ></v-text-field>
               </v-col>
+
+              <v-col cols="12">
+                <v-file-input
+                  v-model="employeeStore.editedEmployee.files"
+                  accept="image/*"
+                  label="Image Input"
+                ></v-file-input>
+              </v-col>
+
             </v-row>
           </v-container>
         </v-form>

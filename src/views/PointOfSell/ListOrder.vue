@@ -24,11 +24,11 @@ onMounted(async () => {
 <template>
   <v-navigation-drawer location="right" width="450">
     <v-divider></v-divider>
-    <v-card class="mx-auto font">  
-      <v-table fixed-header height="240px">  
-        <thead>  
+    <v-card class="mx-auto font">
+      <v-table fixed-header height="240px">
+        <thead>
           <!-- รายการสินค้า -->
-          <tr>    
+          <tr>
             <th class="text-center">Name</th>
             <th class="text-center">Qty</th>
             <th class="text-center"></th>
