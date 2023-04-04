@@ -2,11 +2,9 @@
 import { ref } from "vue";
 import type { VForm } from "vuetify/components";
 import { useAuthStore } from "@/stores/auth";
-import { useUserStore } from "@/stores/user";
 
 const authStore = useAuthStore();
-const userStore = useUserStore();
-
+const showPassword = ref(false);
 const loginName = ref("");
 const password = ref("");
 const valid = ref(true);
@@ -100,16 +98,14 @@ const reset = () => {
                   ></v-text-field> -->
                   <v-text-field
                     :append-inner-icon="
-                      userStore.showPassword ? 'mdi-eye-off' : 'mdi-eye'
+                      showPassword ? 'mdi-eye-off' : 'mdi-eye'
                     "
-                    :type="userStore.showPassword ? 'text' : 'password'"
+                    :type="showPassword ? 'text' : 'password'"
                     density="compact"
                     placeholder="Enter your password"
                     prepend-inner-icon="mdi-lock-outline"
                     variant="outlined"
-                    @click:append-inner="
-                      userStore.showPassword = !userStore.showPassword
-                    "
+                    @click:append-inner="showPassword = !showPassword"
                     v-model="password"
                     :rules="[
                       (v) => !!v || 'Password is required',
