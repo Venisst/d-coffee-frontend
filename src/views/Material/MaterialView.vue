@@ -1,5 +1,9 @@
 <script lang="ts" setup>
+<<<<<<< HEAD
+import { useMaterialStore } from "@/stores/material";
+=======
 import { useMaterialStore } from "@/stores/materia";
+>>>>>>> 16cb72acf49a326b7235dc5757fa3513f0a5ecb4
 import { onMounted, ref } from "vue";
 import MaterialNav from "./MaterialNav.vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
@@ -117,7 +121,9 @@ const deleteMaterial = async (id: number) => {
         </div>
       </v-col> -->
 
-      <v-col class="ma-2 ml-lg-16 pa-2">
+      <v-spacer></v-spacer>
+
+      <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
         <div style="width: 500px">
           <v-text-field
             density="compact"
@@ -128,14 +134,12 @@ const deleteMaterial = async (id: number) => {
             hide-details
           ></v-text-field>
         </div>
-      </v-col>
-
-      <v-col class="ma-2 pa-2">
-        <div>
-          <v-btn @click="materialStore.navDraw = true" color="green"
-            ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon
-          ></v-btn>
-        </div>
+        <v-btn class="ma-5" @click="materialStore.navDraw = true" color="green"
+          ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
+        </v-btn>
+        <v-btn width="" color="green"
+          ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
+        ></v-btn>
       </v-col>
     </v-row>
   </v-container>
@@ -156,8 +160,19 @@ const deleteMaterial = async (id: number) => {
           <th></th>
         </tr>
       </thead>
-      <tbody>
-        <tr v-for="item of materialStore.materials" :key="item.mat_id">
+      <tbody
+        v-for="(item, index) of materialStore.materials"
+        :key="item.mat_id"
+      >
+        <tr
+          :class="[
+            index % 2 === 0
+              ? 'bg-white'
+              : index % 1 === 0
+              ? 'bg-brown-lighten-4'
+              : '',
+          ]"
+        >
           <td>{{ item.mat_id }}</td>
           <td>{{ item.mat_name }}</td>
           <td>{{ item.mat_quantity }}</td>

@@ -1,76 +1,108 @@
+<!-- Check mat -->
 <script lang="ts" setup>
-import { useMaterialStore } from "@/stores/materia";
-import { onMounted } from "vue";
-
+// import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
+import { useMaterialStore } from "@/stores/material.js";
+import { ref } from "vue";
+import type { VForm } from "vuetify/components";
+const form = ref<VForm | null>(null);
 const materialStore = useMaterialStore();
-
-onMounted(async () => {
-  await materialStore.getMaterials();
-});
+// const checkMatStore = useCheckMaterialStore();
+async function save() {
+  const { valid } = await form.value!.validate();
+  if (valid) {
+    await materialStore.saveMaterial();
+  }
+}
 </script>
+
 <template>
-  <v-container>
-    <v-row no-gutters class="ml-15">
-      <v-col cols="2" class="ma-2 pa-2 ml-16">
-        <div style="width: 250px">
-          <v-select
-            density="compact"
-            label="Status"
-            :items="['สินค้าทั้งหมด', 'สินค้าที่ใกล้หมด', 'สินค้าที่หมดแล้ว']"
-            variant="solo"
-          ></v-select>
-        </div>
-      </v-col>
+  <v-navigation-drawer
+    elevation="7"
+    v-model="materialStore.navDraw"
+    location="right"
+    width="450"
+  >
+    <!-- Detail item in stock -->
+    <v-card class="ma-5" width="400" color="brown-darken-1" rounded="lg">
+      <v-card-title>Detail</v-card-title>
+      <v-card-text>
+        <v-form>
+          <v-row>
+            <v-col cols="12">
+              <v-text-field
+                variant="outlined"
+                color="brown-darken-3"
+                label="Material Name*"
+                required
+                v-model="materialStore.editMaterial.mat_name"
+                :rules="[(v) => !!v || 'Item is require']"
+              ></v-text-field>
+            </v-col>
 
-      <v-col class="ma-2 ml-lg-16 pa-2">
-        <div style="width: 500px">
-          <v-text-field
-            density="compact"
-            variant="solo"
-            label="Search"
-            append-inner-icon="mdi-magnify"
-            single-line
-            hide-details
-          ></v-text-field>
-        </div>
-      </v-col>
+            <v-col cols="12">
+              <v-text-field
+                variant="outlined"
+                color="brown-darken-3"
+                label="Material Quantity*"
+                v-model="materialStore.editMaterial.mat_quantity"
+              ></v-text-field>
+            </v-col>
 
-      <v-col class="ma-2 pa-2">
-        <div>
-          <v-btn color="green"
-            ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon
-          ></v-btn>
-        </div>
-      </v-col>
-    </v-row>
-  </v-container>
+            <v-col cols="12">
+              <v-text-field
+                variant="outlined"
+                color="brown-darken-3"
+                label="Material Unit*"
+                required
+                v-model="materialStore.editMaterial.mat_unit"
+                :rules="[(v) => !!v || 'Item is require']"
+              ></v-text-field>
+            </v-col>
 
-  <v-card-text> </v-card-text>
+            <v-col cols="12">
+              <v-text-field
+                variant="outlined"
+                color="brown-darken-3"
+                label="Material Min*"
+                required
+                v-model="materialStore.editMaterial.mat_min_quantity"
+                :rules="[(v) => !!v || 'Item is require']"
+              ></v-text-field>
+            </v-col>
 
-  <!-- Show List Stock -->
-  <v-container>
-    <v-table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Quantity</th>
-          <th>Unit</th>
-          <th>Price Per Unit</th>
-          <th>Status</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr v-for="item of materialStore.materials" :key="item.mat_id">
-          <td>{{ item.mat_id }}</td>
-          <td>{{ item.mat_name }}</td>
-          <td>{{ item.mat_quantity }}</td>
-          <td>{{ item.mat_unit }}</td>
-          <td>{{ item.mat_price_per_unit }}</td>
-          <td>{{ item.mat_min_quantity }}</td>
-          <td></td>
-        </tr>
-      </tbody>
-    </v-table>
-  </v-container>
+            <v-col cols="12">
+              <v-text-field
+                variant="outlined"
+                color="brown-darken-3"
+                label="Material Price Per Unit*"
+                required
+                v-model="materialStore.editMaterial.mat_price_per_unit"
+                :rules="[(v) => !!v || 'Item is require']"
+              >
+              </v-text-field>
+            </v-col>
+          </v-row>
+        </v-form>
+      </v-card-text>
+
+      <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn
+          class="ma-2"
+          icon="mdi-close-circle"
+          color="red-lighten-2"
+          size="x-large"
+          @click="materialStore.navDraw = false"
+        ></v-btn>
+        <v-btn
+          class="ma-2"
+          icon="mdi-checkbox-marked-circle"
+          color="green-lighten-1"
+          size="x-large"
+          @click="save"
+        >
+        </v-btn>
+      </v-card-actions>
+    </v-card>
+  </v-navigation-drawer>
 </template>
