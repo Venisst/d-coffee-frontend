@@ -157,14 +157,14 @@ const CASH = ref(0);
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Cash</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ CASH }} THB</v-col
+          >{{ OrderStore.CASH }} THB</v-col
         >
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Change</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ change }} THB</v-col
+          >{{ OrderStore.change }} THB</v-col
         >
       </v-row>
       <v-divider class="ma-5 border-opacity-25"></v-divider>
@@ -204,7 +204,7 @@ const CASH = ref(0);
                 <v-form @submit.prevent>
                   <v-text-field
                     label="Cash"
-                    v-model="CASH"
+                    v-model="OrderStore.CASH"
                     prefix="฿"
                     clearable
                   ></v-text-field>
