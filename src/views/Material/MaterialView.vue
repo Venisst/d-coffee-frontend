@@ -1,15 +1,8 @@
 <script lang="ts" setup>
-import { useMaterialStore } from "@/stores/materia";
-import { onMounted,ref } from "vue";
+import { useMaterialStore } from "@/stores/material";
+import { onMounted, ref } from "vue";
 import MaterialNav from "./MaterialNav.vue";
-<<<<<<< HEAD
-=======
-<<<<<<< HEAD
-=======
 import ConfirmDialog from "../ConfirmDialog.vue";
->>>>>>> 74da07eb27403f96fc2035fa91247351d6a86d2a
->>>>>>> 0be1f298b619df01c1ebc7c8c86e7253ccdbb9a6
-
 const materialStore = useMaterialStore();
 const confirmDlg = ref();
 
@@ -18,10 +11,15 @@ onMounted(async () => {
 });
 
 const deleteMaterial = async (id: number) => {
-  try{
-    await confirmDlg.value.openDialog("Please Confirm", `คุณต้องการลบ ${id} หรือไม่`)
+  try {
+    await confirmDlg.value.openDialog(
+      "Please Confirm",
+      `คุณต้องการลบ ${id} หรือไม่`
+    );
     await materialStore.deleteMaterial(id);
-  } catch (e) { /* empty */ }
+  } catch (e) {
+    /* empty */
+  }
 };
 </script>
 
@@ -119,7 +117,9 @@ const deleteMaterial = async (id: number) => {
         </div>
       </v-col> -->
 
-      <v-col class="ma-2 ml-lg-16 pa-2">
+      <v-spacer></v-spacer>
+
+      <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
         <div style="width: 500px">
           <v-text-field
             density="compact"
@@ -130,14 +130,12 @@ const deleteMaterial = async (id: number) => {
             hide-details
           ></v-text-field>
         </div>
-      </v-col>
-
-      <v-col class="ma-2 pa-2">
-        <div>
-          <v-btn @click="materialStore.navDraw = true" color="green"
-            ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon
-          ></v-btn>
-        </div>
+        <v-btn class="ma-5" @click="materialStore.navDraw = true" color="green"
+          ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
+        </v-btn>
+        <v-btn width="" color="green"
+          ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
+        ></v-btn>
       </v-col>
     </v-row>
   </v-container>
@@ -158,8 +156,19 @@ const deleteMaterial = async (id: number) => {
           <th></th>
         </tr>
       </thead>
-      <tbody>
-        <tr v-for="item of materialStore.materials" :key="item.mat_id">
+      <tbody
+        v-for="(item, index) of materialStore.materials"
+        :key="item.mat_id"
+      >
+        <tr
+          :class="[
+            index % 2 === 0
+              ? 'bg-white'
+              : index % 1 === 0
+              ? 'bg-brown-lighten-4'
+              : '',
+          ]"
+        >
           <td>{{ item.mat_id }}</td>
           <td>{{ item.mat_name }}</td>
           <td>{{ item.mat_quantity }}</td>

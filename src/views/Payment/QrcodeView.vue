@@ -29,9 +29,7 @@ const dialog = ref(false);
 
       <v-card>
         <v-card-text>
-          <v-img
-            src="/img/Qr.png"
-          ></v-img>
+          <v-img src="/img/Qr.png"></v-img>
         </v-card-text>
         <v-card-actions>
           <v-btn color="primary" block @click="dialog = false">Close</v-btn>

@@ -16,7 +16,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
     email: "",
     address: "",
     position: "",
-    wage: 0
+    wage: 0,
   });
 
   watch(dialog, (newDialog, oldDialog) => {
@@ -28,7 +28,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
         email: "",
         address: "",
         position: "",
-        wage: 0
+        wage: 0,
       };
     }
   });
