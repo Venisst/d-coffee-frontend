@@ -12,16 +12,12 @@ export const useEmployeeStore = defineStore("Employee", () => {
   const employees = ref<Employee[]>([]);
   const editedEmployee = ref<Employee & { files: File[] }>({
     name: "",
-    image: "no_img.jpg",
     tel: "",
     email: "",
     address: "",
     position: "",
     wage: 0,
-<<<<<<< HEAD
-=======
     files: [],
->>>>>>> 16cb72acf49a326b7235dc5757fa3513f0a5ecb4
   });
 
   watch(dialog, (newDialog, oldDialog) => {
@@ -29,16 +25,12 @@ export const useEmployeeStore = defineStore("Employee", () => {
     if (!newDialog) {
       editedEmployee.value = {
         name: "",
-        image: "no_img.jpg",
         tel: "",
         email: "",
         address: "",
         position: "",
         wage: 0,
-<<<<<<< HEAD
-=======
         files: [],
->>>>>>> 16cb72acf49a326b7235dc5757fa3513f0a5ecb4
       };
     }
   });
