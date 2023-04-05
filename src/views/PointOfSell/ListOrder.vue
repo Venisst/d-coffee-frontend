@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import RegisterViewVue from "../Member/RegisterView.vue";
 import SearchMember from "../Member/SearchMember.vue";
 import CreditcardView from "../Payment/CreditcardView.vue";
@@ -12,10 +12,29 @@ const discount = ref(0);
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
 //const UserStore = useUserStore();
+
 onMounted(async () => {
   await productStore.getProducts();
   //await UserStore.getUsers();
   console.log(OrderStore.sumPrice);
+});
+
+//คำนวนภาษี
+const calVAT = computed(() => {
+  return (OrderStore.sumPrice * 7) / 100;
+});
+
+//คำนวนภาษีรวมกับราคาสินค้าทั้งหมด
+const calTotalVAT = computed(() => {
+  return OrderStore.sumPrice + (OrderStore.sumPrice * 7) / 100;
+});
+
+//คำนวนเงินทอน
+const change = computed(() => {
+  return Math.max(
+    CASH.value - OrderStore.sumPrice - (OrderStore.sumPrice * 7) / 100,
+    0
+  );
 });
 
 const dialog = ref(false);
@@ -133,17 +152,14 @@ const CASH = ref(0);
       <v-row>
         <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
         <v-col cols="4" class="pa-0 text-right font-weight-medium"
-          >{{
-            OrderStore.sumPrice + (OrderStore.sumPrice * 7) / 100
-          }}
-          THB</v-col
+          >{{ calTotalVAT }} THB</v-col
         >
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">VAT 7%</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ (OrderStore.sumPrice * 7) / 100 }} THB</v-col
+          >{{ calVAT }} THB</v-col
         >
       </v-row>
 
@@ -157,10 +173,7 @@ const CASH = ref(0);
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Change</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{
-            CASH - OrderStore.sumPrice - (OrderStore.sumPrice * 7) / 100
-          }}
-          THB</v-col
+          >{{ change }} THB</v-col
         >
       </v-row>
       <v-divider class="ma-5 border-opacity-25"></v-divider>
@@ -218,26 +231,13 @@ const CASH = ref(0);
           </v-card>
         </v-dialog>
 
+        <!--Dialog Creditcard-->
         <CreditcardView></CreditcardView>
 
+        <!--Dialog Qrcode-->
         <QrcodeView></QrcodeView>
       </div>
 
-      <!-- button -->
-      <!-- <v-btn
-          pill
-          outlined
-          color="green"
-          style="height: 55px; width: 100%"
-          @Click="OrderStore.openOrder()"
-        >
-          <div class="btn-top"></div>
-          <div>
-            <v-card-text class="text-center mt-2">
-              <strong>summit</strong>
-            </v-card-text>
-          </div>
-        </v-btn> -->
       <div>
         <v-row>
           <v-col>
