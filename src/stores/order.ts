@@ -89,6 +89,7 @@ export const useOrderStore = defineStore("Order", () => {
     OrderView.value.splice(index, 1);
   }
 
+  //คิดจำนวนของ(ชิ้น)
   const sumAmount = computed(() => {
     let sum = 0;
     for (let i = 0; i < OrderItem.value.length; i++) {
@@ -97,6 +98,7 @@ export const useOrderStore = defineStore("Order", () => {
     return sum;
   });
 
+  //คิดราคารวมของ(เงินรวม)
   const sumPrice = computed(() => {
     let sum = 0;
     for (let i = 0; i < OrderView.value.length; i++) {

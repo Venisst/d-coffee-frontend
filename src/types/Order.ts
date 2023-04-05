@@ -11,5 +11,6 @@ export default interface Order {
   deletedDate?: Date;
 
   userId?: number;
+  storeId?: number;
   orderItems?: OrderItem[];
 }

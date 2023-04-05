@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { ref } from "vue";
-
 const dialog = ref(false);
-const MEMBER = ref("");
+const CASH = ref("");
 </script>
 
 <template>
@@ -36,12 +35,9 @@ const MEMBER = ref("");
           <v-sheet width="300" class="mx-auto">
             <v-form @submit.prevent>
               <v-text-field
-                v-model="MEMBER"
-                :rules="[
-                  (v) => !!v || 'Item is required',
-                  (v) => v.length == 10 || 'Length must be lenght 10',
-                ]"
                 label="Cash"
+                v-model="CASH"
+                prefix="฿"
               ></v-text-field>
               <v-btn
                 type="submit"

@@ -1,5 +1,9 @@
 <script lang="ts" setup>
+<<<<<<< HEAD
 import { useMaterialStore } from "@/stores/material";
+=======
+import { useMaterialStore } from "@/stores/materia";
+>>>>>>> 16cb72acf49a326b7235dc5757fa3513f0a5ecb4
 import { onMounted, ref } from "vue";
 import MaterialNav from "./MaterialNav.vue";
 import ConfirmDialog from "../ConfirmDialog.vue";

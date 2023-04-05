@@ -3,6 +3,7 @@ import { useUserStore } from "@/stores/user";
 import { ref } from "vue";
 import type { VForm } from "vuetify/components";
 const form = ref<VForm | null>(null);
+const showPassword = ref(false);
 const userStore = useUserStore();
 async function save() {
   const { valid } = await form.value!.validate();
@@ -17,12 +18,14 @@ async function save() {
       <v-card-title>
         <span class="text-h5">User</span>
       </v-card-title>
-      <v-card-text>
+      <v-card-text >
         <v-form ref="form">
           <v-container>
-            <v-row>
+            <v-row >
               <v-col cols="12">
                 <v-text-field
+              
+        variant="solo"
                   label="Name*"
                   required
                   v-model="userStore.editedUser.name"
@@ -48,9 +51,32 @@ async function save() {
               </v-col>
 
               <v-col cols="12">
+                <v-select
+                  label="Role*"
+                  required
+                  v-model="userStore.editedUser.role"
+                  :rules="[(v) => !!v || 'Please select one']"
+                  :items="['Manager', 'Staff']"
+                ></v-select>
+
+                <!-- <v-text-field
+                  label="Role*"
+                  required
+                  v-model="userStore.editedUser.role"
+                  
+                  ]"
+                ></v-text-field> -->
+              </v-col>
+
+              <v-col cols="12">
                 <v-text-field
+                  :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
+                  :type="showPassword ? 'text' : 'password'"
+                  
+                  placeholder="Enter your password"
+                  variant="solo"
+                  @click:append-inner="showPassword = !showPassword"
                   label="Password*"
-                  type="password"
                   required
                   v-model="userStore.editedUser.password"
                   :rules="[

@@ -9,6 +9,7 @@ export const useUserStore = defineStore("User", () => {
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   const dialog = ref(false);
+
   const users = ref<User[]>([]);
   const editedUser = ref<User>({ role: "", name: "", email: "", password: "" });
 
