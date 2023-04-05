@@ -10,25 +10,28 @@ export const useEmployeeStore = defineStore("Employee", () => {
   const messageStore = useMessageStore();
   const dialog = ref(false);
   const employees = ref<Employee[]>([]);
-  const editedEmployee = ref<Employee>({
+  const editedEmployee = ref<Employee & { files: File[] }>({
     name: "",
+    image: "no_img.jpg",
     tel: "",
     email: "",
     address: "",
     position: "",
     wage: 0,
+    files: [],
   });
-
   watch(dialog, (newDialog, oldDialog) => {
     console.log(newDialog);
     if (!newDialog) {
       editedEmployee.value = {
         name: "",
+        image: "no_img.jpg",
         tel: "",
         email: "",
         address: "",
         position: "",
         wage: 0,
+        files: [],
       };
     }
   });

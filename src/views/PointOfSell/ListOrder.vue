@@ -7,7 +7,6 @@ import SearchMember from "../Member/SearchMember.vue";
 import CreditcardView from "../Payment/CreditcardView.vue";
 import QrcodeView from "../Payment/QrcodeView.vue";
 //import CashDialog from "../Payment/CashDialog.vue";
-const total = ref(0);
 const discount = ref(0);
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
@@ -24,17 +23,9 @@ const calVAT = computed(() => {
   return (OrderStore.sumPrice * 7) / 100;
 });
 
-//คำนวนภาษีรวมกับราคาสินค้าทั้งหมด
-const calTotalVAT = computed(() => {
-  return OrderStore.sumPrice + (OrderStore.sumPrice * 7) / 100;
-});
-
 //คำนวนเงินทอน
 const change = computed(() => {
-  return Math.max(
-    CASH.value - OrderStore.sumPrice - (OrderStore.sumPrice * 7) / 100,
-    0
-  );
+  return Math.max(CASH.value - OrderStore.sumPrice, 0);
 });
 
 const dialog = ref(false);
@@ -152,7 +143,7 @@ const CASH = ref(0);
       <v-row>
         <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
         <v-col cols="4" class="pa-0 text-right font-weight-medium"
-          >{{ calTotalVAT }} THB</v-col
+          >{{ OrderStore.sumPrice }} THB</v-col
         >
       </v-row>
 

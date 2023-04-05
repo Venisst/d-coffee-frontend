@@ -17,6 +17,7 @@ export const useOrderStore = defineStore("Order", () => {
   const dialog = ref(false);
   const member = ref();
   const model = ref(false);
+  const CASH = ref(0);
   const orderList = ref<{ product: Product; amount: number; sum: number }[]>(
     []
   );
@@ -27,6 +28,16 @@ export const useOrderStore = defineStore("Order", () => {
   //   const user = JSON.parse(userString ?? "");
   //   console.log(user);
   // };
+
+  //คำนวนเงินทอน
+  // const change = computed(() => {
+  //   return Math.max(CASH.value - sumPrice.value, 0);
+  // });
+
+  //คำนวนภาษี
+  // const calVAT = computed(() => {
+  //   return (sumPrice.value * 7) / 100;
+  // });
 
   watch(dialog, (newDialog) => {
     if (!newDialog) {

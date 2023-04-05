@@ -91,6 +91,9 @@ const deleteProduct = async (id: number) => {
           <th>Image</th>
           <th>Name</th>
           <th>Price</th>
+          <th>type</th>
+          <th>size</th>
+
           <th>Operations</th>
         </tr>
       </thead>
@@ -105,6 +108,8 @@ const deleteProduct = async (id: number) => {
           </td>
           <td>{{ item.name }}</td>
           <td>{{ item.price }}</td>
+          <td>{{ item.type }}</td>
+          <td>{{ item.size }}</td>
 
           <td>
             <v-btn
