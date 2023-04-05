@@ -18,6 +18,8 @@ export const useProductStore = defineStore("Product", () => {
     categoryId: 1,
     image: "search-empty.png",
     files: [],
+    type: "",
+    size: "",
   });
 
   watch(dialog, (newDialog, oldDialog) => {
@@ -29,6 +31,8 @@ export const useProductStore = defineStore("Product", () => {
         categoryId: 1,
         image: "search-empty.png",
         files: [],
+        type: "",
+        size: "",
       };
     }
   });
