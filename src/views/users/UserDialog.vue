@@ -24,6 +24,7 @@ async function save() {
             <v-row>
               <v-col cols="12">
                 <v-text-field
+                  variant="solo"
                   label="Name*"
                   required
                   v-model="userStore.editedUser.name"
@@ -70,9 +71,8 @@ async function save() {
                 <v-text-field
                   :append-inner-icon="showPassword ? 'mdi-eye-off' : 'mdi-eye'"
                   :type="showPassword ? 'text' : 'password'"
-                  density="compact"
                   placeholder="Enter your password"
-                  variant="outlined"
+                  variant="solo"
                   @click:append-inner="showPassword = !showPassword"
                   label="Password*"
                   required

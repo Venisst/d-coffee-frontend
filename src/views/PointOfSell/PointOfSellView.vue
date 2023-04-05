@@ -25,8 +25,17 @@ onMounted(async () => {
   <v-container>
     <v-row>
       <v-spacer></v-spacer>
-      <v-col cols="5"
-        ><v-text-field label="Search" dense flat></v-text-field>
+      <v-col>
+        <div style="width: 350px">
+          <v-text-field
+            density="compact"
+            variant="solo"
+            label="Search"
+            append-inner-icon="mdi-magnify"
+            single-line
+            hide-details
+          ></v-text-field>
+        </div>
       </v-col>
     </v-row>
 
