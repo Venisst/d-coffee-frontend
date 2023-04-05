@@ -20,6 +20,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
     wage: 0,
     files: [],
   });
+
   watch(dialog, (newDialog, oldDialog) => {
     console.log(newDialog);
     if (!newDialog) {

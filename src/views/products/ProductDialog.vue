@@ -48,6 +48,15 @@ onMounted(async () => {
                 ></v-text-field>
               </v-col>
 
+              <!-- <v-col cols="12">
+                <v-text-field
+                  label="Type*"
+                  required
+                  v-model.number="productStore.editedProduct.type"
+                  :rules="[(v) => !!v || 'Item is required']"
+                ></v-text-field>
+              </v-col> -->
+
               <v-col cols="12">
                 <v-select
                   v-model="productStore.editedProduct.categoryId"
