@@ -51,40 +51,42 @@ const deleteCustomer = async (id: number) => {
     </v-row>
   </v-container>
 
-  <v-table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Tel</th>
+  <v-container>
+    <v-table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Name</th>
+          <th>Tel</th>
 
-        <th>Operations</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr v-for="item of customerStore.customers" :key="item.id">
-        <td>{{ item.id }}</td>
-        <td>{{ item.name }}</td>
-        <td>{{ item.tel }}</td>
+          <th>Operations</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="item of customerStore.customers" :key="item.id">
+          <td>{{ item.id }}</td>
+          <td>{{ item.name }}</td>
+          <td>{{ item.tel }}</td>
 
-        <td>
-          <v-btn
-            icon="mdi-account-edit"
-            variant="text"
-            size="normal"
-            color="green"
-            @click="customerStore.editCustomer(item)"
-          ></v-btn>
-          <v-btn
-            icon="mdi-delete-forever"
-            variant="text"
-            size="normal"
-            color="error"
-            @click="deleteCustomer(item.id!)"
-          ></v-btn>
-        </td>
-      </tr>
-    </tbody>
-  </v-table>
+          <td>
+            <v-btn
+              icon="mdi-account-edit"
+              variant="text"
+              size="normal"
+              color="green"
+              @click="customerStore.editCustomer(item)"
+            ></v-btn>
+            <v-btn
+              icon="mdi-delete-forever"
+              variant="text"
+              size="normal"
+              color="error"
+              @click="deleteCustomer(item.id!)"
+            ></v-btn>
+          </td>
+        </tr>
+      </tbody>
+    </v-table>
+  </v-container>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
