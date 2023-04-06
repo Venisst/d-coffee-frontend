@@ -26,7 +26,7 @@ const deleteUser = async (id: number) => {
   <UserDialog></UserDialog>
   <v-img
     class="bg-white"
-    height="780"
+    height="851"
     src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
     cover
   >
@@ -94,6 +94,6 @@ const deleteUser = async (id: number) => {
         </tbody>
       </v-table>
     </v-container>
-    </v-img>
+  </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
