@@ -31,11 +31,12 @@ const change = computed(() => {
 });
 const tel = ref();
 const dialog = ref(false);
+const memdialog = ref(false);
 const CASH = ref(0);
 </script>
 
 <template>
-  <v-navigation-drawer location="right" width="450">
+  <v-navigation-drawer location="right" width="480">
     <v-divider></v-divider>
     <v-card class="mx-auto font">
       <v-table fixed-header height="240px">
@@ -236,7 +237,7 @@ const CASH = ref(0);
           <v-col>
             <!-- Dialog SearchMember -->
             <div class="text-center">
-              <v-dialog v-model="dialog" width="auto">
+              <v-dialog v-model="memdialog" width="auto">
                 <template v-slot:activator="{ props }">
                   <v-btn
                     color="#E4C520"
