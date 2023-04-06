@@ -17,9 +17,17 @@ export const useOrderStore = defineStore("Order", () => {
   const dialog = ref(false);
   const member = ref();
   const model = ref(false);
-  const orderList = ref<{ product: Product; amount: number; sum: number }[]>(
-    []
-  );
+  const CASH = ref(0);
+  const payment = ref("");
+  const orderList = ref<
+    {
+      product: Product;
+      amount: number;
+      sum: number;
+      receive: number;
+      change: number;
+    }[]
+  >([]);
 
   // const getUser = () => {
   //   const userString = localStorage.getItem("user");
@@ -27,6 +35,16 @@ export const useOrderStore = defineStore("Order", () => {
   //   const user = JSON.parse(userString ?? "");
   //   console.log(user);
   // };
+
+  //คำนวนเงินทอน
+  const change = computed(() => {
+    return Math.max(CASH.value - sumPrice.value, 0);
+  });
+
+  //คำนวนภาษี
+  // const calVAT = computed(() => {
+  //   return (sumPrice.value * 7) / 100;
+  // });
 
   watch(dialog, (newDialog) => {
     if (!newDialog) {
@@ -38,6 +56,7 @@ export const useOrderStore = defineStore("Order", () => {
     orderList.value = [];
     OrderItem.value.splice(0, OrderItem.value.length);
     OrderView.value.splice(0, OrderView.value.length);
+    CASH.value = 0;
   }
 
   function addNewOrderItem(item: Product) {
@@ -119,7 +138,12 @@ export const useOrderStore = defineStore("Order", () => {
         }
     );
 
-    const order = { userId: user.id, orderItems: orderItems };
+    const order = {
+      userId: user.id,
+      orderItems: orderItems,
+      recevied: CASH.value,
+      payment: payment.value,
+    };
     console.log(order);
     try {
       const res = await OrderService.saveOrder(order);
@@ -147,8 +171,8 @@ export const useOrderStore = defineStore("Order", () => {
     orderList,
     openOrder,
     clearOrder,
+    change,
+    CASH,
+    payment,
   };
 });
-function getOrders() {
-  throw new Error("Function not implemented.");
-}
