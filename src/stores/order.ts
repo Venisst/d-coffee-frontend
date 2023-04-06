@@ -18,7 +18,7 @@ export const useOrderStore = defineStore("Order", () => {
   const member = ref();
   const model = ref(false);
   const CASH = ref(0);
-  const payment = ref("");
+  const payment = ref("Cash");
   const orderList = ref<
     {
       product: Product;
