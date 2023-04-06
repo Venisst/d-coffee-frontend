@@ -49,6 +49,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
   async function saveEmployee() {
     loadingStore.isLoading = true;
     try {
+      console.log('editedEmployee:: ',editedEmployee.value.files);
       if (editedEmployee.value.id) {
         const res = await employeeService.updateEmployee(
           editedEmployee.value.id,
