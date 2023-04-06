@@ -40,7 +40,7 @@ onMounted(async () => {
     </v-container>
 
     <v-container>
-      <v-table fixed-header height="620px" class="rounded-lg">
+      <v-table fixed-header height="670px" class="rounded-lg">
         <thead>
           <tr>
             <th>ID</th>
