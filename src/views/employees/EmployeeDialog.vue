@@ -70,7 +70,7 @@ async function save() {
 
               <v-col cols="12">
                 <v-select
-                  :items="['Cashier', 'Barista', 'Waitress', 'Chef']"
+                  :items="['Manager', 'Staff']"
                   label="Position"
                   v-model="employeeStore.editedEmployee.position"
                   required
