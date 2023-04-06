@@ -26,7 +26,7 @@ const deleteCustomer = async (id: number) => {
   <CustomerDialog></CustomerDialog>
   <v-img
     class="bg-white"
-    height="780"
+    height="820"
     src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
     cover
   >
@@ -46,11 +46,11 @@ const deleteCustomer = async (id: number) => {
           </div>
         </v-col>
 
-        <v-col>
+        <!-- <v-col>
           <v-btn @click="customerStore.dialog = true" color="green"
             ><v-icon icon="mdi-account-multiple-plus" size="25"></v-icon
           ></v-btn>
-        </v-col>
+        </v-col> -->
       </v-row>
     </v-container>
 
@@ -72,24 +72,24 @@ const deleteCustomer = async (id: number) => {
 
             <td>
               <v-btn
-                icon="mdi-account-edit"
+                class="ma-2"
                 variant="text"
-                size="normal"
+                icon="mdi-pencil-outline"
                 color="green"
                 @click="customerStore.editCustomer(item)"
               ></v-btn>
               <v-btn
-                icon="mdi-delete-forever"
+                class="ma-2"
                 variant="text"
-                size="normal"
-                color="error"
+                icon="mdi-delete-circle"
+                color="red"
                 @click="deleteCustomer(item.id!)"
               ></v-btn>
             </td>
           </tr>
         </tbody>
       </v-table>
-  </v-container>
+    </v-container>
   </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>

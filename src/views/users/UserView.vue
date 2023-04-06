@@ -26,33 +26,28 @@ const deleteUser = async (id: number) => {
   <UserDialog></UserDialog>
   <v-img
     class="bg-white"
-    height="780"
+    height="820"
     src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
     cover
   >
-    <v-container>
-      <v-row>
-        <v-spacer></v-spacer>
-        <v-col>
-          <div style="width: 450px">
-            <v-text-field
-              density="compact"
-              variant="solo"
-              label="Search"
-              append-inner-icon="mdi-magnify"
-              single-line
-              hide-details
-            ></v-text-field>
-          </div>
+  <v-container>
+    <v-row>
+      <v-col cols="7"></v-col>
+        <v-col class="ml-15">
+          <v-text-field
+          density="compact"
+          variant="solo"
+          label="Search"
+          append-inner-icon="mdi-magnify"
+          single-line
+          hide-details
+          style="width: 300px"
+          ></v-text-field>
         </v-col>
-
-        <v-col class="ma-2 pa-2">
-          <div>
-            <v-btn @click="userStore.dialog = true" color="green"
-              ><v-icon icon="mdi-account-multiple-plus" size="25"></v-icon
-            ></v-btn>
-          </div>
-        </v-col>
+        <v-col class=""><v-btn @click="userStore.dialog = true" color="green-lighten-1">
+          <v-icon icon="mdi-account-multiple-plus" size="25"></v-icon
+        ></v-btn>
+      </v-col>
       </v-row>
     </v-container>
 
@@ -76,17 +71,17 @@ const deleteUser = async (id: number) => {
 
             <td>
               <v-btn
-                icon="mdi-account-edit"
+                class="ma-2"
                 variant="text"
-                size="normal"
+                icon="mdi-pencil-outline"
                 color="green"
                 @click="userStore.editUser(item)"
               ></v-btn>
               <v-btn
-                icon="mdi-delete-forever"
+                class="ma-2"
                 variant="text"
-                size="normal"
-                color="error"
+                icon="mdi-delete-circle"
+                color="red"
                 @click="deleteUser(item.id!)"
               ></v-btn>
             </td>
@@ -94,6 +89,6 @@ const deleteUser = async (id: number) => {
         </tbody>
       </v-table>
     </v-container>
-    </v-img>
+  </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
