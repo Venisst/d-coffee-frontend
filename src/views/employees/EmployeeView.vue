@@ -12,9 +12,12 @@ onMounted(async () => {
 
 <template>
   <EmployeeDialog></EmployeeDialog>
-  <v-img 
+  <v-img
+    class="bg-white"
+    height="760"
     src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
-    class="mx-auto">
+    cover
+  >
     <v-container>
       <v-row>
         <v-spacer></v-spacer>
@@ -41,8 +44,8 @@ onMounted(async () => {
       </v-row>
     </v-container>
 
-    <v-container >
-      <v-table fixed-header height="620px" value="rounded-lg">
+    <v-container>
+      <v-table fixed-header height="620px" class="rounded-lg">
         <thead>
           <tr>
             <th>ID</th>
