@@ -4,7 +4,9 @@ import type CheckInOut from "@/types/CheckInOut";
 import CheckInOuts from "@/services/checkInOut";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
+import checkInOut from "@/services/checkInOut";
 export const useCheckInOut = defineStore("Cio", () => {
+  const email = localStorage.getItem('user');
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   const btn = ref(false);
@@ -21,9 +23,10 @@ export const useCheckInOut = defineStore("Cio", () => {
     loadingStore.isLoading = false;
   }
 
-  async function check(email: string) {
+  async function check() {
+    console.log()
     try {
-      const cioo = await CheckInOuts.check(email);
+      const cioo = await CheckInOuts.check(email!);
       btn.value = cioo.data;
       console.log(btn.value);
     } catch (e) {
@@ -31,14 +34,16 @@ export const useCheckInOut = defineStore("Cio", () => {
     }
   }
 
-  async function saveCio(id: number) {
+  async function saveCio(email:string) {
     loadingStore.isLoading = true;
-    const js = { id: id };
+    const js = {email:email};
     try {
       const ress = await CheckInOuts.saveCio(js);
+      await check()
     } catch (e) {
       console.log(e);
     }
+    
     loadingStore.isLoading = false;
     await getCio();
   }
