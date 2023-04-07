@@ -40,13 +40,12 @@ const tab = ref(null);
                         :elevation="isHovering ? 16 : 2"
                         :class="{ 'on-hover': isHovering }"
                         class="mx-auto"
-                        max-width="430"
+                        max-width="400"
                         v-bind="props"
                       >
                         <!-- รูป -->
-                        <div class="card-img-container ">
+                        <div class="card-img-container">
                           <v-img
-                            :width="383"
                             aspect-ratio="1/1"
                             cover
                             :src="`http://localhost:3000/employee/image/${item.image}`"
@@ -54,7 +53,7 @@ const tab = ref(null);
                             <v-expand-transition>
                               <div
                                 v-if="isHovering"
-                                class="d-flex transition-fast-in-fast-out bg-brown v-card--reveal text-h2"
+                                class="d-flex transition-fast-in-fast-out bg-brown-darken-2 v-card--reveal text-h2"
                                 style="height: 100%"
                               >
                                 <v-card-text>
@@ -215,9 +214,9 @@ const tab = ref(null);
 .card-img-container {
   padding: 7px;
   height: 200px; /* กำหนดขนาดสูงเท่ากัน */
-  width: 420px; /* กำหนดขนาดกว้างเท่ากัน */
+  width: 390px; /* กำหนดขนาดกว้างเท่ากัน */
   height: 310px; /* กำหนดขนาดสูงเท่ากัน */
-  width: 420px; /* กำหนดขนาดกว้างเท่ากัน */
+  width: 345px; /* กำหนดขนาดกว้างเท่ากัน */
   margin: auto; /* กำหนดให้รูปอยู่ตรงกลาง */
 }
 
