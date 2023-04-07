@@ -272,7 +272,7 @@ const CASH = ref(0);
                           block
                           class="mt-2"
                           color="green"
-                          @click="dialog = false"
+                          @click="memdialog = false"
                           >Confirm</v-btn
                         >
                       </v-form>

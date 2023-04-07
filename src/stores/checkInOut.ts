@@ -7,6 +7,7 @@ import { useMessageStore } from "./message";
 export const useCheckInOut = defineStore("Cio", () => {
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
+  const btn = ref(false);
   const cio = ref<CheckInOut[]>([]);
   async function getCio() {
     loadingStore.isLoading = true;
@@ -18,6 +19,16 @@ export const useCheckInOut = defineStore("Cio", () => {
       messageStore.showError("ไม่สามารถดึงข้อมูล CheckInOut ได้");
     }
     loadingStore.isLoading = false;
+  }
+
+  async function check(email: string){
+    try {
+      const cioo = await CheckInOuts.check(email);
+      btn.value = cioo.data;
+      console.log(btn.value);
+    } catch (e) {
+      console.log(e);
+    }
   }
 
   async function saveCio(id: number) {
@@ -32,5 +43,5 @@ export const useCheckInOut = defineStore("Cio", () => {
     await getCio();
   }
 
-  return { cio, getCio, saveCio };
+  return { cio, getCio, saveCio,check,btn};
 });
