@@ -22,7 +22,11 @@ onMounted(async () => {
 
 <template>
   <!-- tab -->
+<<<<<<< HEAD
+  <v-img class="bg-white">
+=======
   <v-img class="bg-color1">
+>>>>>>> c44cc7f30e8a49f32e002cec10eb211f791cefcc
     <v-container>
       <v-row>
         <v-spacer></v-spacer>

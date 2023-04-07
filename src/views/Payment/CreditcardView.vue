@@ -89,7 +89,10 @@ const dialog = ref(false);
                     ]"
                   ></v-text-field>
                 </v-col>
+<<<<<<< HEAD
+=======
 
+>>>>>>> c44cc7f30e8a49f32e002cec10eb211f791cefcc
                 <v-col cols="12">
                   <p>Name on card</p>
                   <v-text-field

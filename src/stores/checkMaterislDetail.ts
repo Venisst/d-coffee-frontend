@@ -7,6 +7,7 @@ import checkMaterialService from "@/services/checkMaterial";
 
 export const useCheckMaterialStore = defineStore("checkMaterial", () => {
   const navDrawCheckMat = ref(false);
+  const dialog = ref(false);
   const materialSrote = useMaterialStore();
   const checkMaterialDetail = ref<CheckMaterialDetail[]>([]);
   const material = ref<Material[]>([]);
@@ -33,5 +34,6 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     navDrawCheckMat,
     checkMaterialDetail,
     editCheckMaterial,
+    dialog,
   };
 });

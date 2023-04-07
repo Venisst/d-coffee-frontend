@@ -3,7 +3,6 @@ import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 import { useMaterialStore } from "@/stores/material.js";
 import { ref } from "vue";
 import type { VForm } from "vuetify/components";
-import CheckMatNav from "./CheckMatNav.vue";
 const form = ref<VForm | null>(null);
 const materialStore = useMaterialStore();
 const checkMatStore = useCheckMaterialStore();
@@ -67,7 +66,7 @@ async function save() {
           icon="mdi-close-circle"
           color="red-lighten-2"
           size="x-large"
-          @click="materialStore.navDraw = false"
+          @click="checkMatStore.navDrawCheckMat = false"
         ></v-btn>
         <v-btn
           class="ma-2"
