@@ -1,5 +1,4 @@
-<script setup lang="ts">
-</script>
+<script setup lang="ts"></script>
 <template>
   <div>
     <!-- ขนาดการ์ดใหญ่ -->
@@ -7,9 +6,7 @@
       <v-container>
         <v-row>
           <!-- ขนาด -->
-          <v-col cols="4" pa-10> 
-            
-          </v-col>
+          <v-col cols="4" pa-10> </v-col>
         </v-row>
       </v-container>
     </v-card>

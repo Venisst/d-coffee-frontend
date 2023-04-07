@@ -3,7 +3,7 @@ export default interface CheckInOut {
 
   date?: string;
 
-  email?:string;
+  email?: string;
 
   time_in?: string;
 

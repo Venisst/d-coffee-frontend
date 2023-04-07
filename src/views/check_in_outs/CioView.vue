@@ -1,4 +1,3 @@
-
 <script lang="ts" setup>
 import { useCheckInOut } from "@/stores/checkInOut";
 import { useUserStore } from "@/stores/user";

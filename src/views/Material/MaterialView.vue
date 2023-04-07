@@ -55,12 +55,9 @@ const deleteMaterial = async (id: number) => {
           ></v-card>
         </v-hover>
       </v-col>
-
-  <v-img
-    class="bg-white"
-   
-    cover
-  >
+    </v-row>
+    </v-container>
+  
     <v-container fluid>
       <v-row>
         <v-col cols="4">
