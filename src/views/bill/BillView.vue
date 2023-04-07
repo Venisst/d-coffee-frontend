@@ -17,7 +17,7 @@ const deleteBill = async (id: number) => {
       "Please Confirm",
       `คุณต้องการลบ ${id} หรือไม่`
     );
-    // await billStore.deleteBill(id);
+    await billStore.deleteBill(id);
   } catch (e) {
     console.log(e);
   }

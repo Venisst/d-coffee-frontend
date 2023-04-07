@@ -89,7 +89,7 @@ export const useBillStore = defineStore("Bill", () => {
   }
   async function editBill() {}
 
-  async function deleteBill(item: BillDetail) {
+  async function deleteBill(id: number) {
     // const index = BillDetail.value.findIndex(
     //   (billDetail) => billDetail.materialId === item.materialId
     // );
