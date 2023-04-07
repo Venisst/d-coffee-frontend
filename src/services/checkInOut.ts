@@ -5,6 +5,7 @@ function getCio() {
 }
 
 function saveCio(Cio: CheckInOut) {
+  console.log(Cio)
   return http.post("/check-in-out", Cio);
 }
 

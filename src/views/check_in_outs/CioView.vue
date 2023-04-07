@@ -1,14 +1,16 @@
+
 <script lang="ts" setup>
 import { useCheckInOut } from "@/stores/checkInOut";
 import { useUserStore } from "@/stores/user";
 import { onMounted, ref } from "vue";
 
 const CioStore = useCheckInOut();
-const userId = localStorage.getItem("id");
+const email = localStorage.getItem("email");
 const isCheckedIn = ref(false);
 
 onMounted(async () => {
   await CioStore.getCio();
+  await CioStore.check();
   // await CioStore.check()
   // set isCheckedIn to true if the user has already checked in today
   isCheckedIn.value = CioStore.cio.some(
@@ -20,19 +22,25 @@ onMounted(async () => {
 const checkInOut = async () => {
   if (isCheckedIn.value) {
     // perform check-out
-    await CioStore.saveCio(parseInt(userId!));
+    await CioStore.saveCio(email!);
     isCheckedIn.value = false;
   } else {
     // perform check-in
-    await CioStore.saveCio(parseInt(userId!));
+    await CioStore.saveCio(email!);
     isCheckedIn.value = true;
   }
+  await CioStore.check();
+  isCheckedIn.value = CioStore.cio.some(
+    (item) =>
+      item.date === new Date().toLocaleDateString() && item.time_out === null
+  );
 };
 </script>
-
 <template>
+  {{ CioStore.btn }}
   <br />
-  <v-btn @click="checkInOut">{{ isCheckedIn ? "Checkout" : "Checkin" }}</v-btn>
+  <v-btn v-if="!CioStore.btn" @click="checkInOut">Checkin</v-btn>
+  <v-btn v-if="!CioStore.btn" @click="checkInOut">Checkout</v-btn>
   <br />
 
   <v-table>

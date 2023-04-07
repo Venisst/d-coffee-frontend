@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import employee from "@/services/employee";
 import LoginView from "@/views/LoginView.vue";
 import { ref } from "vue";
+import user from "@/services/user";
 
 const drawer = ref(true);
 const rail = ref(true);
@@ -20,7 +22,8 @@ const rail = ref(true);
 
     <v-divider></v-divider>
     <!-- v-if=" == 'Staff'" -->
-    <v-list density="compact" nav >
+    <v-list density="compact" nav
+      >
       <v-list-item
         prepend-icon="mdi-home-city"
         title="Dashbord"
