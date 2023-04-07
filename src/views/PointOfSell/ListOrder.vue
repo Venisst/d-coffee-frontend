@@ -109,7 +109,7 @@ const CASH = ref(0);
     </v-card>
     <v-container></v-container>
 
-    <v-container style="height: 165px" class="pt-1 font">
+    <v-container style="height: 165px" class="pt-1 font-color">
       <v-row justify="end"
         ><v-col class="pa-0 ma-1 font-weight-medium">Amount</v-col
         ><v-col cols="4" class="pa-0 text-right font-weight-medium">
@@ -125,7 +125,7 @@ const CASH = ref(0);
       >
 
       <v-divider class="ma-5 border-opacity-25"></v-divider>
-      <v-row justify="end"
+      <v-row justify="end" class=""
         ><v-col class="pa-0 ma-1 font-weight-medium">Member</v-col></v-row
       >
 
@@ -272,7 +272,7 @@ const CASH = ref(0);
                           block
                           class="mt-2"
                           color="green"
-                          @click="dialog = false"
+                          @click="memdialog = false"
                           >Confirm</v-btn
                         >
                       </v-form>
@@ -313,6 +313,9 @@ const CASH = ref(0);
 .btn-top {
   position: absolute;
   top: 0;
+}
+.font-color {
+  color: rgb(0, 0, 0);
 }
 .font {
   font-size: 14px;
