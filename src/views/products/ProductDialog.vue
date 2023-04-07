@@ -44,7 +44,7 @@ onMounted(async () => {
                   label="Price*"
                   required
                   v-model.number="productStore.editedProduct.price"
-                  :rules="[(v) => !!v || 'Item is required']"
+                  :rules="[(v) => v >= 0 || 'Price must be positive ']"
                 ></v-text-field>
               </v-col>
 
