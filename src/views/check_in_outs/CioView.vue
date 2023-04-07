@@ -9,6 +9,7 @@ const isCheckedIn = ref(false);
 
 onMounted(async () => {
   await CioStore.getCio();
+  // await CioStore.check()
   // set isCheckedIn to true if the user has already checked in today
   isCheckedIn.value = CioStore.cio.some(
     (item) =>

@@ -3,7 +3,10 @@ import { useMaterialStore } from "@/stores/material";
 import { onMounted, ref } from "vue";
 import MaterialNav from "./MaterialNav.vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
+import CheckMatNav from "./CheckMatNav.vue";
+import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 const materialStore = useMaterialStore();
+const checkMatStore = useCheckMaterialStore();
 const confirmDlg = ref();
 
 onMounted(async () => {
@@ -25,6 +28,7 @@ const deleteMaterial = async (id: number) => {
 
 <template>
   <MaterialNav />
+  
   <v-img
     class="bg-white"
     src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
