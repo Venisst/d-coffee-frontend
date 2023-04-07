@@ -19,8 +19,8 @@ const rail = ref(true);
     ></v-btn>
 
     <v-divider></v-divider>
-
-    <v-list density="compact" nav>
+    <!-- v-if=" == 'Staff'" -->
+    <v-list density="compact" nav >
       <v-list-item
         prepend-icon="mdi-home-city"
         title="Dashbord"
