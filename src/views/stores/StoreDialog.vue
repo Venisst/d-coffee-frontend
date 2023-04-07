@@ -10,6 +10,7 @@ async function save() {
     await storeStore.saveStore();
   }
 }
+
 </script>
 <template>
   <VDialog v-model="storeStore.dialog" persistent width="1024">

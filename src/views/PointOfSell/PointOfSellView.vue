@@ -22,12 +22,39 @@ onMounted(async () => {
 
 <template>
   <!-- tab -->
-  <v-img
-    class="bg-white"
-    height="790"
-    src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
-    cover
-  >
+<<<<<<< HEAD
+  <v-container>
+    <v-row>
+      <v-spacer></v-spacer>
+      <v-col>
+        <div style="width: 350px">
+          <v-text-field
+            density="compact"
+            variant="solo"
+            label="Search"
+            append-inner-icon="mdi-magnify"
+            single-line
+            hide-details
+          ></v-text-field>
+        </div>
+      </v-col>
+    </v-row>
+
+    <v-row>
+      <v-col>
+        <v-card
+          ><v-tabs
+            v-model="productStore.category"
+            bg-color="brown-darken-2"
+            grow
+          >
+            <v-tab
+              v-for="item of categoryStore.categories"
+              :value="item.id"
+              :key="item.id"
+              ><h3>{{ item.name }}</h3></v-tab
+=======
+  <v-img class="bg-white">
     <v-container>
       <v-row>
         <v-spacer></v-spacer>
@@ -53,6 +80,7 @@ onMounted(async () => {
               v-model="productStore.category"
               bg-color="brown-darken-2"
               grow
+>>>>>>> 6872f91f2ae9d52e2892e3b09fb20d119c2d6e5f
             >
               <v-tab
                 v-for="item of categoryStore.categories"
@@ -81,7 +109,7 @@ onMounted(async () => {
                       <v-card
                         :elevation="isHovering ? 16 : 2"
                         :class="{ 'on-hover': isHovering }"
-                        class="mx-auto"
+                        class="mx-auto card-color font"
                         max-width="344"
                         v-bind="props"
                         @Click="OrderStore.addNewOrderItem(item)"
@@ -114,6 +142,13 @@ onMounted(async () => {
 </template>
 
 <style>
+.card-color {
+  background-color: #795447;
+  /* #795548 */
+}
+.font {
+  color: aliceblue;
+}
 .card-img-container {
   height: 300px; /* กำหนดขนาดสูงเท่ากัน */
   width: 330px; /* กำหนดขนาดกว้างเท่ากัน */

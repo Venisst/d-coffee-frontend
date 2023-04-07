@@ -78,6 +78,18 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
+    {
+      path: "/bill",
+      name: "Bill",
+      components: {
+        default: () => import("../views/bill/BillView.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
 
     {
       path: "/user",

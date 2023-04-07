@@ -4,7 +4,7 @@ import type Customer from "@/types/Customer";
 import customerService from "@/services/customer";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
-import customer from "@/services/customer";
+// import customer from "@/services/customer";
 
 export const useCustomerStore = defineStore("Customer", () => {
   const loadingStore = useLoadingStore();
