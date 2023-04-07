@@ -57,6 +57,13 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
+        prepend-icon="mdi-receipt-text-check"
+        title="Bill"
+        value="bill"
+        to="/bill"
+      ></v-list-item>
+
+      <v-list-item
         prepend-icon="mdi-account"
         title="User"
         value="user"
