@@ -10,6 +10,7 @@ export const useCustomerStore = defineStore("Customer", () => {
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   const dialog = ref(false);
+  const discount = ref(0);
   const customers = ref<Customer[]>([]);
   const editedCustomer = ref<Customer>({ name: "", tel: "" });
 
@@ -67,9 +68,14 @@ export const useCustomerStore = defineStore("Customer", () => {
     editedCustomer.value = JSON.parse(JSON.stringify(customer));
     dialog.value = true;
   }
+
   const findCustomer = (tel: string) => {
     const find = customers.value.find((item) => item.tel === tel);
-    return find;
+    if (find) {
+      discount.value = -5;
+      return find;
+    }
+    return null;
   };
 
   return {

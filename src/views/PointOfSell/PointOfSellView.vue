@@ -22,7 +22,7 @@ onMounted(async () => {
 
 <template>
   <!-- tab -->
-  <v-img class="bg-white">
+  <v-img class="bg-color1">
     <v-container>
       <v-row>
         <v-spacer></v-spacer>
@@ -76,7 +76,7 @@ onMounted(async () => {
                       <v-card
                         :elevation="isHovering ? 16 : 2"
                         :class="{ 'on-hover': isHovering }"
-                        class="mx-auto card-color font"
+                        class="rounded-xl card-color font"
                         max-width="344"
                         v-bind="props"
                         @Click="OrderStore.addNewOrderItem(item)"
@@ -112,6 +112,9 @@ onMounted(async () => {
 .card-color {
   background-color: #795447;
   /* #795548 */
+}
+.bg-color1 {
+  background-color: #ffffff;
 }
 .font {
   color: aliceblue;

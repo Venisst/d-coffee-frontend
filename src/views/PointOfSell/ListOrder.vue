@@ -3,7 +3,6 @@ import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
 import { ref, onMounted, computed } from "vue";
 import RegisterViewVue from "../Member/RegisterView.vue";
-import SearchMember from "../Member/SearchMember.vue";
 import CreditcardView from "../Payment/CreditcardView.vue";
 import QrcodeView from "../Payment/QrcodeView.vue";
 import { useCustomerStore } from "@/stores/customer";
@@ -25,14 +24,16 @@ const calVAT = computed(() => {
   return (OrderStore.sumPrice * 7) / 100;
 });
 
+//คิดเงินลดราคาเมื่อมีสมาชิกในระบบ
+
 //คำนวนเงินทอน
-const change = computed(() => {
-  return Math.max(CASH.value - OrderStore.sumPrice, 0);
-});
+// const change = computed(() => {
+//   return Math.max(CASH.value - OrderStore.sumPrice, 0);
+// });
 const tel = ref();
 const dialog = ref(false);
 const memdialog = ref(false);
-const CASH = ref(0);
+// const CASH = ref(0);
 </script>
 
 <template>
