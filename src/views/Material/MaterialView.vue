@@ -1,13 +1,12 @@
 <script lang="ts" setup>
-<<<<<<< HEAD
 import { useMaterialStore } from "@/stores/material";
-=======
-import { useMaterialStore } from "@/stores/materia";
->>>>>>> 16cb72acf49a326b7235dc5757fa3513f0a5ecb4
 import { onMounted, ref } from "vue";
 import MaterialNav from "./MaterialNav.vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
+import CheckMatNav from "./CheckMatNav.vue";
+import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 const materialStore = useMaterialStore();
+const checkMatStore = useCheckMaterialStore();
 const confirmDlg = ref();
 
 onMounted(async () => {
@@ -29,6 +28,7 @@ const deleteMaterial = async (id: number) => {
 
 <template>
   <MaterialNav />
+  <CheckMatNav />
   <v-container fluid>
     <v-row>
       <v-col cols="4">
@@ -134,10 +134,21 @@ const deleteMaterial = async (id: number) => {
             hide-details
           ></v-text-field>
         </div>
-        <v-btn class="ma-5" @click="materialStore.navDraw = true" color="green"
+        <v-btn
+          class="ma-5"
+          @click="
+            materialStore.navDraw = true;
+            checkMatStore.navDrawCheckMat = false;
+          "
+          color="green"
           ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
         </v-btn>
-        <v-btn width="" color="green"
+        <v-btn
+          @click="
+            checkMatStore.navDrawCheckMat = true;
+            materialStore.navDraw = false;
+          "
+          color="green"
           ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
         ></v-btn>
       </v-col>
@@ -169,7 +180,7 @@ const deleteMaterial = async (id: number) => {
             index % 2 === 0
               ? 'bg-white'
               : index % 1 === 0
-              ? 'bg-brown-lighten-4'
+              ? 'bg-grey-lighten-2'
               : '',
           ]"
         >
@@ -223,7 +234,6 @@ const deleteMaterial = async (id: number) => {
     </v-table>
   </v-container>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
-  <v-contaimer> </v-contaimer>
 </template>
 
 <style scoped>

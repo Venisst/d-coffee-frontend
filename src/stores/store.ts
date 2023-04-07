@@ -66,6 +66,7 @@ export const useStoreStore = defineStore("Store", () => {
     editedStore.value = JSON.parse(JSON.stringify(store));
     dialog.value = true;
   }
+
   return {
     stores,
     getStores,

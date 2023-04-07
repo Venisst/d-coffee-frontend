@@ -18,10 +18,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
     address: "",
     position: "",
     wage: 0,
-<<<<<<< HEAD
-=======
     files: [],
->>>>>>> 16cb72acf49a326b7235dc5757fa3513f0a5ecb4
   });
 
   watch(dialog, (newDialog, oldDialog) => {
@@ -35,10 +32,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
         address: "",
         position: "",
         wage: 0,
-<<<<<<< HEAD
-=======
         files: [],
->>>>>>> 16cb72acf49a326b7235dc5757fa3513f0a5ecb4
       };
     }
   });

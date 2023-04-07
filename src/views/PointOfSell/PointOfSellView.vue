@@ -37,7 +37,6 @@ onMounted(async () => {
           ></v-text-field>
         </div>
       </v-col>
-
     </v-row>
 
     <v-row>
