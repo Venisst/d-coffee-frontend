@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import { useEmployeeStore } from "@/stores/employee";
-import { onMounted,ref } from "vue";
+import { onMounted, ref } from "vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
 import EmployeeDialog from "./EmployeeDialog.vue";
 const employeeStore = useEmployeeStore();
