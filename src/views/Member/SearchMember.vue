@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import customer from "@/services/customer";
+import type Customer from "@/types/Customer";
+import { useCustomerStore } from "@/stores/customer";
 import { ref } from "vue";
-
+const tel = ref();
 const dialog = ref(false);
-const MEMBER = ref("");
 </script>
 
 <template>
@@ -29,12 +31,13 @@ const MEMBER = ref("");
           <v-sheet width="300" class="mx-auto">
             <v-form @submit.prevent>
               <v-text-field
-                v-model="MEMBER"
+                v-model="tel"
                 :rules="[
                   (v) => !!v || 'Item is required',
                   (v) => v.length == 10 || 'Length must be lenght 10',
                 ]"
                 label="Tel"
+                clearable
               ></v-text-field>
               <v-btn
                 type="submit"

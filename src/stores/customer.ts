@@ -4,6 +4,7 @@ import type Customer from "@/types/Customer";
 import customerService from "@/services/customer";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
+// import customer from "@/services/customer";
 
 export const useCustomerStore = defineStore("Customer", () => {
   const loadingStore = useLoadingStore();
@@ -66,6 +67,11 @@ export const useCustomerStore = defineStore("Customer", () => {
     editedCustomer.value = JSON.parse(JSON.stringify(customer));
     dialog.value = true;
   }
+  const findCustomer = (tel: string) => {
+    const find = customers.value.find((item) => item.tel === tel);
+    return find;
+  };
+
   return {
     customers,
     getCustomers,
@@ -74,5 +80,6 @@ export const useCustomerStore = defineStore("Customer", () => {
     saveCustomer,
     editCustomer,
     deleteCustomer,
+    findCustomer,
   };
 });

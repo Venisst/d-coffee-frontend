@@ -70,7 +70,7 @@ async function save() {
 
               <v-col cols="12">
                 <v-select
-                  :items="['Cashier', 'Barista', 'Waitress', 'Chef']"
+                  :items="['Manager', 'Staff']"
                   label="Position"
                   v-model="employeeStore.editedEmployee.position"
                   required
@@ -90,6 +90,7 @@ async function save() {
               <v-col cols="12">
                 <v-file-input
                   v-model="employeeStore.editedEmployee.files"
+                  :placeholder="employeeStore.editedEmployee.image"
                   accept="image/*"
                   label="Image Input"
                 ></v-file-input>

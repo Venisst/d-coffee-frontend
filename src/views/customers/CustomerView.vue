@@ -24,67 +24,72 @@ const deleteCustomer = async (id: number) => {
 </script>
 <template>
   <CustomerDialog></CustomerDialog>
-  <v-container>
-    <v-row>
-      <v-spacer></v-spacer>
-      <v-col>
-        <div style="width: 450px">
-          <v-text-field
-            density="compact"
-            variant="solo"
-            label="Search"
-            append-inner-icon="mdi-magnify"
-            single-line
-            hide-details
-          ></v-text-field>
-        </div>
-      </v-col>
+  <v-img
+    class="bg-white"
+    height="820"
+    src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
+    cover
+  >
+    <v-container>
+      <v-row>
+        <v-spacer></v-spacer>
+        <v-col>
+          <div style="width: 450px">
+            <v-text-field
+              density="compact"
+              variant="solo"
+              label="Search"
+              append-inner-icon="mdi-magnify"
+              single-line
+              hide-details
+            ></v-text-field>
+          </div>
+        </v-col>
 
-      <v-col>
-        <v-btn
-          icon="mdi-account-multiple-plus"
-          variant="text"
-          color="green"
-          @click="customerStore.dialog = true"
-        ></v-btn>
-      </v-col>
-    </v-row>
-  </v-container>
-
-  <v-table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Tel</th>
-
-        <th>Operations</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr v-for="item of customerStore.customers" :key="item.id">
-        <td>{{ item.id }}</td>
-        <td>{{ item.name }}</td>
-        <td>{{ item.tel }}</td>
-
-        <td>
-          <v-btn
-            icon="mdi-account-edit"
-            variant="text"
-            size="normal"
-            color="green"
-            @click="customerStore.editCustomer(item)"
+        <!-- <v-col>
+          <v-btn @click="customerStore.dialog = true" color="green"
+            ><v-icon icon="mdi-account-multiple-plus" size="25"></v-icon
           ></v-btn>
-          <v-btn
-            icon="mdi-delete-forever"
-            variant="text"
-            size="normal"
-            color="error"
-            @click="deleteCustomer(item.id!)"
-          ></v-btn>
-        </td>
-      </tr>
-    </tbody>
-  </v-table>
+        </v-col> -->
+      </v-row>
+    </v-container>
+
+    <v-container class="rounded-lg">
+      <v-table fixed-header height="620px">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Tel</th>
+            <th>Operations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="item of customerStore.customers" :key="item.id">
+            <td>{{ item.id }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.tel }}</td>
+
+            <td>
+              <v-btn
+                class="ma-2"
+                variant="text"
+                icon="mdi-pencil-outline"
+                color="green"
+                @click="customerStore.editCustomer(item)"
+              ></v-btn>
+              <v-btn
+                class="ma-2"
+                variant="text"
+                icon="mdi-delete-circle"
+                color="red"
+                @click="deleteCustomer(item.id!)"
+              ></v-btn>
+            </td>
+          </tr>
+        </tbody>
+      </v-table>
+    </v-container>
+  </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>

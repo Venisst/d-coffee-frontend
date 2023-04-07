@@ -1,29 +1,42 @@
 <script lang="ts" setup>
 import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import RegisterViewVue from "../Member/RegisterView.vue";
 import SearchMember from "../Member/SearchMember.vue";
 import CreditcardView from "../Payment/CreditcardView.vue";
 import QrcodeView from "../Payment/QrcodeView.vue";
+import { useCustomerStore } from "@/stores/customer";
+const findtel = useCustomerStore();
 //import CashDialog from "../Payment/CashDialog.vue";
-const total = ref(0);
 const discount = ref(0);
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
 //const UserStore = useUserStore();
+
 onMounted(async () => {
   await productStore.getProducts();
   //await UserStore.getUsers();
   console.log(OrderStore.sumPrice);
 });
 
+//คำนวนภาษี
+const calVAT = computed(() => {
+  return (OrderStore.sumPrice * 7) / 100;
+});
+
+//คำนวนเงินทอน
+const change = computed(() => {
+  return Math.max(CASH.value - OrderStore.sumPrice, 0);
+});
+const tel = ref();
 const dialog = ref(false);
+const memdialog = ref(false);
 const CASH = ref(0);
 </script>
 
 <template>
-  <v-navigation-drawer location="right" width="450">
+  <v-navigation-drawer location="right" width="480">
     <v-divider></v-divider>
     <v-card class="mx-auto font">
       <v-table fixed-header height="240px">
@@ -96,7 +109,7 @@ const CASH = ref(0);
     </v-card>
     <v-container></v-container>
 
-    <v-container style="height: 165px" class="pt-1 font">
+    <v-container style="height: 165px" class="pt-1 font-color">
       <v-row justify="end"
         ><v-col class="pa-0 ma-1 font-weight-medium">Amount</v-col
         ><v-col cols="4" class="pa-0 text-right font-weight-medium">
@@ -112,15 +125,15 @@ const CASH = ref(0);
       >
 
       <v-divider class="ma-5 border-opacity-25"></v-divider>
-      <v-row justify="end"
+      <v-row justify="end" class=""
         ><v-col class="pa-0 ma-1 font-weight-medium">Member</v-col></v-row
       >
 
-      <v-row justify="end"
+      <v-row justify="end" v-if="findtel.findCustomer(tel)"
         ><v-col class="pa-0 ma-1 text-medium-emphasis">Name:</v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >Jennie Kim</v-col
-        ></v-row
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
+          findtel.findCustomer(tel)?.name
+        }}</v-col></v-row
       >
 
       <v-row justify="end"
@@ -133,34 +146,28 @@ const CASH = ref(0);
       <v-row>
         <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
         <v-col cols="4" class="pa-0 text-right font-weight-medium"
-          >{{
-            OrderStore.sumPrice + (OrderStore.sumPrice * 7) / 100
-          }}
-          THB</v-col
+          >{{ OrderStore.sumPrice }} THB</v-col
         >
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">VAT 7%</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ (OrderStore.sumPrice * 7) / 100 }} THB</v-col
+          >{{ calVAT }} THB</v-col
         >
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Cash</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ CASH }} THB</v-col
+          >{{ OrderStore.CASH }} THB</v-col
         >
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Change</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{
-            CASH - OrderStore.sumPrice - (OrderStore.sumPrice * 7) / 100
-          }}
-          THB</v-col
+          >{{ OrderStore.change }} THB</v-col
         >
       </v-row>
       <v-divider class="ma-5 border-opacity-25"></v-divider>
@@ -200,7 +207,7 @@ const CASH = ref(0);
                 <v-form @submit.prevent>
                   <v-text-field
                     label="Cash"
-                    v-model="CASH"
+                    v-model="OrderStore.CASH"
                     prefix="฿"
                     clearable
                   ></v-text-field>
@@ -218,30 +225,64 @@ const CASH = ref(0);
           </v-card>
         </v-dialog>
 
+        <!--Dialog Creditcard-->
         <CreditcardView></CreditcardView>
 
+        <!--Dialog Qrcode-->
         <QrcodeView></QrcodeView>
       </div>
 
-      <!-- button -->
-      <!-- <v-btn
-          pill
-          outlined
-          color="green"
-          style="height: 55px; width: 100%"
-          @Click="OrderStore.openOrder()"
-        >
-          <div class="btn-top"></div>
-          <div>
-            <v-card-text class="text-center mt-2">
-              <strong>summit</strong>
-            </v-card-text>
-          </div>
-        </v-btn> -->
       <div>
         <v-row>
           <v-col>
-            <SearchMember></SearchMember>
+            <!-- Dialog SearchMember -->
+            <div class="text-center">
+              <v-dialog v-model="memdialog" width="auto">
+                <template v-slot:activator="{ props }">
+                  <v-btn
+                    color="#E4C520"
+                    v-bind="props"
+                    rounded="lg"
+                    class="mb-3"
+                    height="40px"
+                    width="225px"
+                  >
+                    MEMBER
+                  </v-btn>
+                </template>
+
+                <v-card>
+                  <v-card-title>
+                    <span class="text-h5">Member</span>
+                  </v-card-title>
+                  <v-card-text>
+                    <v-sheet width="300" class="mx-auto">
+                      <v-form @submit.prevent>
+                        <v-text-field
+                          v-model="tel"
+                          :rules="[
+                            (v) => !!v || 'Item is required',
+                            (v) => v.length == 10 || 'Length must be lenght 10',
+                          ]"
+                          label="Tel"
+                          clearable
+                        ></v-text-field>
+                        <v-btn
+                          type="submit"
+                          block
+                          class="mt-2"
+                          color="green"
+                          @click="memdialog = false"
+                          >Confirm</v-btn
+                        >
+                      </v-form>
+                    </v-sheet>
+                  </v-card-text>
+                </v-card>
+              </v-dialog>
+            </div>
+            <!-- <SearchMember></SearchMember> -->
+
             <RegisterViewVue></RegisterViewVue>
           </v-col>
           <v-col class="d-flex justify-center align-center">
@@ -272,6 +313,9 @@ const CASH = ref(0);
 .btn-top {
   position: absolute;
   top: 0;
+}
+.font-color {
+  color: rgb(0, 0, 0);
 }
 .font {
   font-size: 14px;

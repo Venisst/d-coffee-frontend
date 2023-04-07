@@ -24,11 +24,16 @@ const deleteUser = async (id: number) => {
 </script>
 <template>
   <UserDialog></UserDialog>
-  <v-container>
-    <v-row>
-      <v-spacer></v-spacer>
-      <v-col>
-        <div style="width: 450px">
+  <v-img
+    class="bg-white"
+    height="851"
+    src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
+    cover
+  >
+    <v-container>
+      <v-row>
+        <v-col cols="7"></v-col>
+        <v-col class="ml-15">
           <v-text-field
             density="compact"
             variant="solo"
@@ -36,57 +41,55 @@ const deleteUser = async (id: number) => {
             append-inner-icon="mdi-magnify"
             single-line
             hide-details
+            style="width: 300px"
           ></v-text-field>
-        </div>
-      </v-col>
-
-      <v-col>
-        <v-btn
-          icon="mdi-account-multiple-plus"
-          variant="text"
-          color="green"
-          @click="userStore.dialog = true"
-        ></v-btn>
-      </v-col>
-    </v-row>
-  </v-container>
-
-  <v-table>
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Role</th>
-        <th>Email</th>
-
-        <th>Operations</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr v-for="item of userStore.users" :key="item.id">
-        <td>{{ item.id }}</td>
-        <td>{{ item.name }}</td>
-        <td>{{ item.role }}</td>
-        <td>{{ item.email }}</td>
-
-        <td>
-          <v-btn
-            icon="mdi-account-edit"
-            variant="text"
-            size="normal"
-            color="green"
-            @click="userStore.editUser(item)"
+        </v-col>
+        <v-col class=""
+          ><v-btn @click="userStore.dialog = true" color="green-lighten-1">
+            <v-icon icon="mdi-account-multiple-plus" size="25"></v-icon
           ></v-btn>
-          <v-btn
-            icon="mdi-delete-forever"
-            variant="text"
-            size="normal"
-            color="error"
-            @click="deleteUser(item.id!)"
-          ></v-btn>
-        </td>
-      </tr>
-    </tbody>
-  </v-table>
+        </v-col>
+      </v-row>
+    </v-container>
+
+    <v-container>
+      <v-table fixed-header height="620px" class="rounded-lg">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Email</th>
+            <th>Operations</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="item of userStore.users" :key="item.id">
+            <td>{{ item.id }}</td>
+            <td>{{ item.name }}</td>
+            <td>{{ item.role }}</td>
+            <td>{{ item.email }}</td>
+
+            <td>
+              <v-btn
+                class="ma-2"
+                variant="text"
+                icon="mdi-pencil-outline"
+                color="green"
+                @click="userStore.editUser(item)"
+              ></v-btn>
+              <v-btn
+                class="ma-2"
+                variant="text"
+                icon="mdi-delete-circle"
+                color="red"
+                @click="deleteUser(item.id!)"
+              ></v-btn>
+            </td>
+          </tr>
+        </tbody>
+      </v-table>
+    </v-container>
+  </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>

@@ -1,20 +1,37 @@
 <script lang="ts" setup>
 import { useCheckInOut } from "@/stores/checkInOut";
 import { useUserStore } from "@/stores/user";
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
 
 const CioStore = useCheckInOut();
+const userId = localStorage.getItem("id");
+const isCheckedIn = ref(false);
 
 onMounted(async () => {
   await CioStore.getCio();
+  // set isCheckedIn to true if the user has already checked in today
+  isCheckedIn.value = CioStore.cio.some(
+    (item) =>
+      item.date === new Date().toLocaleDateString() && item.time_out === null
+  );
 });
-const x = localStorage.getItem("id");
-const userId = localStorage.getItem("id");
+
+const checkInOut = async () => {
+  if (isCheckedIn.value) {
+    // perform check-out
+    await CioStore.saveCio(parseInt(userId!));
+    isCheckedIn.value = false;
+  } else {
+    // perform check-in
+    await CioStore.saveCio(parseInt(userId!));
+    isCheckedIn.value = true;
+  }
+};
 </script>
 
 <template>
   <br />
-  <v-btn @click="CioStore.saveCio(parseInt(userId!))">Checkin</v-btn>
+  <v-btn @click="checkInOut">{{ isCheckedIn ? "Checkout" : "Checkin" }}</v-btn>
   <br />
 
   <v-table>
@@ -35,6 +52,6 @@ const userId = localStorage.getItem("id");
         <td>{{ item.time_out }}</td>
         <td>{{ item.total_hour }}</td>
       </tr>
-    </tbody></v-table
-  >
+    </tbody>
+  </v-table>
 </template>

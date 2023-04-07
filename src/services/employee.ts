@@ -5,6 +5,7 @@ function getEmployee() {
 }
 
 function saveEmployee(employee: Employee & { files: File[] }) {
+  console.log("fileee:: ", employee.files);
   const formData = new FormData();
   formData.append("name", employee.name);
   formData.append("address", employee.address);
@@ -26,8 +27,13 @@ function updateEmployee(id: number, employee: Employee & { files: File[] }) {
   formData.append("email", employee.email);
   formData.append("position", employee.position);
   formData.append("wage", `${employee.wage}`);
-  formData.append("file", employee.files[0]);
-  return http.patch(`/employee/${id}`, employee);
+  if (employee.files) {
+    formData.append("file", employee.files[0]);
+  }
+
+  return http.post(`/employee/${id}`, formData, {
+    headers: { "Content-Type": "multipart/form-data" },
+  });
 }
 
 function deleteEmployee(id: number) {

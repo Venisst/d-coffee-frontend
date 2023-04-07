@@ -1,3 +1,5 @@
+import type User from "./User";
+
 export default interface Employee {
   id?: number;
   name: string;
@@ -6,6 +8,7 @@ export default interface Employee {
   email: string;
   position: string;
   wage: number;
+  userId?: number;
   image?: string;
   createdAt?: Date;
   updatedAt?: Date;
