@@ -22,38 +22,6 @@ onMounted(async () => {
 
 <template>
   <!-- tab -->
-<<<<<<< HEAD
-  <v-container>
-    <v-row>
-      <v-spacer></v-spacer>
-      <v-col>
-        <div style="width: 350px">
-          <v-text-field
-            density="compact"
-            variant="solo"
-            label="Search"
-            append-inner-icon="mdi-magnify"
-            single-line
-            hide-details
-          ></v-text-field>
-        </div>
-      </v-col>
-    </v-row>
-
-    <v-row>
-      <v-col>
-        <v-card
-          ><v-tabs
-            v-model="productStore.category"
-            bg-color="brown-darken-2"
-            grow
-          >
-            <v-tab
-              v-for="item of categoryStore.categories"
-              :value="item.id"
-              :key="item.id"
-              ><h3>{{ item.name }}</h3></v-tab
-=======
   <v-img class="bg-white">
     <v-container>
       <v-row>
@@ -80,7 +48,6 @@ onMounted(async () => {
               v-model="productStore.category"
               bg-color="brown-darken-2"
               grow
->>>>>>> 6872f91f2ae9d52e2892e3b09fb20d119c2d6e5f
             >
               <v-tab
                 v-for="item of categoryStore.categories"
