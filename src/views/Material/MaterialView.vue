@@ -28,34 +28,7 @@ const deleteMaterial = async (id: number) => {
 
 <template>
   <MaterialNav />
-<<<<<<< HEAD
-  <CheckMatNav />
-  <v-container fluid>
-    <v-row>
-      <v-col cols="4">
-        <v-hover v-slot="{ isHovering, props }" close-delay="200">
-          <v-card
-            :elevation="isHovering ? 6 : 2"
-            :class="{ 'on-hover': isHovering }"
-            class="mx-auto"
-            v-bind="props"
-            width="250px"
-            height="90px"
-            color="green-lighten-5"
-          >
-            <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
-              <template v-slot:subtitle>
-                <v-icon
-                  icon="mdi-coffee-maker-check"
-                  size="30"
-                  color="green-darken-2"
-                  class="me-1 pb-1"
-                ></v-icon>
-              </template> </v-card-item
-          ></v-card>
-        </v-hover>
-      </v-col>
-=======
+  
   <v-img
     class="bg-white"
     src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
@@ -86,7 +59,6 @@ const deleteMaterial = async (id: number) => {
             ></v-card>
           </v-hover>
         </v-col>
->>>>>>> 6872f91f2ae9d52e2892e3b09fb20d119c2d6e5f
 
         <v-col cols="4">
           <v-hover v-slot="{ isHovering, props }" close-delay="200">
@@ -108,147 +80,13 @@ const deleteMaterial = async (id: number) => {
                     class="me-1 pb-1"
                   ></v-icon>
 
-<<<<<<< HEAD
-                999
-              </template>
-            </v-card-item></v-card
-          >
-        </v-hover></v-col
-      >
-
-      <v-col cols="4">
-        <v-hover v-slot="{ isHovering, props }" close-delay="200"
-          ><v-card
-            :elevation="isHovering ? 6 : 2"
-            :class="{ 'on-hover': isHovering }"
-            class="mx-auto"
-            v-bind="props"
-            width="250px"
-            height="90px"
-            color="red-lighten-5"
-          >
-            <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
-              <template v-slot:subtitle>
-                <v-icon
-                  icon="mdi-coffee-off"
-                  size="30"
-                  color="red-darken-4"
-                  class="me-1 pb-1"
-                ></v-icon>
-              </template> </v-card-item
-          ></v-card>
-        </v-hover>
-      </v-col>
-    </v-row>
-  </v-container>
-
-  <v-container>
-    <v-row no-gutters class="ml-15">
-      <!-- <v-col cols="2" class="ma-2 pa-2 ml-16">
-        <div style="width: 250px">
-          <v-select
-            density="compact"
-            label="Status"
-            :items="['สินค้าทั้งหมด', 'สินค้าที่ใกล้หมด', 'สินค้าที่หมดแล้ว']"
-            variant="solo"
-          ></v-select>
-        </div>
-      </v-col> -->
-
-      <v-spacer></v-spacer>
-
-      <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
-        <div style="width: 500px">
-          <v-text-field
-            density="compact"
-            variant="solo"
-            label="Search"
-            append-inner-icon="mdi-magnify"
-            single-line
-            hide-details
-          ></v-text-field>
-        </div>
-        <v-btn
-          class="ma-5"
-          @click="
-            materialStore.navDraw = true;
-            checkMatStore.navDrawCheckMat = false;
-          "
-          color="green"
-          ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
-        </v-btn>
-        <v-btn
-          @click="
-            checkMatStore.navDrawCheckMat = true;
-            materialStore.navDraw = false;
-          "
-          color="green"
-          ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
-        ></v-btn>
-      </v-col>
-    </v-row>
-  </v-container>
-
-  <v-card-text> </v-card-text>
-
-  <!-- Show List Stock -->
-  <v-container>
-    <v-table>
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Quantity</th>
-          <th>Unit</th>
-          <th>Price Per Unit</th>
-          <th>Status</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody
-        v-for="(item, index) of materialStore.materials"
-        :key="item.mat_id"
-      >
-        <tr
-          :class="[
-            index % 2 === 0
-              ? 'bg-white'
-              : index % 1 === 0
-              ? 'bg-grey-lighten-2'
-              : '',
-          ]"
-=======
                   999
                 </template>
               </v-card-item></v-card
             >
           </v-hover></v-col
->>>>>>> 6872f91f2ae9d52e2892e3b09fb20d119c2d6e5f
         >
 
-<<<<<<< HEAD
-          <td>
-            <v-btn
-              class="ma-2"
-              variant="text"
-              icon="mdi-pencil-outline"
-              color="green-lighten-1"
-              @click="materialStore.fixMaterial(item)"
-            ></v-btn>
-            <v-btn
-              class="ma-2"
-              variant="text"
-              icon="mdi-delete-circle"
-              color="red-lighten-2"
-              @click="deleteMaterial(item.mat_id!)"
-            ></v-btn>
-          </td>
-        </tr>
-      </tbody>
-    </v-table>
-  </v-container>
-  <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
-=======
         <v-col cols="4">
           <v-hover v-slot="{ isHovering, props }" close-delay="200"
             ><v-card
@@ -393,7 +231,6 @@ const deleteMaterial = async (id: number) => {
     <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
     <v-contaimer></v-contaimer>
   </v-img>
->>>>>>> 6872f91f2ae9d52e2892e3b09fb20d119c2d6e5f
 </template>
 
 <style scoped>

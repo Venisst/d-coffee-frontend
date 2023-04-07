@@ -12,7 +12,7 @@ function updateCio(id: number, Cio: CheckInOut) {
   return http.patch(`/check-in-out/${id}`, Cio);
 }
 
-function check(email:string){
+function check(email: string) {
   return http.get(`/check-in-out/check/${email}`);
 }
-export default { getCio, saveCio, updateCio ,check};
+export default { getCio, saveCio, updateCio, check };

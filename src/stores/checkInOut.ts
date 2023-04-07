@@ -21,7 +21,7 @@ export const useCheckInOut = defineStore("Cio", () => {
     loadingStore.isLoading = false;
   }
 
-  async function check(email: string){
+  async function check(email: string) {
     try {
       const cioo = await CheckInOuts.check(email);
       btn.value = cioo.data;
@@ -43,5 +43,5 @@ export const useCheckInOut = defineStore("Cio", () => {
     await getCio();
   }
 
-  return { cio, getCio, saveCio,check,btn};
+  return { cio, getCio, saveCio, check, btn };
 });
