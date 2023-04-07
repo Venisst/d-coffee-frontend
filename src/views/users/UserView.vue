@@ -3,6 +3,8 @@ import { useUserStore } from "@/stores/user";
 import { onMounted, ref } from "vue";
 import UserDialog from "./UserDialog.vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
+import { useEmployeeStore } from "@/stores/employee";
+const employeeStore = useEmployeeStore();
 
 const userStore = useUserStore();
 const confirmDlg = ref();
@@ -44,11 +46,11 @@ const deleteUser = async (id: number) => {
             style="width: 300px"
           ></v-text-field>
         </v-col>
-        <v-col class=""
+        <!-- <v-col class=""
           ><v-btn @click="userStore.dialog = true" color="green-lighten-1">
             <v-icon icon="mdi-account-multiple-plus" size="25"></v-icon
           ></v-btn>
-        </v-col>
+        </v-col> -->
       </v-row>
     </v-container>
 
@@ -60,17 +62,17 @@ const deleteUser = async (id: number) => {
             <th>Name</th>
             <th>Role</th>
             <th>Email</th>
-            <th>Operations</th>
+            <!-- <th>Operations</th> -->
           </tr>
         </thead>
         <tbody>
-          <tr v-for="item of userStore.users" :key="item.id">
+          <tr v-for="item of employeeStore.employees" :key="item.id">
             <td>{{ item.id }}</td>
             <td>{{ item.name }}</td>
-            <td>{{ item.role }}</td>
+            <td>{{ item.position }}</td>
             <td>{{ item.email }}</td>
 
-            <td>
+            <!-- <td>
               <v-btn
                 class="ma-2"
                 variant="text"
@@ -85,7 +87,7 @@ const deleteUser = async (id: number) => {
                 color="red"
                 @click="deleteUser(item.id!)"
               ></v-btn>
-            </td>
+            </td> -->
           </tr>
         </tbody>
       </v-table>

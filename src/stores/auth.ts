@@ -34,6 +34,7 @@ export const useAuthStore = defineStore("auth", () => {
       localStorage.setItem("name", res.data.User.name);
       localStorage.setItem("role", res.data.User.role);
       localStorage.setItem("token", res.data.access_token);
+      localStorage.setItem("email", res.data.User.email);
       localStorage.setItem("id", res.data.User.id); //กำหนดว่าหลังบ้านส่งอะไรกลับมา
       router.push("/");
     } catch (e) {
@@ -49,6 +50,7 @@ export const useAuthStore = defineStore("auth", () => {
     localStorage.removeItem("id");
     localStorage.removeItem("role");
     localStorage.removeItem("name");
+    // localStorage.removeItem("email");
     router.replace("/login");
   };
 
