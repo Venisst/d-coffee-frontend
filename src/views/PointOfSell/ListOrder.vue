@@ -13,6 +13,7 @@ const OrderStore = useOrderStore();
 const tel = ref();
 const dialog = ref(false);
 const memdialog = ref(false);
+const discount = ref()
 
 onMounted(async () => {
   await productStore.getProducts();
