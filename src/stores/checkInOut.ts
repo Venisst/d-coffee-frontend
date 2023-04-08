@@ -6,7 +6,7 @@ import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
 import checkInOut from "@/services/checkInOut";
 export const useCheckInOut = defineStore("Cio", () => {
-  const email = localStorage.getItem("user");
+  const email = localStorage.getItem("email");
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   const btn = ref(false);
@@ -29,6 +29,8 @@ export const useCheckInOut = defineStore("Cio", () => {
       const cioo = await CheckInOuts.check(email!);
       btn.value = cioo.data;
       console.log(btn.value);
+      console.log(email);
+      console.log(cioo);
     } catch (e) {
       console.log(e);
     }

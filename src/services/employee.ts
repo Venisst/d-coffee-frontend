@@ -8,7 +8,6 @@ function getEmployee_info() {
   return http.get("/report/employee_view");
 }
 
-
 function saveEmployee(employee: Employee & { files: File[] }) {
   console.log("fileee:: ", employee.files);
   const formData = new FormData();
@@ -45,4 +44,10 @@ function deleteEmployee(id: number) {
   return http.delete(`/employee/${id}`);
 }
 
-export default { getEmployee, saveEmployee, updateEmployee, deleteEmployee, getEmployee_info };
+export default {
+  getEmployee,
+  saveEmployee,
+  updateEmployee,
+  deleteEmployee,
+  getEmployee_info,
+};

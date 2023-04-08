@@ -45,14 +45,14 @@ onMounted(async () => {
                     v-model="billStore.billHeader.shop_name"
                   ></v-text-field>
                 </v-col>
-                <v-col cols="12">
+                <!-- <v-col cols="12">
                   <v-text-field
                     variant="outlined"
                     color="brown-darken-3"
                     label="Total*"
                     v-model="billStore.billHeader.total"
                   ></v-text-field>
-                </v-col>
+                </v-col> -->
                 <v-col cols="12">
                   <v-text-field
                     variant="outlined"
@@ -61,14 +61,14 @@ onMounted(async () => {
                     v-model="billStore.billHeader.buy"
                   ></v-text-field>
                 </v-col>
-                <v-col cols="12">
+                <!-- <v-col cols="12">
                   <v-text-field
                     variant="outlined"
                     color="brown-darken-3"
                     label="Change*"
                     v-model="billStore.billHeader.change"
                   ></v-text-field>
-                </v-col>
+                </v-col> -->
                 <v-col cols="12">
                   <v-text-field
                     variant="outlined"
@@ -124,7 +124,7 @@ onMounted(async () => {
               ></v-text-field>
             </v-col>
 
-            <v-col cols="12">
+            <!-- <v-col cols="12">
               <v-text-field
                 variant="outlined"
                 color="brown-darken-3"
@@ -132,7 +132,7 @@ onMounted(async () => {
                 required
                 v-model="billStore.editedBill.total"
               ></v-text-field>
-            </v-col>
+            </v-col> -->
           </v-row>
         </v-form>
       </v-card-text>

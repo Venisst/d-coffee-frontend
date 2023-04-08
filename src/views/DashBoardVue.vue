@@ -17,5 +17,4 @@ import ButterfyyChart from "@/components/ButterfyyChart.vue";
     <Chart></Chart>
   </div>
 </template>
-
 <style scoped></style>

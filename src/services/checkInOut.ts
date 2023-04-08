@@ -6,6 +6,7 @@ function getCio() {
 
 function saveCio(Cio: CheckInOut) {
   console.log(Cio);
+
   return http.post("/check-in-out", Cio);
 }
 
@@ -14,6 +15,7 @@ function updateCio(id: number, Cio: CheckInOut) {
 }
 
 function check(email: string) {
+  console.log(email);
   return http.get(`/check-in-out/check/${email}`);
 }
 export default { getCio, saveCio, updateCio, check };
