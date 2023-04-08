@@ -53,72 +53,47 @@ const calVAT = computed(() => {
 
             <td class="border-bt">
               <v-chip color="brown" text-color="white">
-                {{ item.amount }}</v-chip
-              >
+                {{ item.amount }}</v-chip>
             </td>
 
             <td class="border-bt">
-              <tbody>
-                <tr>
-                  <v-btn
-                    icon="mdi-plus-box "
-                    variant="text"
-                    size="small"
-                    color="green"
-                    @Click="OrderStore.addNewOrderItem(item.product!)"
-                  ></v-btn>
-                </tr>
-                <tr>
-                  <v-btn
-                    icon="mdi-minus-box-outline"
-                    variant="text"
-                    size="small"
-                    color="error"
-                    @Click="OrderStore.RemoveOrderItem(item)"
-                  ></v-btn>
-                </tr>
-              </tbody>
-            </td>
-
-            <td class="border-bt font">
-              <v-chip color="brown" text-color="white"
-                >{{ item.total }} THB
-              </v-chip>
-            </td>
-
-            <td class="border-bt">
-              <v-btn
-                icon="mdi-delete-forever "
-                class="ml-2"
-                variant="text"
-                @Click="OrderStore.btnRemoveOrderItem(item)"
-              ></v-btn>
-            </td>
+        <tbody>
+          <tr>
+            <v-btn icon="mdi-plus-box " variant="text" size="small" color="green"
+              @Click="OrderStore.addNewOrderItem(item.product!)"></v-btn>
           </tr>
+          <tr>
+            <v-btn icon="mdi-minus-box-outline" variant="text" size="small" color="error"
+              @Click="OrderStore.RemoveOrderItem(item)"></v-btn>
+          </tr>
+        </tbody>
+        </td>
+
+        <td class="border-bt font">
+          <v-chip color="brown" text-color="white">{{ item.total }} THB
+          </v-chip>
+        </td>
+
+        <td class="border-bt">
+          <v-btn icon="mdi-delete-forever " class="ml-2" variant="text"
+            @Click="OrderStore.btnRemoveOrderItem(item)"></v-btn>
+        </td>
+        </tr>
         </tbody>
       </v-table>
     </v-card>
     <v-container></v-container>
 
     <v-container style="height: 165px" class="pt-1 font-color">
-      <v-row justify="end"
-        ><v-col class="pa-0 ma-1 font-weight-medium">Amount</v-col
-        ><v-col cols="4" class="pa-0 text-right font-weight-medium">
-          THB</v-col
-        ></v-row
-      >
-      <v-row justify="end"
-        ><v-col class="pa-0 ma-1 text-medium-emphasis font"
-          >{{ OrderStore.sumAmount }} </v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">
-          {{ OrderStore.sumPrice }}</v-col
-        ></v-row
-      >
+      <v-row justify="end"><v-col class="pa-0 ma-1 font-weight-medium">Amount</v-col><v-col cols="4"
+          class="pa-0 text-right font-weight-medium">
+          THB</v-col></v-row>
+      <v-row justify="end"><v-col class="pa-0 ma-1 text-medium-emphasis font">{{ OrderStore.sumAmount }} </v-col><v-col
+          cols="4" class="pa-0 text-right text-medium-emphasis">
+          {{ OrderStore.sumPrice }}</v-col></v-row>
 
       <v-divider class="ma-5 border-opacity-25"></v-divider>
-      <v-row justify="end" class=""
-        ><v-col class="pa-0 ma-1 font-weight-medium">Member</v-col></v-row
-      >
+      <v-row justify="end" class=""><v-col class="pa-0 ma-1 font-weight-medium">Member</v-col></v-row>
 
       <v-row justify="end" v-if="CustomerStore.findCustomer(tel)">
         <v-col class="pa-0 ma-1 text-medium-emphasis">Name:</v-col>
@@ -127,58 +102,43 @@ const calVAT = computed(() => {
         </v-col>
       </v-row>
 
-      <v-row justify="end" v-if="CustomerStore.findCustomer(tel)"
-        ><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
-          CustomerStore.discount
-        }}</v-col></v-row
-      >
+      <v-row justify="end" v-if="CustomerStore.findCustomer(tel)"><v-col
+          class="pa-0 ma-1 text-medium-emphasis">Discount</v-col><v-col cols="4"
+          class="pa-0 text-right text-medium-emphasis">{{
+            CustomerStore.discount
+          }}</v-col></v-row>
 
       <v-divider class="ma-5 border-opacity-25"></v-divider>
       <v-row>
         <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
-        <v-col cols="4" class="pa-0 text-right font-weight-medium"
-          >{{ OrderStore.sumPrice + CustomerStore.discount }} THB</v-col
-        >
+        <v-col cols="4" class="pa-0 text-right font-weight-medium">{{ OrderStore.sumPrice + CustomerStore.discount }}
+          THB</v-col>
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">VAT 7%</v-col>
-        <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ calVAT }} THB</v-col
-        >
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{ calVAT }} THB</v-col>
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Cash</v-col>
-        <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ OrderStore.CASH }} THB</v-col
-        >
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{ OrderStore.CASH }} THB</v-col>
       </v-row>
 
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Change</v-col>
-        <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ OrderStore.change - CustomerStore.discount }} THB</v-col
-        >
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{ OrderStore.change - CustomerStore.discount }}
+          THB</v-col>
       </v-row>
       <v-divider class="ma-5 border-opacity-25"></v-divider>
 
       <!-- payment method -->
-      <div
-        class="d-flex justify-space-around align-center flex-column flex-sm-row mb-5"
-      >
+      <div class="d-flex justify-space-around align-center flex-column flex-sm-row mb-5">
         <!--Dialog CASH-->
         <v-dialog v-model="dialog" width="auto">
           <template v-slot:activator="{ props }">
-            <v-btn
-              v-bind="props"
-              pill
-              outlined
-              class="btn-payment"
-              color="brown-darken-1"
-              style="height: 45px; width: 110px"
-            >
+            <v-btn v-bind="props" pill outlined class="btn-payment" color="brown-darken-1"
+              style="height: 45px; width: 110px">
               <div class="btn-top">
                 <v-icon icon="mdi-cash" size="x-large"></v-icon>
               </div>
@@ -197,20 +157,8 @@ const calVAT = computed(() => {
             <v-card-text>
               <v-sheet width="300" class="mx-auto">
                 <v-form @submit.prevent>
-                  <v-text-field
-                    label="Cash"
-                    v-model="OrderStore.CASH"
-                    prefix="฿"
-                    clearable
-                  ></v-text-field>
-                  <v-btn
-                    type="submit"
-                    block
-                    class="mt-2"
-                    color="green"
-                    @click="dialog = false"
-                    >Confirm</v-btn
-                  >
+                  <v-text-field label="Cash" v-model="OrderStore.CASH" prefix="฿" clearable></v-text-field>
+                  <v-btn type="submit" block class="mt-2" color="green" @click="dialog = false">Confirm</v-btn>
                 </v-form>
               </v-sheet>
             </v-card-text>
@@ -231,14 +179,7 @@ const calVAT = computed(() => {
             <div class="text-center">
               <v-dialog v-model="memdialog" width="auto">
                 <template v-slot:activator="{ props }">
-                  <v-btn
-                    color="#E4C520"
-                    v-bind="props"
-                    rounded="lg"
-                    class="mb-3"
-                    height="40px"
-                    width="225px"
-                  >
+                  <v-btn color="#E4C520" v-bind="props" rounded="lg" class="mb-3" height="40px" width="225px">
                     MEMBER
                   </v-btn>
                 </template>
@@ -250,23 +191,11 @@ const calVAT = computed(() => {
                   <v-card-text>
                     <v-sheet width="300" class="mx-auto">
                       <v-form @submit.prevent>
-                        <v-text-field
-                          v-model="tel"
-                          :rules="[
-                            (v) => !!v || 'Item is required',
-                            (v) => v.length == 10 || 'Length must be lenght 10',
-                          ]"
-                          label="Tel"
-                          clearable
-                        ></v-text-field>
-                        <v-btn
-                          type="submit"
-                          block
-                          class="mt-2"
-                          color="green"
-                          @click="memdialog = false"
-                          >Confirm</v-btn
-                        >
+                        <v-text-field v-model="tel" :rules="[
+                          (v) => !!v || 'Item is required',
+                          (v) => v.length == 10 || 'Length must be lenght 10',
+                        ]" label="Tel" clearable></v-text-field>
+                        <v-btn type="submit" block class="mt-2" color="green" @click="memdialog = false">Confirm</v-btn>
                       </v-form>
                     </v-sheet>
                   </v-card-text>
@@ -278,21 +207,11 @@ const calVAT = computed(() => {
             <RegisterViewVue></RegisterViewVue>
           </v-col>
           <v-col class="d-flex justify-center align-center">
-            <v-btn
-              icon
-              color="error"
-              class="mr-3"
-              size="70"
-              @click="OrderStore.clearOrder()"
-              ><v-icon icon="mdi-close-thick" size="45"></v-icon>
+            <v-btn icon color="error" class="mr-3" size="70" @click="OrderStore.clearOrder()"><v-icon
+                icon="mdi-close-thick" size="45"></v-icon>
             </v-btn>
-            <v-btn
-              icon
-              color="success"
-              size="70"
-              @click="OrderStore.openOrder()"
-              ><v-icon icon="mdi-check-bold" size="45"></v-icon
-            ></v-btn>
+            <v-btn icon color="success" size="70" @click="OrderStore.openOrder()"><v-icon icon="mdi-check-bold"
+                size="45"></v-icon></v-btn>
           </v-col>
         </v-row>
       </div>
@@ -306,12 +225,15 @@ const calVAT = computed(() => {
   position: absolute;
   top: 0;
 }
+
 .font-color {
   color: rgb(0, 0, 0);
 }
+
 .font {
   font-size: 14px;
 }
+
 .bold {
   font-weight: 600;
 }
