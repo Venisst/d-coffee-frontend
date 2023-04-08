@@ -9,6 +9,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   const dialog = ref(false);
+  const userId = ref();
   const employees = ref<Employee[]>([]);
   const editedEmployee = ref<Employee & { files: File[] }>({
     name: "",
