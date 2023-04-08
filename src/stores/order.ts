@@ -20,6 +20,7 @@ export const useOrderStore = defineStore("Order", () => {
   const member = ref();
   const model = ref(false);
   const CASH = ref(0);
+  const tel = ref("");
   const payment = ref("Cash");
   const CustomerStore = useCustomerStore();
   const orderList = ref<
@@ -59,6 +60,8 @@ export const useOrderStore = defineStore("Order", () => {
     orderList.value = [];
     OrderItem.value.splice(0, OrderItem.value.length);
     OrderView.value.splice(0, OrderView.value.length);
+    CASH.value = 0;
+    tel.value = "";
   }
 
   function addNewOrderItem(item: Product) {
@@ -189,6 +192,7 @@ export const useOrderStore = defineStore("Order", () => {
     CASH,
     payment,
     getOrder,
-    order
+    tel,
+    order,
   };
 });
