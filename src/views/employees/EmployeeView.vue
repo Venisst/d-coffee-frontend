@@ -24,11 +24,9 @@ const tab = ref(null);
           <v-card color="#F5B553" width="100%" height="80px">
             <div class="ma-6">
               <v-conteiner>
-              <v-row>
-            
-                <v-col cols="6"></v-col>
-                <v-col>
-
+                <v-row>
+                  <v-col cols="6"></v-col>
+                  <v-col>
                     <v-text-field
                       density="compact"
                       variant="solo"
@@ -38,15 +36,17 @@ const tab = ref(null);
                       hide-details
                       style="width: 400px"
                     ></v-text-field>
-</v-col>
-<v-col>
-                    <v-btn @click="employeeStore.dialog = true" class="botton"
-                    prepend-icon="mdi-account-multiple-plus"
-                      >
+                  </v-col>
+                  <v-col>
+                    <v-btn
+                      @click="employeeStore.dialog = true"
+                      class="botton"
+                      prepend-icon="mdi-account-multiple-plus"
+                    >
                     </v-btn>
                   </v-col>
-              </v-row>
-            </v-conteiner>
+                </v-row>
+              </v-conteiner>
             </div>
           </v-card>
         </v-row>
