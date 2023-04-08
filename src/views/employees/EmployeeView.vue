@@ -17,10 +17,43 @@ const tab = ref(null);
 
 <template>
   <v-layout class="bg-color">
-  <v-row>
-    <EmployeeDialog></EmployeeDialog>
+    <v-row>
+      <EmployeeDialog></EmployeeDialog>
+      <v-container fluid>
+        <v-row class="justify-center align-center">
+          <v-card color="#F5B553" width="100%" height="80px">
+            <div class="ma-6">
+              <v-conteiner>
+              <v-row>
+            
+                <v-col cols="6"></v-col>
+                <v-col>
 
-    <v-container>
+                    <v-text-field
+                      density="compact"
+                      variant="solo"
+                      label="Search"
+                      append-inner-icon="mdi-magnify"
+                      single-line
+                      hide-details
+                      style="width: 400px"
+                    ></v-text-field>
+</v-col>
+<v-col>
+                    <v-btn @click="employeeStore.dialog = true" class="botton"
+                    prepend-icon="mdi-account-multiple-plus"
+                      >
+                    </v-btn>
+                  </v-col>
+              </v-row>
+            </v-conteiner>
+            </div>
+          </v-card>
+        </v-row>
+      </v-container>
+
+      <!-- งาน -->
+
       <v-row>
         <v-col>
           <v-window v-model="tab">
@@ -40,7 +73,7 @@ const tab = ref(null);
                         :elevation="isHovering ? 16 : 2"
                         :class="{ 'on-hover': isHovering }"
                         class="mx-auto"
-                        max-width="400"
+                        max-width="500"
                         v-bind="props"
                       >
                         <!-- รูป -->
@@ -111,17 +144,8 @@ const tab = ref(null);
               </v-container>
             </v-window-item>
           </v-window>
->>>>>>> c39f16d (emp)
         </v-col>
-        <v-col class=""
-          ><v-btn @click="employeeStore.dialog = true" class="botton"
-            ><v-icon icon="mdi-account-multiple-plus" size="25" color="white">
-            </v-icon>
-            <p class="font-bt">Add</p></v-btn
-          ></v-col
-        >
       </v-row>
-    </v-container>
 
     <!-- งาน -->
     <v-row>
@@ -214,9 +238,9 @@ const tab = ref(null);
 .card-img-container {
   padding: 7px;
   height: 200px; /* กำหนดขนาดสูงเท่ากัน */
-  width: 390px; /* กำหนดขนาดกว้างเท่ากัน */
+  width: 380px; /* กำหนดขนาดกว้างเท่ากัน */
   height: 310px; /* กำหนดขนาดสูงเท่ากัน */
-  width: 345px; /* กำหนดขนาดกว้างเท่ากัน */
+  width: 300px; /* กำหนดขนาดกว้างเท่ากัน */
   margin: auto; /* กำหนดให้รูปอยู่ตรงกลาง */
 }
 
