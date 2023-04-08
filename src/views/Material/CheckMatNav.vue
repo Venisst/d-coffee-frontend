@@ -49,9 +49,8 @@ onMounted(async () => {
               <v-text-field
                 variant="outlined"
                 color="brown-darken-3"
-                label="Check Material last*"
+                label="Check Material last"
                 v-model="checkMatStore.editCheckMaterial.mat_qty_last"
-                required
               ></v-text-field>
             </v-col>
 
@@ -61,7 +60,7 @@ onMounted(async () => {
                 color="brown-darken-3"
                 label="Check Material remain*"
                 v-model="checkMatStore.editCheckMaterial.mat_qty_remain"
-                required
+                :rules="[(v) => !!v || 'Material remain is required.']"
               ></v-text-field>
             </v-col>
 
@@ -71,7 +70,6 @@ onMounted(async () => {
                 color="brown-darken-3"
                 label="Check Material expire*"
                 v-model="checkMatStore.editCheckMaterial.mat_qty_expire"
-                required
               ></v-text-field>
             </v-col>
           </v-row>

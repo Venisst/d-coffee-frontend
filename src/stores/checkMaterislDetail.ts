@@ -42,6 +42,12 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     mat_qty_expire: 0,
   });
 
+  //watch เมื่อค่า dialog มีการเปลี่ยนแปลง และเก็บค่าลงใน editMaterial
+  watch(dialog, (newDialog, oldNav) => {
+    if (!newDialog) {
+      matD.value = [];
+    }
+  });
   watch(temp, (newTemp) => {
     if (newTemp) {
       editCheckMaterial.value = {
@@ -59,16 +65,21 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
 
   // ดึงข้อมูล CheckMaterial จาก API
   async function getCheckMaterials() {
+    loadingStore.isLoading = true;
     try {
       const res = await checkMaterialService.getCheckMaterial();
       checkMat.value = res.data;
     } catch (e) {
       console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูลได้");
     }
+    dialog.value = false;
+    loadingStore.isLoading = false;
   }
 
   //เพิ่มข้อมูล CheckMaterialDetail เข้าไปใน matD
   const addCheckMatDetails = () => {
+    loadingStore.isLoading = true;
     const index = matD.value.findIndex(
       (item) => item.matId == editCheckMaterial.value.matId
     );
@@ -83,6 +94,8 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
         mat_qty_remain: editCheckMaterial.value.mat_qty_remain,
       };
     }
+    navDrawCheckMat.value = false;
+    loadingStore.isLoading = false;
   };
 
   function deleteCheckMatDetail(mat_id: number): void {
@@ -92,12 +105,16 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     }
   }
   async function deleteCheckMat(mat_id: number) {
+    loadingStore.isLoading = true;
     try {
       const res = await checkMaterialService.deleteCheckMaterial(mat_id);
       await getCheckMaterials();
     } catch (e) {
       console.log(e);
+      messageStore.showError("ไม่สามารถลบข้อมูลได้");
     }
+    loadingStore.isLoading = false;
+    messageStore.showSuccess("ลบข้อมูลเสร็จสิ้นแล้ว");
   }
 
   function editCheckMatDetail(item: {
@@ -129,6 +146,7 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     } catch (e) {
       console.log(e);
     }
+    dialog.value = false;
   }
 
   return {

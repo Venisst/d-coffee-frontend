@@ -30,90 +30,7 @@ const deleteMaterial = async (id: number) => {
   <CheckMaterialDialog />
   <MaterialNav />
 
-  <v-container>
-    <v-row class="justify-center align-center mt-5">
-      <v-card color="#F5B553" width="100%" height="15vh" style="padding: ">
-        <v-row class="mt-2">
-          <v-col cols="4">
-            <v-hover v-slot="{ isHovering, props }" close-delay="200">
-              <v-card
-                :elevation="isHovering ? 6 : 2"
-                :class="{ 'on-hover': isHovering }"
-                class="mx-auto"
-                v-bind="props"
-                width="250px"
-                height="90px"
-                color="green-lighten-5"
-              >
-                <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
-                  <template v-slot:subtitle>
-                    <v-icon
-                      icon="mdi-coffee-maker-check"
-                      size="30"
-                      color="green-darken-2"
-                      class="me-1 pb-1"
-                    ></v-icon>
-                  </template> </v-card-item
-              ></v-card>
-            </v-hover>
-          </v-col>
-
-          <v-col cols="4">
-            <v-hover v-slot="{ isHovering, props }" close-delay="200">
-              <v-card
-                :elevation="isHovering ? 6 : 2"
-                :class="{ 'on-hover': isHovering }"
-                class="mx-auto"
-                v-bind="props"
-                width="250px"
-                height="90px"
-                color="amber-lighten-5"
-              >
-                <v-card-item title="จำนวนสินค้าที่ใกล้หมด">
-                  <template v-slot:subtitle>
-                    <v-icon
-                      icon="mdi-alert"
-                      size="30"
-                      color="yellow-darken-2"
-                      class="me-1 pb-1"
-                    ></v-icon>
-
-                    999
-                  </template>
-                </v-card-item></v-card
-              >
-            </v-hover></v-col
-          >
-
-          <v-col cols="4">
-            <v-hover v-slot="{ isHovering, props }" close-delay="200"
-              ><v-card
-                :elevation="isHovering ? 6 : 2"
-                :class="{ 'on-hover': isHovering }"
-                class="mx-auto"
-                v-bind="props"
-                width="250px"
-                height="90px"
-                color="red-lighten-5"
-              >
-                <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
-                  <template v-slot:subtitle>
-                    <v-icon
-                      icon="mdi-coffee-off"
-                      size="30"
-                      color="red-darken-4"
-                      class="me-1 pb-1"
-                    ></v-icon>
-                  </template> </v-card-item
-              ></v-card>
-            </v-hover>
-          </v-col>
-        </v-row>
-      </v-card>
-    </v-row>
-  </v-container>
-
-  <!-- <v-container fluid>
+  <v-container fluid>
     <v-row>
       <v-col cols="4">
         <v-hover v-slot="{ isHovering, props }" close-delay="200">
@@ -190,7 +107,7 @@ const deleteMaterial = async (id: number) => {
         </v-hover>
       </v-col>
     </v-row>
-  </v-container> -->
+  </v-container>
 
   <v-container>
     <v-row>

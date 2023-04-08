@@ -1,13 +1,24 @@
 <!-- Check mat -->
 <script lang="ts" setup>
 import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
-
+import ConfirmDialog from "../ConfirmDialog.vue";
 import CheckMatNav from "./CheckMatNav.vue";
 import { onMounted, ref } from "vue";
 const checkMatStore = useCheckMaterialStore();
+
 onMounted(async () => {
   await checkMatStore.getCheckMaterials();
 });
+const confirmDlg = ref();
+
+const deleteCheckMaterial = async (id: number) => {
+  try {
+    await confirmDlg.value.openDialog(`คุณต้องการลบ ID ที่ ${id} หรือไม่`);
+    await checkMatStore.deleteCheckMatDetail(id);
+  } catch (e) {
+    /*empty*/
+  }
+};
 </script>
 
 <template>
@@ -36,7 +47,7 @@ onMounted(async () => {
               variant="text"
               icon="mdi-delete-circle"
               color="red-lighten-2"
-              @click="checkMatStore.deleteCheckMat(item.check_mat_id!)"
+              @click="deleteCheckMaterial(item.check_mat_id!)"
             ></v-btn>
           </td>
         </tr>
