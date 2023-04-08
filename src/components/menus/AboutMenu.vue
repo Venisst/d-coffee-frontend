@@ -55,7 +55,7 @@ const rail = ref(true);
         value="material"
         to="/material"
       ></v-list-item>
-      
+
       <v-list-item
         prepend-icon="mdi-account-group"
         title="Employee"
@@ -64,26 +64,26 @@ const rail = ref(true);
       ></v-list-item>
     </v-list>
 
-      <v-list-item
-        prepend-icon="mdi-account"
-        title="User"
-        value="user"
-        to="/user"
-      ></v-list-item>
+    <v-list-item
+      prepend-icon="mdi-account"
+      title="User"
+      value="user"
+      to="/user"
+    ></v-list-item>
 
-      <v-list-item
-        prepend-icon="mdi-account-plus"
-        title="Customer"
-        value="customer"
-        to="/customer"
-      ></v-list-item>
+    <v-list-item
+      prepend-icon="mdi-account-plus"
+      title="Customer"
+      value="customer"
+      to="/customer"
+    ></v-list-item>
 
-      <v-list-item
-        prepend-icon="mdi-account-group"
-        title="Employee"
-        value="employee"
-        to="/employee"
-      ></v-list-item>
+    <v-list-item
+      prepend-icon="mdi-account-group"
+      title="Employee"
+      value="employee"
+      to="/employee"
+    ></v-list-item>
 
     <template v-slot:append>
       <div class="pa-2">

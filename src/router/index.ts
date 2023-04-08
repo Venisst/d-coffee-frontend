@@ -131,7 +131,6 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
-   
 
     {
       path: "/store",

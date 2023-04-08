@@ -85,8 +85,6 @@ const rail = ref(true);
         to="/customer"
       ></v-list-item>
 
-      
-
       <v-list-item
         prepend-icon="mdi-storefront"
         title="Store"

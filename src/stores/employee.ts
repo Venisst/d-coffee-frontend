@@ -16,7 +16,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
     email: "",
     address: "",
     position: "",
-    password:"",
+    password: "",
     wage: 0,
     files: [],
   });
@@ -30,7 +30,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
         email: "",
         address: "",
         position: "",
-        password:"",
+        password: "",
         wage: 0,
         files: [],
       };
