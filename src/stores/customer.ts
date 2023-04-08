@@ -92,6 +92,28 @@ export const useCustomerStore = defineStore("Customer", () => {
     return { name: "ไม่พบข้อมูล", tel };
   };
 
+  async function searchCus(event: Event) {
+    const { target } = event;
+    const key = (target as HTMLButtonElement).value;
+    // loadingStore.isLoading = true;
+    try {
+      let data = [];
+      if (key) {
+        const res = await customerService.getUserByName(key);
+        data = res.data;
+      } 
+      else{
+        const res = await customerService.getCustomers();
+        data = res.data;
+      }
+      customers.value = data;
+    } catch (e) {
+      console.log(e);
+      // messageStore.showError("ไม่สามารถดึงข้อมูลได้");
+    }
+    // loadingStore.isLoading = false;
+  }
+
   return {
     customers,
     getCustomers,
@@ -102,5 +124,6 @@ export const useCustomerStore = defineStore("Customer", () => {
     deleteCustomer,
     findCustomer,
     discount,
+    searchCus,
   };
 });
