@@ -22,12 +22,7 @@ onMounted(async () => {
 
 <template>
   <!-- tab -->
-  <v-img
-    class="bg-white"
-    height="790"
-    src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
-    cover
-  >
+  <v-img class="bg-color1">
     <v-container>
       <v-row>
         <v-spacer></v-spacer>
@@ -81,7 +76,7 @@ onMounted(async () => {
                       <v-card
                         :elevation="isHovering ? 16 : 2"
                         :class="{ 'on-hover': isHovering }"
-                        class="mx-auto"
+                        class="rounded-xl card-color font"
                         max-width="344"
                         v-bind="props"
                         @Click="OrderStore.addNewOrderItem(item)"
@@ -114,6 +109,16 @@ onMounted(async () => {
 </template>
 
 <style>
+.card-color {
+  background-color: #795447;
+  /* #795548 */
+}
+.bg-color1 {
+  background-color: #ffffff;
+}
+.font {
+  color: aliceblue;
+}
 .card-img-container {
   height: 300px; /* กำหนดขนาดสูงเท่ากัน */
   width: 330px; /* กำหนดขนาดกว้างเท่ากัน */

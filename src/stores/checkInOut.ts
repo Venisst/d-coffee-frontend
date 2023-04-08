@@ -4,9 +4,12 @@ import type CheckInOut from "@/types/CheckInOut";
 import CheckInOuts from "@/services/checkInOut";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
+import checkInOut from "@/services/checkInOut";
 export const useCheckInOut = defineStore("Cio", () => {
+  const email = localStorage.getItem("user");
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
+  const btn = ref(false);
   const cio = ref<CheckInOut[]>([]);
   async function getCio() {
     loadingStore.isLoading = true;
@@ -20,17 +23,30 @@ export const useCheckInOut = defineStore("Cio", () => {
     loadingStore.isLoading = false;
   }
 
-  async function saveCio(id: number) {
-    loadingStore.isLoading = true;
-    const js = { id: id };
+  async function check() {
+    console.log();
     try {
-      const ress = await CheckInOuts.saveCio(js);
+      const cioo = await CheckInOuts.check(email!);
+      btn.value = cioo.data;
+      console.log(btn.value);
     } catch (e) {
       console.log(e);
     }
+  }
+
+  async function saveCio(email: string) {
+    loadingStore.isLoading = true;
+    const js = { email: email };
+    try {
+      const ress = await CheckInOuts.saveCio(js);
+      await check();
+    } catch (e) {
+      console.log(e);
+    }
+
     loadingStore.isLoading = false;
     await getCio();
   }
 
-  return { cio, getCio, saveCio };
+  return { cio, getCio, saveCio, check, btn };
 });

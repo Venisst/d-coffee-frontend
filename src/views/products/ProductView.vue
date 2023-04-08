@@ -44,12 +44,7 @@ const deleteProduct = async (id: number) => {
 
 <template>
   <ProductDialog></ProductDialog>
-  <v-img
-    class="bg-white"
-    height="820"
-    src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
-    cover
-  >
+  <v-img class="bg-white" height="820" cover>
     <v-container>
       <v-row class="justify-center align-center">
         <v-col class="ma-2 ml-16 mt-5">

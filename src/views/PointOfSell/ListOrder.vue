@@ -3,16 +3,16 @@ import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
 import { ref, onMounted, computed } from "vue";
 import RegisterViewVue from "../Member/RegisterView.vue";
-import SearchMember from "../Member/SearchMember.vue";
 import CreditcardView from "../Payment/CreditcardView.vue";
 import QrcodeView from "../Payment/QrcodeView.vue";
 import { useCustomerStore } from "@/stores/customer";
-const findtel = useCustomerStore();
-//import CashDialog from "../Payment/CashDialog.vue";
-const discount = ref(0);
+
+const CustomerStore = useCustomerStore();
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
-//const UserStore = useUserStore();
+const tel = ref();
+const dialog = ref(false);
+const memdialog = ref(false);
 
 onMounted(async () => {
   await productStore.getProducts();
@@ -24,15 +24,6 @@ onMounted(async () => {
 const calVAT = computed(() => {
   return (OrderStore.sumPrice * 7) / 100;
 });
-
-//คำนวนเงินทอน
-const change = computed(() => {
-  return Math.max(CASH.value - OrderStore.sumPrice, 0);
-});
-const tel = ref();
-const dialog = ref(false);
-const memdialog = ref(false);
-const CASH = ref(0);
 </script>
 
 <template>
@@ -109,7 +100,7 @@ const CASH = ref(0);
     </v-card>
     <v-container></v-container>
 
-    <v-container style="height: 165px" class="pt-1 font">
+    <v-container style="height: 165px" class="pt-1 font-color">
       <v-row justify="end"
         ><v-col class="pa-0 ma-1 font-weight-medium">Amount</v-col
         ><v-col cols="4" class="pa-0 text-right font-weight-medium">
@@ -125,28 +116,29 @@ const CASH = ref(0);
       >
 
       <v-divider class="ma-5 border-opacity-25"></v-divider>
-      <v-row justify="end"
+      <v-row justify="end" class=""
         ><v-col class="pa-0 ma-1 font-weight-medium">Member</v-col></v-row
       >
 
-      <v-row justify="end" v-if="findtel.findCustomer(tel)"
-        ><v-col class="pa-0 ma-1 text-medium-emphasis">Name:</v-col
+      <v-row justify="end" v-if="CustomerStore.findCustomer(tel)">
+        <v-col class="pa-0 ma-1 text-medium-emphasis">Name:</v-col>
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis">
+          {{ CustomerStore.findCustomer(tel)?.name }}
+        </v-col>
+      </v-row>
+
+      <v-row justify="end" v-if="CustomerStore.findCustomer(tel)"
+        ><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col
         ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
-          findtel.findCustomer(tel)?.name
+          CustomerStore.discount
         }}</v-col></v-row
       >
 
-      <v-row justify="end"
-        ><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
-          discount
-        }}</v-col></v-row
-      >
       <v-divider class="ma-5 border-opacity-25"></v-divider>
       <v-row>
         <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
         <v-col cols="4" class="pa-0 text-right font-weight-medium"
-          >{{ OrderStore.sumPrice }} THB</v-col
+          >{{ OrderStore.sumPrice + CustomerStore.discount }} THB</v-col
         >
       </v-row>
 
@@ -167,7 +159,7 @@ const CASH = ref(0);
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Change</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ OrderStore.change }} THB</v-col
+          >{{ OrderStore.change - CustomerStore.discount }} THB</v-col
         >
       </v-row>
       <v-divider class="ma-5 border-opacity-25"></v-divider>
@@ -272,7 +264,7 @@ const CASH = ref(0);
                           block
                           class="mt-2"
                           color="green"
-                          @click="dialog = false"
+                          @click="memdialog = false"
                           >Confirm</v-btn
                         >
                       </v-form>
@@ -313,6 +305,9 @@ const CASH = ref(0);
 .btn-top {
   position: absolute;
   top: 0;
+}
+.font-color {
+  color: rgb(0, 0, 0);
 }
 .font {
   font-size: 14px;

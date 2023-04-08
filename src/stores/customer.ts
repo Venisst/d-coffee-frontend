@@ -4,12 +4,13 @@ import type Customer from "@/types/Customer";
 import customerService from "@/services/customer";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
-import customer from "@/services/customer";
+// import customer from "@/services/customer";
 
 export const useCustomerStore = defineStore("Customer", () => {
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   const dialog = ref(false);
+  const discount = ref(0);
   const customers = ref<Customer[]>([]);
   const editedCustomer = ref<Customer>({ name: "", tel: "" });
 
@@ -80,9 +81,15 @@ export const useCustomerStore = defineStore("Customer", () => {
     editedCustomer.value = JSON.parse(JSON.stringify(customer));
     dialog.value = true;
   }
+
   const findCustomer = (tel: string) => {
     const find = customers.value.find((item) => item.tel === tel);
-    return find;
+    if (find) {
+      discount.value = -5;
+      return find;
+    }
+    discount.value = 0;
+    return { name: "ไม่พบข้อมูล", tel };
   };
 
   return {
@@ -94,6 +101,10 @@ export const useCustomerStore = defineStore("Customer", () => {
     editCustomer,
     deleteCustomer,
     findCustomer,
+<<<<<<< HEAD
     getCustomers_info
+=======
+    discount,
+>>>>>>> 1f6c579c725651a3c4d2f5965eae715ef7f6c245
   };
 });

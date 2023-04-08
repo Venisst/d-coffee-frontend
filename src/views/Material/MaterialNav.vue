@@ -2,17 +2,19 @@
 <script lang="ts" setup>
 // import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 import { useMaterialStore } from "@/stores/material.js";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import type { VForm } from "vuetify/components";
 const form = ref<VForm | null>(null);
-const materialStore = useMaterialStore();
-// const checkMatStore = useCheckMaterialStore();
 async function save() {
   const { valid } = await form.value!.validate();
   if (valid) {
     await materialStore.saveMaterial();
   }
 }
+onMounted(async () => {
+  await materialStore.getMaterials();
+});
+const materialStore = useMaterialStore();
 </script>
 
 <template>
@@ -26,17 +28,17 @@ async function save() {
     <v-card class="ma-5" width="400" color="brown-darken-1" rounded="lg">
       <v-card-title>Detail</v-card-title>
       <v-card-text>
-        <v-form>
+        <v-form ref="form">
           <v-row>
             <v-col cols="12">
-              <v-text-field
+              <v-autocomplete
                 variant="outlined"
                 color="brown-darken-3"
                 label="Material Name*"
                 required
                 v-model="materialStore.editMaterial.mat_name"
-                :rules="[(v) => !!v || 'Item is require']"
-              ></v-text-field>
+                :item="materialStore.materials"
+              ></v-autocomplete>
             </v-col>
 
             <v-col cols="12">

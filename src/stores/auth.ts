@@ -30,11 +30,12 @@ export const useAuthStore = defineStore("auth", () => {
     try {
       const res = await auth.login(username, password);
       console.log(res);
-      localStorage.setItem("user", JSON.stringify(res.data.User));
-      localStorage.setItem("name", res.data.User.name);
-      localStorage.setItem("role", res.data.User.role);
+      localStorage.setItem("user", JSON.stringify(res.data.Employee));
+      localStorage.setItem("name", res.data.Employee.name);
+      localStorage.setItem("role", res.data.Employee.role);
       localStorage.setItem("token", res.data.access_token);
-      localStorage.setItem("id", res.data.User.id); //กำหนดว่าหลังบ้านส่งอะไรกลับมา
+      localStorage.setItem("email", res.data.Employee.email);
+      localStorage.setItem("id", res.data.Employee.id); //กำหนดว่าหลังบ้านส่งอะไรกลับมา
       router.push("/");
     } catch (e) {
       messageStore.showError("Username หรือ Password ไม่ถูกต้อง");
@@ -49,6 +50,7 @@ export const useAuthStore = defineStore("auth", () => {
     localStorage.removeItem("id");
     localStorage.removeItem("role");
     localStorage.removeItem("name");
+    // localStorage.removeItem("email");
     router.replace("/login");
   };
 

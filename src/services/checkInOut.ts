@@ -5,10 +5,15 @@ function getCio() {
 }
 
 function saveCio(Cio: CheckInOut) {
+  console.log(Cio);
   return http.post("/check-in-out", Cio);
 }
 
 function updateCio(id: number, Cio: CheckInOut) {
   return http.patch(`/check-in-out/${id}`, Cio);
 }
-export default { getCio, saveCio, updateCio };
+
+function check(email: string) {
+  return http.get(`/check-in-out/check/${email}`);
+}
+export default { getCio, saveCio, updateCio, check };

@@ -1,15 +1,36 @@
 <script lang="ts" setup>
 import { useEmployeeStore } from "@/stores/employee";
+<<<<<<< HEAD
 import { onMounted,ref } from "vue";
+=======
+import { onMounted, ref } from "vue";
+import ConfirmDialog from "../ConfirmDialog.vue";
+>>>>>>> 1f6c579c725651a3c4d2f5965eae715ef7f6c245
 import EmployeeDialog from "./EmployeeDialog.vue";
 import { useReportStore } from "@/stores/report";
 const employeeStore = useEmployeeStore();
+<<<<<<< HEAD
 const reportStore = useReportStore();
+=======
+const confirmDlg = ref();
+>>>>>>> 1f6c579c725651a3c4d2f5965eae715ef7f6c245
 const backendURL = import.meta.env.VITE_BACKEND_URL;
 onMounted(async () => {
   console.log();
   await employeeStore.getEmployee();
 });
+
+const deleteEmployee = async (id: number) => {
+  try {
+    await confirmDlg.value.openDialog(
+      "Please Confirm",
+      `คุณต้องการลบ ${id} หรือไม่`
+    );
+    await employeeStore.deleteEmployee(id);
+  } catch (e) {
+    /* empty */
+  }
+};
 </script>
 
 <template>
@@ -85,7 +106,7 @@ onMounted(async () => {
                 variant="text"
                 icon="mdi-delete-circle"
                 color="red"
-                @click="employeeStore.deleteEmployee(item.id!)"
+                @click="deleteEmployee(item.id!)"
               ></v-btn>
             </td>
           </tr>
