@@ -27,7 +27,7 @@ function deleteProduct(id: number) {
   return http.delete(`/products/${id}`);
 }
 
-function getProductsByCategoryAndName(category: number,name: string) {
+function getProductsByCategoryAndName(category: number, name: string) {
   return http.get(`/products/product/${category}/${name}`);
 }
 

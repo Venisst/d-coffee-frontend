@@ -110,12 +110,15 @@ export const useProductStore = defineStore("Product", () => {
     try {
       let data = [];
       if (key && category) {
-        const res = await productService.getProductsByCategoryAndName(category, key);
+        const res = await productService.getProductsByCategoryAndName(
+          category,
+          key
+        );
         data = res.data;
-      } else if(!key && category) {
+      } else if (!key && category) {
         const res = await productService.getProductsByCategory(category);
         data = res.data;
-      }else{
+      } else {
         const res = await productService.getProducts();
         data = res.data;
       }

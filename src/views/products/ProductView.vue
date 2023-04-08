@@ -76,7 +76,12 @@ const deleteProduct = async (id: number) => {
                       append-inner-icon="mdi-magnify"
                       single-line
                       hide-details
-                      @keydown.enter="productStore.searchProduct($event,productStore.category)"
+                      @keydown.enter="
+                        productStore.searchProduct(
+                          $event,
+                          productStore.category
+                        )
+                      "
                     ></v-text-field>
                   </div>
                 </v-col>

@@ -28,7 +28,6 @@ const tab = ref(null);
 </script>
 
 <template>
-
   <v-layout class="bg-color">
     <v-row>
       <CustomerDialog></CustomerDialog>
@@ -37,7 +36,6 @@ const tab = ref(null);
         <v-row>
           <v-col cols="6"></v-col>
           <v-col class="ml-15">
-
             <v-text-field
               density="compact"
               variant="solo"

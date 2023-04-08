@@ -148,91 +148,90 @@ const tab = ref(null);
         </v-col>
       </v-row>
 
-    <!-- งาน -->
-    <v-row>
-      <v-col>
-        <v-window v-model="tab">
-          <v-window-item v-for="i in 3" :key="i" :value="i">
-            <v-container fluid>
-              <v-row>
-                <!-- วนโชว์การ์ด -->
-                <v-col
-                  v-for="item in employeeStore.employees"
-                  :key="item.id"
-                  cols="3"
-                >
-                  <!-- ลูกเล่นการ์ด -->
-                  <v-hover v-slot="{ isHovering, props }">
-                    <!-- การ์ดทั้งหมด -->
-                    <v-card
-                      :elevation="isHovering ? 16 : 2"
-                      :class="{ 'on-hover': isHovering }"
-                      class="mx-auto"
-                      max-width="300"
-                      v-bind="props"
-                    >
-                      <!-- รูป -->
-                      <div class="card-img-container">
-                        <v-img
-                          :width="300"
-                          aspect-ratio="1/1"
-                          cover
-                          :src="`http://localhost:3000/employee/image/${item.image}`"
-                        ></v-img>
-                      </div>
-                      <!-- ชื่อ -->
-                      <v-card-text
-                        ><p class="text-h5 text--primary">
-                          {{ item.name }}
-                        </p></v-card-text
+      <!-- งาน -->
+      <v-row>
+        <v-col>
+          <v-window v-model="tab">
+            <v-window-item v-for="i in 3" :key="i" :value="i">
+              <v-container fluid>
+                <v-row>
+                  <!-- วนโชว์การ์ด -->
+                  <v-col
+                    v-for="item in employeeStore.employees"
+                    :key="item.id"
+                    cols="3"
+                  >
+                    <!-- ลูกเล่นการ์ด -->
+                    <v-hover v-slot="{ isHovering, props }">
+                      <!-- การ์ดทั้งหมด -->
+                      <v-card
+                        :elevation="isHovering ? 16 : 2"
+                        :class="{ 'on-hover': isHovering }"
+                        class="mx-auto"
+                        max-width="300"
+                        v-bind="props"
                       >
-                      <!-- ปุ่ม -->
-                      <v-btn
-                        :icon="show ? 'mdi-chevron-up' : 'mdi-chevron-down'"
-                        @click="show = !show"
-                      ></v-btn>
-
-                      <v-expand-transition>
-                        <div v-show="show">
-                          <v-divider></v-divider>
-
-                          <v-card-text>
-                            <div>Address: {{ item.address }}</div>
-                            <div>Tel: {{ item.tel }}</div>
-                            <div>Email: {{ item.email }}</div>
-                            <div>Position: {{ item.position }}</div>
-                            <div>Hourly wage: {{ item.wage }}</div>
-                            <v-btn
-                      class="ma-2"
-                      variant="text"
-                      icon="mdi-pencil-outline"
-                      color="green"
-                      @click="employeeStore.editEmployee(item)"
-                    ></v-btn>
-                    <v-btn
-                      class="ma-2"
-                      variant="text"
-                      icon="mdi-delete-circle"
-                      color="red"
-                      @click="employeeStore.deleteEmployee(item.id!)"
-                    ></v-btn>
-                          </v-card-text>
-                          
+                        <!-- รูป -->
+                        <div class="card-img-container">
+                          <v-img
+                            :width="300"
+                            aspect-ratio="1/1"
+                            cover
+                            :src="`http://localhost:3000/employee/image/${item.image}`"
+                          ></v-img>
                         </div>
-                      </v-expand-transition>
-                    </v-card>
-                  </v-hover>
-                </v-col>
-              </v-row>
-            </v-container>
-          </v-window-item>
-        </v-window>
-      </v-col>
-    </v-row>
+                        <!-- ชื่อ -->
+                        <v-card-text
+                          ><p class="text-h5 text--primary">
+                            {{ item.name }}
+                          </p></v-card-text
+                        >
+                        <!-- ปุ่ม -->
+                        <v-btn
+                          :icon="show ? 'mdi-chevron-up' : 'mdi-chevron-down'"
+                          @click="show = !show"
+                        ></v-btn>
 
-    <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
-  </v-row>
-</v-layout>
+                        <v-expand-transition>
+                          <div v-show="show">
+                            <v-divider></v-divider>
+
+                            <v-card-text>
+                              <div>Address: {{ item.address }}</div>
+                              <div>Tel: {{ item.tel }}</div>
+                              <div>Email: {{ item.email }}</div>
+                              <div>Position: {{ item.position }}</div>
+                              <div>Hourly wage: {{ item.wage }}</div>
+                              <v-btn
+                                class="ma-2"
+                                variant="text"
+                                icon="mdi-pencil-outline"
+                                color="green"
+                                @click="employeeStore.editEmployee(item)"
+                              ></v-btn>
+                              <v-btn
+                                class="ma-2"
+                                variant="text"
+                                icon="mdi-delete-circle"
+                                color="red"
+                                @click="employeeStore.deleteEmployee(item.id!)"
+                              ></v-btn>
+                            </v-card-text>
+                          </div>
+                        </v-expand-transition>
+                      </v-card>
+                    </v-hover>
+                  </v-col>
+                </v-row>
+              </v-container>
+            </v-window-item>
+          </v-window>
+        </v-col>
+      </v-row>
+
+      <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
+    </v-row>
+  </v-layout>
 </template>
 
 <style scoped>
