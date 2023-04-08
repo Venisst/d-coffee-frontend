@@ -21,17 +21,17 @@ export const useCustomerStore = defineStore("Customer", () => {
     }
   });
 
-  async function getCustomers_info() {
-    loadingStore.isLoading = true;
-    try {
-      const res = await customerService.getCustomers_info();
-      customers.value = res.data[0];
-    } catch (e) {
-      console.log(e);
-      messageStore.showError("ไม่สามารถดึงข้อมูล Customer ได้");
-    }
-    loadingStore.isLoading = false;
-  }
+  // async function getCustomers_info() {
+  //   loadingStore.isLoading = true;
+  //   try {
+  //     const res = await customerService.getCustomers_info();
+  //     customers.value = res.data[0];
+  //   } catch (e) {
+  //     console.log(e);
+  //     messageStore.showError("ไม่สามารถดึงข้อมูล Customer ได้");
+  //   }
+  //   loadingStore.isLoading = false;
+  // }
 
   async function getCustomers() {
     loadingStore.isLoading = true;
@@ -101,10 +101,6 @@ export const useCustomerStore = defineStore("Customer", () => {
     editCustomer,
     deleteCustomer,
     findCustomer,
-<<<<<<< HEAD
-    getCustomers_info
-=======
     discount,
->>>>>>> 1f6c579c725651a3c4d2f5965eae715ef7f6c245
   };
 });

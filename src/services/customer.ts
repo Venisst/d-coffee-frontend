@@ -20,12 +20,8 @@ function deleteCustomer(id: number) {
   return http.delete(`/customers/${id}`);
 }
 
-<<<<<<< HEAD
-export default { getCustomers, saveCustomer, updateCustomer, deleteCustomer,getCustomers_info };
-=======
 // const findCustomer=(tel:string)=>{
 //   return http.get(`/customer/`)
 // }
 
 export default { getCustomers, saveCustomer, updateCustomer, deleteCustomer };
->>>>>>> 1f6c579c725651a3c4d2f5965eae715ef7f6c245
