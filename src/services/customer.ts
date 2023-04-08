@@ -4,6 +4,10 @@ function getCustomers() {
   return http.get("/customers");
 }
 
+function getCustomers_info() {
+  return http.get("/report/customer");
+}
+
 function saveCustomer(customer: Customer) {
   return http.post("/customers", customer);
 }
@@ -16,4 +20,4 @@ function deleteCustomer(id: number) {
   return http.delete(`/customers/${id}`);
 }
 
-export default { getCustomers, saveCustomer, updateCustomer, deleteCustomer };
+export default { getCustomers, saveCustomer, updateCustomer, deleteCustomer,getCustomers_info };

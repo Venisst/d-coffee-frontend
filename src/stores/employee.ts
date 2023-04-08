@@ -34,6 +34,18 @@ export const useEmployeeStore = defineStore("Employee", () => {
       };
     }
   });
+
+  async function getEmployee_info() {
+    loadingStore.isLoading = true;
+    try {
+      const res = await employeeService.getEmployee_info();
+      employees.value = res.data;
+    } catch (e) {
+      messageStore.showError("ไม่สามารถดึงข้อมูล Employee ได้");
+    }
+    loadingStore.isLoading = false;
+  }
+
   async function getEmployee() {
     loadingStore.isLoading = true;
     try {
@@ -83,6 +95,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
     editedEmployee.value = JSON.parse(JSON.stringify(employee));
     dialog.value = true;
   }
+
   return {
     employees,
     getEmployee,
@@ -91,5 +104,6 @@ export const useEmployeeStore = defineStore("Employee", () => {
     saveEmployee,
     editEmployee,
     deleteEmployee,
+    getEmployee_info
   };
 });

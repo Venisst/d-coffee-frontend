@@ -9,6 +9,7 @@ import { useMessageStore } from "./message";
 import { useAuthStore } from "./auth";
 
 export const useOrderStore = defineStore("Order", () => {
+  const order = ref<Order[]>([]);
   const OrderItem = ref<OrderItem[]>([]);
   const OrderView = ref<OrderItem[]>([]);
   const loadingStore = useLoadingStore();
@@ -157,6 +158,18 @@ export const useOrderStore = defineStore("Order", () => {
     loadingStore.isLoading = false;
   }
 
+  async function getOrder() {
+    loadingStore.isLoading = true;
+    try {
+      const res = await OrderService.getOrder();
+      order.value = res.data;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล Order ได้");
+    }
+    loadingStore.isLoading = false;
+  }
+
   return {
     OrderItem,
     addNewOrderItem,
@@ -174,5 +187,7 @@ export const useOrderStore = defineStore("Order", () => {
     change,
     CASH,
     payment,
+    getOrder,
+    order
   };
 });

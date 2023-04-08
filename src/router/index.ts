@@ -159,6 +159,19 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
+    {
+      path: "/history",
+      name: "history",
+
+      components: {
+        default: () => import("../views/PointOfSell/RecieptHistory.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
   ],
 });
 

@@ -23,14 +23,12 @@ const deleteCustomer = async (id: number) => {
 };
 </script>
 <template>
+  <!-- <v-switch label="Switch" @click="customerStore.getCustomers_info"></v-switch>
+  <v-switch label="Switch" @click="customerStore.getCustomers"></v-switch> -->
   <CustomerDialog></CustomerDialog>
   <v-img
     class="bg-white"
-<<<<<<< HEAD
-    height="820"
-=======
     height="851"
->>>>>>> 1de643b12e6df7e0d577e8273d97c7763acd14a7
     src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
     cover
   >
