@@ -35,6 +35,7 @@ const tab = ref(null);
                       single-line
                       hide-details
                       style="width: 400px"
+                      @click="employeeStore.searchEmployee()"
                     ></v-text-field>
                   </v-col>
                   <v-col>

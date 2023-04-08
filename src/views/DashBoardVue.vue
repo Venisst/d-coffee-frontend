@@ -18,4 +18,5 @@ import Butterfly from "@/components/Butterfly.vue";
     </v-row>
   </v-container>
 </template>
+
 <style scoped></style>
