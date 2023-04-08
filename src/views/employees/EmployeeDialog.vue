@@ -3,10 +3,7 @@ import { useEmployeeStore } from "@/stores/employee";
 import { onMounted, ref } from "vue";
 import type { VForm } from "vuetify/components";
 const form = ref<VForm | null>(null);
-<<<<<<< HEAD
-const showPassword = ref(false);
-=======
->>>>>>> baaeda8bd799344e8ef091a5d576ce0fcadd974d
+
 const employeeStore = useEmployeeStore();
 async function save() {
   const { valid } = await form.value!.validate();
