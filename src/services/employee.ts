@@ -11,7 +11,6 @@ function saveEmployee(employee: Employee & { files: File[] }) {
   formData.append("address", employee.address);
   formData.append("tel", employee.tel);
   formData.append("email", employee.email);
-  formData.append("password", employee.password);
   formData.append("position", employee.position);
   formData.append("wage", `${employee.wage}`);
   formData.append("file", employee.files[0]);
@@ -26,7 +25,6 @@ function updateEmployee(id: number, employee: Employee & { files: File[] }) {
   formData.append("address", employee.address);
   formData.append("tel", employee.tel);
   formData.append("email", employee.email);
-  formData.append("password", employee.password);
   formData.append("position", employee.position);
   formData.append("wage", `${employee.wage}`);
   if (employee.files) {

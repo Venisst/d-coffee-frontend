@@ -7,7 +7,7 @@ export default interface Employee {
   tel: string;
   email: string;
   position: string;
-  password: string;
+
   wage: number;
   userId?: number;
   image?: string;

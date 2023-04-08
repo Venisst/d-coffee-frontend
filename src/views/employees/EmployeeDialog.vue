@@ -3,7 +3,10 @@ import { useEmployeeStore } from "@/stores/employee";
 import { onMounted, ref } from "vue";
 import type { VForm } from "vuetify/components";
 const form = ref<VForm | null>(null);
+<<<<<<< HEAD
 const showPassword = ref(false);
+=======
+>>>>>>> baaeda8bd799344e8ef091a5d576ce0fcadd974d
 const employeeStore = useEmployeeStore();
 async function save() {
   const { valid } = await form.value!.validate();
@@ -65,26 +68,6 @@ async function save() {
                     (v) =>
                       /^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(v) ||
                       'Email is not valid!!',
-                  ]"
-                ></v-text-field>
-              </v-col>
-
-              <v-col cols="12">
-                <v-text-field
-                  :append-inner-icon="showPassword ? 'mdi-eye' : 'mdi-eye-off'"
-                  :type="showPassword ? 'text' : 'password'"
-                  placeholder="Enter your password"
-                  variant="solo"
-                  @click:append-inner="showPassword = !showPassword"
-                  label="Password*"
-                  required
-                  v-model="employeeStore.editedEmployee.password"
-                  :rules="[
-                    (v) => !!v || 'Item is required',
-                    (v) =>
-                      /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/.test(
-                        v
-                      ) || 'Password is not valid!!',
                   ]"
                 ></v-text-field>
               </v-col>
