@@ -90,6 +90,19 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
+    {
+      path: "/employee",
+      name: "employee",
+
+      components: {
+        default: () => import("../views/employees/EmployeeView.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
 
     {
       path: "/user",
@@ -118,19 +131,7 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
-    {
-      path: "/employee",
-      name: "employee",
-
-      components: {
-        default: () => import("../views/employees/EmployeeView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
-        header: () => import("@/components/headers/MainHeader.vue"),
-      },
-      meta: {
-        layout: "MainLayout",
-      },
-    },
+   
 
     {
       path: "/store",

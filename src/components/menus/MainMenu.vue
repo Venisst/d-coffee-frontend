@@ -64,6 +64,12 @@ const rail = ref(true);
         value="bill"
         to="/bill"
       ></v-list-item>
+      <v-list-item
+        prepend-icon="mdi-account-group"
+        title="Employee"
+        value="employee"
+        to="/employee"
+      ></v-list-item>
 
       <v-list-item
         prepend-icon="mdi-account"
@@ -79,12 +85,7 @@ const rail = ref(true);
         to="/customer"
       ></v-list-item>
 
-      <v-list-item
-        prepend-icon="mdi-account-group"
-        title="Employee"
-        value="employee"
-        to="/employee"
-      ></v-list-item>
+      
 
       <v-list-item
         prepend-icon="mdi-storefront"
