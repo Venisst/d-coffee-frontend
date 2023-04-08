@@ -16,4 +16,8 @@ function deleteUser(id: number) {
   return http.delete(`/users/${id}`);
 }
 
+function getUser(name: string) {
+  return http.get(`/uers/user/${name}`);
+}
+
 export default { getUsers, saveUser, updateUser, deleteUser };

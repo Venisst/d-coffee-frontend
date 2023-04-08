@@ -1,4 +1,4 @@
-import type CheckInOut from "@/types/CheckInOut";
+import type CheckInOut from "../types/CheckInOut";
 import http from "./axios";
 function getCio() {
   return http.get("/check-in-out");
@@ -6,7 +6,6 @@ function getCio() {
 
 function saveCio(Cio: CheckInOut) {
   console.log(Cio);
-
   return http.post("/check-in-out", Cio);
 }
 

@@ -1,7 +1,7 @@
 import { ref, computed } from "vue";
 import { defineStore } from "pinia";
-import type CheckInOut from "@/types/CheckInOut";
-import CheckInOuts from "@/services/checkInOut";
+import type CheckInOut from "../types/CheckInOut";
+import checkInOut from "../services/checkInOut";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
 export const useCheckInOut = defineStore("Cio", () => {
@@ -13,7 +13,7 @@ export const useCheckInOut = defineStore("Cio", () => {
   async function getCio() {
     loadingStore.isLoading = true;
     try {
-      const res = await CheckInOuts.getCio();
+      const res = await checkInOut.getCio();
       cio.value = res.data;
     } catch (e) {
       console.log(e);
@@ -24,7 +24,7 @@ export const useCheckInOut = defineStore("Cio", () => {
 
   async function check(email: string) {
     try {
-      const cioo = await CheckInOuts.check(email);
+      const cioo = await checkInOut.check(email);
       btn.value = cioo.data;
       console.log(btn.value);
       console.log(email);
@@ -38,7 +38,8 @@ export const useCheckInOut = defineStore("Cio", () => {
     loadingStore.isLoading = true;
     const js = { email: email! };
     try {
-      const ress = await CheckInOuts.saveCio(js);
+      const ress = await checkInOut.saveCio(js);
+      await check();
     } catch (e) {
       console.log(e);
     }
@@ -51,7 +52,7 @@ export const useCheckInOut = defineStore("Cio", () => {
     loadingStore.isLoading = true;
     const js = { email: email! };
     try {
-      const ress = await CheckInOuts.updateCio(js);
+      const ress = await checkInOut.updateCio(js);
       console.log(ress);
     } catch (e) {
       console.log(e);

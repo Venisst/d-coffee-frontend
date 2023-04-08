@@ -1,8 +1,5 @@
 <script setup lang="ts">
-import employee from "@/services/employee";
-import LoginView from "@/views/LoginView.vue";
 import { ref } from "vue";
-import user from "@/services/user";
 
 const drawer = ref(true);
 const rail = ref(true);
