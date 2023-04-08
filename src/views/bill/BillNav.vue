@@ -32,62 +32,6 @@ onMounted(async () => {
       color="brown-darken-1"
       rounded="lg"
     >
-      <v-row>
-        <v-col cols="12">
-          <v-card-text>
-            <v-form ref="form">
-              <v-row>
-                <v-col cols="12">
-                  <v-text-field
-                    variant="outlined"
-                    color="brown-darken-3"
-                    label="Shop Name*"
-                    v-model="billStore.billHeader.shop_name"
-                  ></v-text-field>
-                </v-col>
-                <!-- <v-col cols="12">
-                  <v-text-field
-                    variant="outlined"
-                    color="brown-darken-3"
-                    label="Total*"
-                    v-model="billStore.billHeader.total"
-                  ></v-text-field>
-                </v-col> -->
-                <v-col cols="12">
-                  <v-text-field
-                    variant="outlined"
-                    color="brown-darken-3"
-                    label="Buy*"
-                    v-model="billStore.billHeader.buy"
-                  ></v-text-field>
-                </v-col>
-                <!-- <v-col cols="12">
-                  <v-text-field
-                    variant="outlined"
-                    color="brown-darken-3"
-                    label="Change*"
-                    v-model="billStore.billHeader.change"
-                  ></v-text-field>
-                </v-col> -->
-                <v-col cols="12">
-                  <v-text-field
-                    variant="outlined"
-                    color="brown-darken-3"
-                    label="Employee Id*"
-                    v-model="billStore.billHeader.employeeId"
-                  ></v-text-field>
-                </v-col>
-              </v-row>
-            </v-form>
-          </v-card-text> </v-col></v-row
-    ></v-card>
-
-    <v-card
-      class="ma-5 text-center"
-      width="400"
-      color="brown-darken-1"
-      rounded="lg"
-    >
       <!-- {{ billStore.editedBill }} -->
 
       <v-card-title>Select Materials</v-card-title>

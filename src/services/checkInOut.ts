@@ -10,12 +10,11 @@ function saveCio(Cio: CheckInOut) {
   return http.post("/check-in-out", Cio);
 }
 
-function updateCio(id: number, Cio: CheckInOut) {
-  return http.patch(`/check-in-out/${id}`, Cio);
+function updateCio(Cio: CheckInOut) {
+  return http.patch("/check-in-out", Cio);
 }
 
 function check(email: string) {
-  console.log(email);
   return http.get(`/check-in-out/check/${email}`);
 }
 export default { getCio, saveCio, updateCio, check };

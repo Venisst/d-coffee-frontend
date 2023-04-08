@@ -34,17 +34,32 @@ export const useCheckInOut = defineStore("Cio", () => {
     }
   }
 
-  async function saveCio(id: number) {
+  async function saveCio() {
     loadingStore.isLoading = true;
-    const js = { id: id };
+    const js = { email: email! };
     try {
       const ress = await CheckInOuts.saveCio(js);
     } catch (e) {
       console.log(e);
     }
+    await check(email!);
     loadingStore.isLoading = false;
     await getCio();
   }
 
-  return { cio, getCio, saveCio, check, btn };
+  async function updateCio() {
+    loadingStore.isLoading = true;
+    const js = { email: email! };
+    try {
+      const ress = await CheckInOuts.updateCio(js);
+      console.log(ress);
+    } catch (e) {
+      console.log(e);
+    }
+    await check(email!);
+    loadingStore.isLoading = false;
+    await getCio();
+  }
+
+  return { cio, getCio, saveCio, check, btn, updateCio };
 });
