@@ -56,37 +56,6 @@ const deleteMaterial = async (id: number) => {
         </v-hover>
       </v-col>
 
-  <v-img
-    class="bg-white"
-   
-    cover
-  >
-    <v-container fluid>
-      <v-row>
-        <v-col cols="4">
-          <v-hover v-slot="{ isHovering, props }" close-delay="200">
-            <v-card
-              :elevation="isHovering ? 6 : 2"
-              :class="{ 'on-hover': isHovering }"
-              class="mx-auto"
-              v-bind="props"
-              width="250px"
-              height="90px"
-              color="green-lighten-5"
-            >
-              <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
-                <template v-slot:subtitle>
-                  <v-icon
-                    icon="mdi-coffee-maker-check"
-                    size="30"
-                    color="green-darken-2"
-                    class="me-1 pb-1"
-                  ></v-icon>
-                </template> </v-card-item
-            ></v-card>
-          </v-hover>
-        </v-col>
-
       <v-col cols="4">
         <v-hover v-slot="{ isHovering, props }" close-delay="200">
           <v-card

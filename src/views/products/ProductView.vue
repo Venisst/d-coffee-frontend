@@ -44,12 +44,7 @@ const deleteProduct = async (id: number) => {
 
 <template>
   <ProductDialog></ProductDialog>
-  <v-img
-    class="bg-white"
-    height="820"
-    
-    cover
-  >
+  <v-img class="bg-white" height="820" cover>
     <v-container>
       <v-row class="justify-center align-center">
         <v-col class="ma-2 ml-16 mt-5">

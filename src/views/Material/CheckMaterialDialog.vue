@@ -1,8 +1,16 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
+import { useMaterialStore } from "@/stores/material.js";
+import { onMounted } from "vue";
+import { ref } from "vue";
 import CheckMatNav from "./CheckMatNav.vue";
-
+const materialStore = useMaterialStore();
 const checkMatStore = useCheckMaterialStore();
+onMounted(async () => {
+  await materialStore.getMaterials;
+  await checkMatStore.getCheckMaterials;
+  await checkMatStore.addCheckMatDetails;
+});
 </script>
 
 <template>
@@ -27,6 +35,7 @@ const checkMatStore = useCheckMaterialStore();
               variant="flat"
               color="green"
               class="mx-0 pl-10 pr-10"
+              @click="checkMatStore.savecheckMaterial"
             >
               Save
             </v-btn>
@@ -45,22 +54,32 @@ const checkMatStore = useCheckMaterialStore();
           <v-table>
             <thead>
               <tr>
-                <th class="text-left">Name</th>
-                <th class="text-left">Amount</th>
-                <th class="text-left">Price</th>
-                <th class="text-left">Total</th>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Quantity Last</th>
+                <th>Quantity Remain</th>
+                <th>Quantity Expire</th>
+                <th>Operations</th>
               </tr>
             </thead>
             <tbody>
-              <!-- <tr v-for="item in billStore.BillDetail" :key="item.materialId">
-              <td>{{ item.name }}</td>
-              <td>{{ item.amount }}</td>
-              <td>{{ item.price }}</td>
-              <td>{{ item.total }}</td>
-            </tr> -->
-            </tbody>
-          </v-table></v-container
-        >
+              <tr v-for="item of checkMatStore.matD" :key="item.matId">
+                <td>{{ item.matId }}</td>
+                <td>{{ item.cmd_name }}</td>
+                <td>{{ item.mat_qty_last }}</td>
+                <td>{{ item.mat_qty_remain }}</td>
+                <td>{{ item.mat_qty_expire }}</td>
+                <td>
+                  <v-btn
+                    class="ma-2"
+                    variant="text"
+                    icon="mdi-pencil-outline"
+                    color="green-lighten-1"
+                  ></v-btn>
+                </td>
+              </tr>
+            </tbody> </v-table
+        ></v-container>
       </v-card>
       <CheckMatNav />
     </v-dialog>

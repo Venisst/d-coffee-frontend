@@ -1,31 +1,28 @@
-import type CheckMaterislDetail from "@/types/CheckMaterialDetail";
+import type CheckMaterial from "@/types/CheckMaterial";
 import http from "./axios";
-function getcheckMaterials() {
-  return http.get("/check-material");
+function getCheckMaterial() {
+  return http.get("/check-mat");
 }
 
-function getcheckMaterialsById() {
-  return http.get("/check-material/:id");
+function getcheckMaterialById() {
+  return http.get("/check-mat/:id");
 }
-function savecheckMaterial(checkMaterislDetail: CheckMaterislDetail) {
-  return http.post("/check-material", checkMaterislDetail);
-}
-
-function updatecheckMaterial(
-  cmd_id: number,
-  checkMaterislDetail: CheckMaterislDetail
-) {
-  return http.patch(`/check-material/${cmd_id}`, checkMaterislDetail);
+function savecheckMaterial(CheckMaterial: CheckMaterial) {
+  return http.post("/check-mat", CheckMaterial);
 }
 
-function deletecheckMaterial(cmd_id: number) {
-  return http.delete(`/check-material/${cmd_id}`);
+function updateCheckMaterial(cmd_id: number, CheckMaterial: CheckMaterial) {
+  return http.patch(`/check-mat/${cmd_id}`, CheckMaterial);
+}
+
+function deleteCheckMaterial(cmd_id: number) {
+  return http.delete(`/check-mat/${cmd_id}`);
 }
 
 export default {
-  getcheckMaterials,
-  getcheckMaterialsById,
+  getCheckMaterial,
+  getcheckMaterialById,
   savecheckMaterial,
-  updatecheckMaterial,
-  deletecheckMaterial,
+  updateCheckMaterial,
+  deleteCheckMaterial,
 };
