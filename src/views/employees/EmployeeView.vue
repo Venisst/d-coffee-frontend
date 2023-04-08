@@ -21,7 +21,7 @@ const tab = ref(null);
       <EmployeeDialog></EmployeeDialog>
       <v-container fluid>
         <v-row class="justify-center align-center">
-          <v-card color="#F5B553" width="100%" height="80px">
+          <v-card color="brown-darken-2" width="100%" height="80px">
             <div class="ma-6">
               <v-conteiner>
                 <v-row>
@@ -170,8 +170,8 @@ const tab = ref(null);
 }
 
 .botton {
-  background-color: #854836;
-  color: aliceblue;
+  background-color: #22cc55;
+  color: rgb(255, 247, 247);
 }
 
 .botton:hover {

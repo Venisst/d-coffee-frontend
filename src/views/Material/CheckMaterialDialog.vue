@@ -4,22 +4,23 @@ import { useMaterialStore } from "@/stores/material.js";
 import { onMounted } from "vue";
 import { ref } from "vue";
 import CheckMatNav from "./CheckMatNav.vue";
+import ConfirmDialog from "../ConfirmDialog.vue";
 const materialStore = useMaterialStore();
 const checkMatStore = useCheckMaterialStore();
 
+const confirmDlg = ref();
 onMounted(async () => {
   await materialStore.getMaterials;
   await checkMatStore.getCheckMaterials;
   await checkMatStore.addCheckMatDetails;
 });
 
-const confirmDlg = ref();
-
-const deleteMatDItem = async (id: number) => {
+const deleteMatDItem = async (mat_id: number) => {
   try {
-    await checkMatStore.deleteCheckMatDetail(id);
+    await confirmDlg.value.openDialog(`คุณต้องการลบ ID ที่ ${mat_id} หรือไม่`);
+    await checkMatStore.deleteCheckMatDetail(mat_id);
   } catch (e) {
-    /* empty */
+    /*empty*/
   }
 };
 </script>
@@ -86,14 +87,16 @@ const deleteMatDItem = async (id: number) => {
                     variant="text"
                     icon="mdi-delete"
                     color="error"
-                    @click="deleteMatDItem(item.matId)"
+                    @click="deleteMatDItem(item.matId!)"
                   ></v-btn>
                 </td>
               </tr>
-            </tbody> </v-table
-        ></v-container>
+            </tbody>
+          </v-table>
+        </v-container>
       </v-card>
       <CheckMatNav />
     </v-dialog>
   </v-row>
+  <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
