@@ -37,7 +37,7 @@ const calVAT = computed(() => {
   <v-navigation-drawer location="right" width="480">
     <v-divider></v-divider>
     <v-card class="mx-auto font">
-      <v-table fixed-header height="240px">
+      <v-table fixed-header height="20px">
         <thead>
           <!-- รายการสินค้า -->
           <tr>
