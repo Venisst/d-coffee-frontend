@@ -101,6 +101,29 @@ export const useProductStore = defineStore("Product", () => {
     editedProduct.value = JSON.parse(JSON.stringify(product)); //แปลงให้เป็น string และแปลงให้กลับมาเป็น Objectอีกครั้ง
     dialog.value = true;
   }
+
+  async function searchProduct(event: Event, category: number) {
+    const { target } = event;
+    const key = (target as HTMLButtonElement).value;
+    console.log("key:: ", category);
+    loadingStore.isLoading = true;
+    try {
+      let data = [];
+      if (key) {
+        const res = await productService.getProductsByCategoryAndName(category,key);
+        data = res.data;
+      } else {
+        const res = await productService.getProductsByCategory(category);
+        data = res.data;
+      }
+      products.value = data;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล Product ได้");
+    }
+    loadingStore.isLoading = false;
+  }
+
   return {
     products,
     getProducts,
@@ -111,5 +134,6 @@ export const useProductStore = defineStore("Product", () => {
     deleteProduct,
     category,
     getProductsByCategory,
+    searchProduct,
   };
 });
