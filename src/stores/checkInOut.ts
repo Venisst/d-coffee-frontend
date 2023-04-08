@@ -39,7 +39,6 @@ export const useCheckInOut = defineStore("Cio", () => {
     const js = { email: email! };
     try {
       const ress = await checkInOut.saveCio(js);
-      await check();
     } catch (e) {
       console.log(e);
     }
