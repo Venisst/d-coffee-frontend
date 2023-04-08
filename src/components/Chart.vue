@@ -30,6 +30,7 @@ const data = {
                 'rgb(201, 203, 207)'
             ],
             borderWidth: 1
+
         }]
 };
 const config: ChartConfiguration = {
@@ -37,6 +38,7 @@ const config: ChartConfiguration = {
     data: data,
     options: {
         indexAxis: 'y',
+
     }
 
 };
@@ -49,5 +51,5 @@ onMounted(() => {
 });
 </script>
 <template>
-    <div><canvas id="newChart" height="50px" width="50px"></canvas></div>
+    <div><canvas id="newChart" height="150px" width="300px"></canvas></div>
 </template>

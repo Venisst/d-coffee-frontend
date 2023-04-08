@@ -7,5 +7,4 @@ function getCustomer_info() {
   return http.get("/report/customer");
 }
 
-
-export default { getEmployee_info,getCustomer_info };
+export default { getEmployee_info, getCustomer_info };

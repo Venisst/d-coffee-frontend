@@ -1,16 +1,18 @@
 <script setup lang="ts">
+// D:\WebPro\D-coffee\frontend-project\src\utils.js
 import Chart, { type ChartConfiguration, type ChartItem } from "chart.js/auto";
 import { onMounted } from "vue";
+
+// D:\WebPro\D-coffee\frontend-project\src\utils\utils.js
 const labels = ["January", "February", "March", "April", "May", "June"];
 const DATA_COUNT = 7;
 const NUMBER_CFG = { count: DATA_COUNT, min: -100, max: 100 };
-
+// const labels = months({ count: 7 });
 const data = {
     labels: labels,
     datasets: [
         {
             label: 'Database1',
-            data: [Math.random(NUMBER_CFG)],
             fill: false,
             backgroundColor: [
                 'rgba(255, 99, 132, 0.2)',
