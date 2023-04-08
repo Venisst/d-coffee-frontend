@@ -63,9 +63,32 @@ export const useUserStore = defineStore("User", () => {
     }
     loadingStore.isLoading = false;
   }
+
   function editUser(user: User) {
     editedUser.value = JSON.parse(JSON.stringify(user));
     dialog.value = true;
+  }
+
+  async function searchUser(event: Event) {
+    const { target } = event;
+    const key = (target as HTMLButtonElement).value;
+    // loadingStore.isLoading = true;
+    try {
+      let data = [];
+      if (key) {
+        const res = await userService.getUserByName(key);
+        data = res.data;
+      } 
+      else{
+        const res = await userService.getUsers();
+        data = res.data;
+      }
+      users.value = data;
+    } catch (e) {
+      console.log(e);
+      // messageStore.showError("ไม่สามารถดึงข้อมูลได้");
+    }
+    // loadingStore.isLoading = false;
   }
   return {
     users,
@@ -75,5 +98,6 @@ export const useUserStore = defineStore("User", () => {
     saveUser,
     editUser,
     deleteUser,
+    searchUser,
   };
 });

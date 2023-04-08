@@ -85,6 +85,28 @@ export const useMaterialStore = defineStore("Material", () => {
     navDraw.value = true;
   }
 
+  async function searcMaterial(event: Event) {
+    const { target } = event;
+    const key = (target as HTMLButtonElement).value;
+    // loadingStore.isLoading = true;
+    try {
+      let data = [];
+      if (key) {
+        const res = await materialService.getMaterialsByName(key);
+        data = res.data;
+      } 
+      else{
+        const res = await materialService.getMaterials();
+        data = res.data;
+      }
+      materials.value = data;
+    } catch (e) {
+      console.log(e);
+      // messageStore.showError("ไม่สามารถดึงข้อมูล Product ได้");
+    }
+    // loadingStore.isLoading = false;
+  }
+
   return {
     materials,
     getMaterials,
@@ -93,5 +115,6 @@ export const useMaterialStore = defineStore("Material", () => {
     editMaterial,
     fixMaterial,
     deleteMaterial,
+    searcMaterial
   };
 });

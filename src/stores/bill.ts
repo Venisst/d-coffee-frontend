@@ -27,6 +27,7 @@ export const useBillStore = defineStore("Bill", () => {
     price: number;
     total: number;
   }>({ materialId: 0, name: "", amount: 0, price: 0, total: 0 });
+
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   // const authStore = useAuthStore();
