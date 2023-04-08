@@ -16,15 +16,19 @@ async function onCategoryChange(cat: String) {
   switch (cat) {
     case "All":
       await productStore.getProducts();
+      productStore.category = 0;
       break;
     case "Drinks":
       await productStore.getProductsByCategory(1);
+      productStore.category = 1;
       break;
     case "Food":
       await productStore.getProductsByCategory(2);
+      productStore.category = 2;
       break;
     case "Bakery":
       await productStore.getProductsByCategory(3);
+      productStore.category = 3;
       break;
   }
 }
@@ -72,6 +76,7 @@ const deleteProduct = async (id: number) => {
                       append-inner-icon="mdi-magnify"
                       single-line
                       hide-details
+                      @keydown.enter="productStore.searchProduct($event,productStore.category)"
                     ></v-text-field>
                   </div>
                 </v-col>
