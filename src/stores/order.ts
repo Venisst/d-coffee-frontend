@@ -7,6 +7,7 @@ import OrderService from "@/services/order";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
 import { useAuthStore } from "./auth";
+import { useCustomerStore } from "@/stores/customer";
 
 export const useOrderStore = defineStore("Order", () => {
   const OrderItem = ref<OrderItem[]>([]);
@@ -19,6 +20,7 @@ export const useOrderStore = defineStore("Order", () => {
   const model = ref(false);
   const CASH = ref(0);
   const payment = ref("Cash");
+  const CustomerStore = useCustomerStore();
   const orderList = ref<
     {
       product: Product;
@@ -56,7 +58,6 @@ export const useOrderStore = defineStore("Order", () => {
     orderList.value = [];
     OrderItem.value.splice(0, OrderItem.value.length);
     OrderView.value.splice(0, OrderView.value.length);
-    CASH.value = 0;
   }
 
   function addNewOrderItem(item: Product) {
