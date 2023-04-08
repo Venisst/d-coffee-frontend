@@ -52,18 +52,18 @@ export const useBillStore = defineStore("Bill", () => {
     }
   });
 
-  watch(temp, (newTemp) => {
-    if (newTemp) {
-      billHeader.value = {
-        shop_name: "",
-        total: 0,
-        buy: 0,
-        change: 0,
-        employeeId: 0,
-        billDetail: BillDetail.value,
-      };
-    }
-  });
+  // watch(temp, (newTemp) => {
+  //   if (newTemp) {
+  //     billHeader.value = {
+  //       shop_name: "",
+  //       total: 0,
+  //       buy: 0,
+  //       change: 0,
+  //       employeeId: 0,
+  //       billDetail: BillDetail.value,
+  //     };
+  //   }
+  // });
 
   async function getBills() {
     try {
@@ -112,7 +112,7 @@ export const useBillStore = defineStore("Bill", () => {
     //   await getBills();
     // } catch (e) {
     //   console.log(e);
-    //   messageStore.showError("ไม่สามารถลบ Store ได้");
+    //   messageStore.showError("ไม่สามารถลบ Bill ได้");
     // }
     // loadingStore.isLoading = false;
   }

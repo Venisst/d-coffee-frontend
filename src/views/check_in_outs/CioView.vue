@@ -10,6 +10,7 @@ const isCheckedIn = ref(false);
 onMounted(async () => {
   await CioStore.getCio();
   await CioStore.check();
+  console.log(CioStore.getCio());
   // await CioStore.check()
   // set isCheckedIn to true if the user has already checked in today
   isCheckedIn.value = CioStore.cio.some(
@@ -19,6 +20,7 @@ onMounted(async () => {
 });
 
 const checkInOut = async () => {
+  console.log(isCheckedIn.value);
   if (isCheckedIn.value) {
     // perform check-out
     await CioStore.saveCio(email!);
@@ -28,11 +30,13 @@ const checkInOut = async () => {
     await CioStore.saveCio(email!);
     isCheckedIn.value = true;
   }
+
   await CioStore.check();
   isCheckedIn.value = CioStore.cio.some(
     (item) =>
       item.date === new Date().toLocaleDateString() && item.time_out === null
   );
+  console.log(isCheckedIn.value);
 };
 </script>
 <template>
