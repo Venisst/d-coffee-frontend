@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import Graph from "@/components/Graph.vue";
-import Chart from "@/components/Chart.vue";
-import Butterfly from "@/components/Butterfly.vue";
+import Graph from "@/components/Graph.vue.js";
+import Chart from "@/components/Chart.vue.js";
+import Butterfly from "@/components/Butterfly.vue.js";
 </script>
 <template>
   <v-container>

@@ -105,6 +105,6 @@ export const useEmployeeStore = defineStore("Employee", () => {
     saveEmployee,
     editEmployee,
     deleteEmployee,
-    getEmployee_info
+    getEmployee_info,
   };
 });
