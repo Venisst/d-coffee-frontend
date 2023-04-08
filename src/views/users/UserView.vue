@@ -24,36 +24,34 @@ const deleteUser = async (id: number) => {
   }
 };
 </script>
+
 <template>
-  <UserDialog></UserDialog>
-  <v-img
-    class="bg-white"
-    height="851"
-    src="https://cdn.discordapp.com/attachments/1009486872185151530/1084429495542485073/Untitled79_20230312175530.png"
-    cover
-  >
-    <v-container>
-      <v-row>
-        <v-col cols="7"></v-col>
-        <v-col class="ml-15">
-          <v-text-field
-            density="compact"
-            variant="solo"
-            label="Search"
-            append-inner-icon="mdi-magnify"
-            single-line
-            hide-details
-            style="width: 300px"
-          ></v-text-field>
-        </v-col>
-        <!-- <v-col class=""
-          ><v-btn @click="userStore.dialog = true" color="green-lighten-1">
-            <v-icon icon="mdi-account-multiple-plus" size="25"></v-icon
-          ></v-btn>
-        </v-col> -->
+  <v-layout class="bg-color">
+    <UserDialog></UserDialog>
+    <v-container fluid>
+      <v-row class="justify-center align-center">
+        <v-card color="#F5B553" width="100%" height="80px">
+          <div class="ma-6">
+            <v-conteiner>
+              <v-row>
+                <v-col cols="6"></v-col>
+                <v-col>
+                  <v-text-field
+                    density="compact"
+                    variant="solo"
+                    label="Search"
+                    append-inner-icon="mdi-magnify"
+                    single-line
+                    hide-details
+                    style="width: 400px"
+                  ></v-text-field>
+                </v-col>
+              </v-row>
+            </v-conteiner>
+          </div>
+        </v-card>
       </v-row>
     </v-container>
-
     <v-container>
       <v-table fixed-header height="620px" class="rounded-lg">
         <thead>
@@ -92,6 +90,13 @@ const deleteUser = async (id: number) => {
         </tbody>
       </v-table>
     </v-container>
-  </v-img>
+  </v-layout>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
+
+<style scoped>
+.bg-color {
+  background-color: rgb(255, 255, 255);
+  min-height: 93vh;
+}
+</style>
