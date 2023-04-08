@@ -97,17 +97,28 @@ export const useEmployeeStore = defineStore("Employee", () => {
     dialog.value = true;
   }
 
-  async function searchEmployee() {
-    loadingStore.isLoading = true;
+  async function searchEMP(event: Event) {
+    const { target } = event;
+    const key = (target as HTMLButtonElement).value;
+    // loadingStore.isLoading = true;
     try {
-      const res = await employeeService.getEmployee();
-      employees.value = res.data;
+      let data = [];
+      if (key) {
+        const res = await employeeService.getEmployeeByName(key);
+        data = res.data;
+      } 
+      else{
+        const res = await employeeService.getEmployee();
+        data = res.data;
+      }
+      employees.value = data;
     } catch (e) {
       console.log(e);
-      messageStore.showError("ไม่สามารถดึงข้อมูล Employee ได้");
+      // messageStore.showError("ไม่สามารถดึงข้อมูลได้");
     }
-    loadingStore.isLoading = false;
+    // loadingStore.isLoading = false;
   }
+
 
   return {
     employees,
@@ -118,6 +129,6 @@ export const useEmployeeStore = defineStore("Employee", () => {
     editEmployee,
     deleteEmployee,
     getEmployee_info,
-    searchEmployee,
+    searchEMP,
   };
 });
