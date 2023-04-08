@@ -19,6 +19,18 @@ onMounted(async () => {
   );
 });
 
+// const deleteMatDItem = async (id: number) => {
+//   try {
+//     await confirmDlg.value.openDialog(
+//       "Please Confirm",
+//       `คุณต้องการลบ ${id} หรือไม่`
+//     );
+//     await checkMatStore.deleteCheckMatDetail(id);
+//   } catch (e) {
+//     /* empty */
+//   }
+// };
+
 const checkInOut = async () => {
   console.log(isCheckedIn.value);
   if (isCheckedIn.value) {
