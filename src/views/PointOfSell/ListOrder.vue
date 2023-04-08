@@ -10,15 +10,21 @@ import { useCustomerStore } from "@/stores/customer";
 const CustomerStore = useCustomerStore();
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
-const tel = ref();
+
 const dialog = ref(false);
 const memdialog = ref(false);
-const discount = ref()
 
 onMounted(async () => {
   await productStore.getProducts();
   //await UserStore.getUsers();
   console.log(OrderStore.sumPrice);
+});
+const total = computed(() => {
+  return Math.max(OrderStore.sumPrice - CustomerStore.discount, 0);
+});
+
+const totalchange = computed(() => {
+  return Math.max(OrderStore.CASH - total.value, 0);
 });
 
 //คำนวนภาษี
@@ -121,25 +127,25 @@ const calVAT = computed(() => {
         ><v-col class="pa-0 ma-1 font-weight-medium">Member</v-col></v-row
       >
 
-      <v-row justify="end" v-if="CustomerStore.findCustomer(tel)">
+      <v-row justify="end" v-if="CustomerStore.findCustomer(OrderStore.tel)">
         <v-col class="pa-0 ma-1 text-medium-emphasis">Name:</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis">
-          {{ CustomerStore.findCustomer(tel)?.name }}
+          {{ CustomerStore.findCustomer(OrderStore.tel)?.name }}
         </v-col>
       </v-row>
 
-      <v-row justify="end" v-if="CustomerStore.findCustomer(tel)"
+      <v-row justify="end" v-if="CustomerStore.findCustomer(OrderStore.tel)"
         ><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
-          CustomerStore.discount
-        }}</v-col></v-row
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >{{ CustomerStore.discount }} THB</v-col
+        ></v-row
       >
 
       <v-divider class="ma-5 border-opacity-25"></v-divider>
       <v-row>
         <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
         <v-col cols="4" class="pa-0 text-right font-weight-medium"
-          >{{ OrderStore.sumPrice + CustomerStore.discount }} THB</v-col
+          >{{ total }} THB</v-col
         >
       </v-row>
 
@@ -160,7 +166,7 @@ const calVAT = computed(() => {
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Change</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ OrderStore.change - CustomerStore.discount }} THB</v-col
+          >{{ totalchange }} THB</v-col
         >
       </v-row>
       <v-divider class="ma-5 border-opacity-25"></v-divider>
@@ -252,7 +258,7 @@ const calVAT = computed(() => {
                     <v-sheet width="300" class="mx-auto">
                       <v-form @submit.prevent>
                         <v-text-field
-                          v-model="tel"
+                          v-model="OrderStore.tel"
                           :rules="[
                             (v) => !!v || 'Item is required',
                             (v) => v.length == 10 || 'Length must be lenght 10',

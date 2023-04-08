@@ -85,7 +85,7 @@ export const useCustomerStore = defineStore("Customer", () => {
   const findCustomer = (tel: string) => {
     const find = customers.value.find((item) => item.tel === tel);
     if (find) {
-      discount.value = -5;
+      discount.value = 5;
       return find;
     }
     discount.value = 0;
