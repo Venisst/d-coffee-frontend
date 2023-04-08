@@ -216,6 +216,7 @@ const deleteMaterial = async (id: number) => {
             append-inner-icon="mdi-magnify"
             single-line
             hide-details
+            @keydown.enter=" materialStore.searcMaterial($event)"
           ></v-text-field>
         </div>
         <v-btn
