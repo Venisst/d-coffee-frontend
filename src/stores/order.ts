@@ -7,8 +7,10 @@ import OrderService from "@/services/order";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
 import { useAuthStore } from "./auth";
+import { useCustomerStore } from "@/stores/customer";
 
 export const useOrderStore = defineStore("Order", () => {
+  const order = ref<Order[]>([]);
   const OrderItem = ref<OrderItem[]>([]);
   const OrderView = ref<OrderItem[]>([]);
   const loadingStore = useLoadingStore();
@@ -18,7 +20,9 @@ export const useOrderStore = defineStore("Order", () => {
   const member = ref();
   const model = ref(false);
   const CASH = ref(0);
+  const tel = ref("");
   const payment = ref("Cash");
+  const CustomerStore = useCustomerStore();
   const orderList = ref<
     {
       product: Product;
@@ -57,6 +61,7 @@ export const useOrderStore = defineStore("Order", () => {
     OrderItem.value.splice(0, OrderItem.value.length);
     OrderView.value.splice(0, OrderView.value.length);
     CASH.value = 0;
+    tel.value = "";
   }
 
   function addNewOrderItem(item: Product) {
@@ -157,6 +162,18 @@ export const useOrderStore = defineStore("Order", () => {
     loadingStore.isLoading = false;
   }
 
+  async function getOrder() {
+    loadingStore.isLoading = true;
+    try {
+      const res = await OrderService.getOrder();
+      order.value = res.data;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล Order ได้");
+    }
+    loadingStore.isLoading = false;
+  }
+
   return {
     OrderItem,
     addNewOrderItem,
@@ -174,5 +191,8 @@ export const useOrderStore = defineStore("Order", () => {
     change,
     CASH,
     payment,
+    getOrder,
+    tel,
+    order,
   };
 });

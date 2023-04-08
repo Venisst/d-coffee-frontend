@@ -6,34 +6,31 @@ import RegisterViewVue from "../Member/RegisterView.vue";
 import CreditcardView from "../Payment/CreditcardView.vue";
 import QrcodeView from "../Payment/QrcodeView.vue";
 import { useCustomerStore } from "@/stores/customer";
-const findtel = useCustomerStore();
-//import CashDialog from "../Payment/CashDialog.vue";
-const discount = ref(0);
+
+const CustomerStore = useCustomerStore();
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
-//const UserStore = useUserStore();
+
+const dialog = ref(false);
+const memdialog = ref(false);
 
 onMounted(async () => {
   await productStore.getProducts();
   //await UserStore.getUsers();
   console.log(OrderStore.sumPrice);
 });
+const total = computed(() => {
+  return Math.max(OrderStore.sumPrice - CustomerStore.discount, 0);
+});
+
+const totalchange = computed(() => {
+  return Math.max(OrderStore.CASH - total.value, 0);
+});
 
 //คำนวนภาษี
 const calVAT = computed(() => {
   return (OrderStore.sumPrice * 7) / 100;
 });
-
-//คิดเงินลดราคาเมื่อมีสมาชิกในระบบ
-
-//คำนวนเงินทอน
-// const change = computed(() => {
-//   return Math.max(CASH.value - OrderStore.sumPrice, 0);
-// });
-const tel = ref();
-const dialog = ref(false);
-const memdialog = ref(false);
-// const CASH = ref(0);
 </script>
 
 <template>
@@ -130,24 +127,25 @@ const memdialog = ref(false);
         ><v-col class="pa-0 ma-1 font-weight-medium">Member</v-col></v-row
       >
 
-      <v-row justify="end" v-if="findtel.findCustomer(tel)"
-        ><v-col class="pa-0 ma-1 text-medium-emphasis">Name:</v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
-          findtel.findCustomer(tel)?.name
-        }}</v-col></v-row
+      <v-row justify="end" v-if="CustomerStore.findCustomer(OrderStore.tel)">
+        <v-col class="pa-0 ma-1 text-medium-emphasis">Name:</v-col>
+        <v-col cols="4" class="pa-0 text-right text-medium-emphasis">
+          {{ CustomerStore.findCustomer(OrderStore.tel)?.name }}
+        </v-col>
+      </v-row>
+
+      <v-row justify="end" v-if="CustomerStore.findCustomer(OrderStore.tel)"
+        ><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col
+        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis"
+          >{{ CustomerStore.discount }} THB</v-col
+        ></v-row
       >
 
-      <v-row justify="end"
-        ><v-col class="pa-0 ma-1 text-medium-emphasis">Discount</v-col
-        ><v-col cols="4" class="pa-0 text-right text-medium-emphasis">{{
-          discount
-        }}</v-col></v-row
-      >
       <v-divider class="ma-5 border-opacity-25"></v-divider>
       <v-row>
         <v-col class="pa-0 ma-1 font-weight-medium">Total</v-col>
         <v-col cols="4" class="pa-0 text-right font-weight-medium"
-          >{{ OrderStore.sumPrice }} THB</v-col
+          >{{ total }} THB</v-col
         >
       </v-row>
 
@@ -168,7 +166,7 @@ const memdialog = ref(false);
       <v-row>
         <v-col class="pa-0 ma-1 text-medium-emphasis">Change</v-col>
         <v-col cols="4" class="pa-0 text-right text-medium-emphasis"
-          >{{ OrderStore.change }} THB</v-col
+          >{{ totalchange }} THB</v-col
         >
       </v-row>
       <v-divider class="ma-5 border-opacity-25"></v-divider>
@@ -260,7 +258,7 @@ const memdialog = ref(false);
                     <v-sheet width="300" class="mx-auto">
                       <v-form @submit.prevent>
                         <v-text-field
-                          v-model="tel"
+                          v-model="OrderStore.tel"
                           :rules="[
                             (v) => !!v || 'Item is required',
                             (v) => v.length == 10 || 'Length must be lenght 10',

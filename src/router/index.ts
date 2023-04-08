@@ -91,6 +91,19 @@ const router = createRouter({
         layout: "MainLayout",
       },
     },
+    {
+      path: "/employee",
+      name: "employee",
+
+      components: {
+        default: () => import("../views/employees/EmployeeView.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
 
     {
       path: "/user",
@@ -112,19 +125,6 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/customers/CustomerView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
-        header: () => import("@/components/headers/MainHeader.vue"),
-      },
-      meta: {
-        layout: "MainLayout",
-      },
-    },
-    {
-      path: "/employee",
-      name: "employee",
-
-      components: {
-        default: () => import("../views/employees/EmployeeView.vue"),
         menu: () => import("@/components/menus/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
@@ -165,6 +165,19 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/Salary/SalaryView.vue"),
+        menu: () => import("@/components/menus/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
+    {
+      path: "/history",
+      name: "history",
+
+      components: {
+        default: () => import("../views/PointOfSell/RecieptHistory.vue"),
         menu: () => import("@/components/menus/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },

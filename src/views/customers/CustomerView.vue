@@ -23,6 +23,8 @@ const deleteCustomer = async (id: number) => {
 };
 </script>
 <template>
+  <!-- <v-switch label="Switch" @click="customerStore.getCustomers_info"></v-switch>
+  <v-switch label="Switch" @click="customerStore.getCustomers"></v-switch> -->
   <CustomerDialog></CustomerDialog>
   <v-img
     class="bg-white"

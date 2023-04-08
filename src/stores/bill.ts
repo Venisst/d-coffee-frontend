@@ -5,6 +5,7 @@ import type BillDetail from "@/types/BillDetail";
 import billService from "@/services/bill";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
+import BillDialogVue from "@/views/bill/BillDialog.vue";
 
 export const useBillStore = defineStore("Bill", () => {
   const Bill = ref<Bill[]>([]);
@@ -51,12 +52,26 @@ export const useBillStore = defineStore("Bill", () => {
     }
   });
 
+  // watch(temp, (newTemp) => {
+  //   if (newTemp) {
+  //     billHeader.value = {
+  //       shop_name: "",
+  //       total: 0,
+  //       buy: 0,
+  //       change: 0,
+  //       employeeId: 0,
+  //       billDetail: BillDetail.value,
+  //     };
+  //   }
+  // });
+
   async function getBills() {
     try {
       const res = await billService.getBill();
       Bill.value = res.data;
     } catch (error) {
       console.log(error);
+      messageStore.showError("ไม่สามารถเข้า Store ได้");
     }
   }
   async function addBill() {
@@ -87,29 +102,20 @@ export const useBillStore = defineStore("Bill", () => {
       console.log(error);
     }
   }
+
   async function editBill() {}
 
   async function deleteBill(id: number) {
-    // const index = BillDetail.value.findIndex(
-    //   (billDetail) => billDetail.materialId === item.materialId
-    // );
-    // if (BillDetail.value[index].amount > 1) {
-    //   BillDetail.value[index].amount--;
-    //   // Bill.value[index].amount--;
-    //   // Bill.value[index].total =
-    //   // Bill.value[index].amount * Bill.value[index].price!;
-    // } else {
-    //   btnRemoveBillDetail(item);
+    // loadingStore.isLoading = true;
+    // try {
+    //   const res = await billService.deleteBill(id);
+    //   await getBills();
+    // } catch (e) {
+    //   console.log(e);
+    //   messageStore.showError("ไม่สามารถลบ Bill ได้");
     // }
+    // loadingStore.isLoading = false;
   }
-
-  // function btnRemoveBillDetail(item: BillDetail) {
-  //   const index = BillDetail.value.findIndex(
-  //     (billDetail) => billDetail.materialId === item.materialId
-  //   );
-  //   BillDetail.value.splice(index, 1);
-  //   BillDetail.value.splice(index, 1);
-  // }
 
   return {
     Bill,

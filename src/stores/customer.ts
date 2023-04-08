@@ -20,6 +20,19 @@ export const useCustomerStore = defineStore("Customer", () => {
       editedCustomer.value = { name: "", tel: "" };
     }
   });
+
+  // async function getCustomers_info() {
+  //   loadingStore.isLoading = true;
+  //   try {
+  //     const res = await customerService.getCustomers_info();
+  //     customers.value = res.data[0];
+  //   } catch (e) {
+  //     console.log(e);
+  //     messageStore.showError("ไม่สามารถดึงข้อมูล Customer ได้");
+  //   }
+  //   loadingStore.isLoading = false;
+  // }
+
   async function getCustomers() {
     loadingStore.isLoading = true;
     try {
@@ -72,10 +85,11 @@ export const useCustomerStore = defineStore("Customer", () => {
   const findCustomer = (tel: string) => {
     const find = customers.value.find((item) => item.tel === tel);
     if (find) {
-      discount.value = -5;
+      discount.value = 5;
       return find;
     }
-    return null;
+    discount.value = 0;
+    return { name: "ไม่พบข้อมูล", tel };
   };
 
   return {
@@ -87,5 +101,6 @@ export const useCustomerStore = defineStore("Customer", () => {
     editCustomer,
     deleteCustomer,
     findCustomer,
+    discount,
   };
 });

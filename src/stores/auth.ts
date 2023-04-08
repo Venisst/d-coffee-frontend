@@ -30,15 +30,16 @@ export const useAuthStore = defineStore("auth", () => {
     try {
       const res = await auth.login(username, password);
       console.log(res);
-      localStorage.setItem("user", JSON.stringify(res.data.User));
-      localStorage.setItem("name", res.data.User.name);
-      localStorage.setItem("role", res.data.User.role);
-      localStorage.setItem("token", res.data.access_token);
-      localStorage.setItem("email", res.data.User.email);
-      localStorage.setItem("id", res.data.User.id); //กำหนดว่าหลังบ้านส่งอะไรกลับมา
+      localStorage.setItem("user", JSON.stringify(res.data.user));
+      localStorage.setItem("name", res.data.user.name);
+      localStorage.setItem("role", res.data.user.role);
+      localStorage.setItem("token", res.data.user);
+      localStorage.setItem("email", res.data.user.email);
+      localStorage.setItem("id", res.data.user.id); //กำหนดว่าหลังบ้านส่งอะไรกลับมา
       router.push("/");
     } catch (e) {
       messageStore.showError("Username หรือ Password ไม่ถูกต้อง");
+      console.log(e);
     }
     loadingStore.isLoading = false;
   };
@@ -50,7 +51,7 @@ export const useAuthStore = defineStore("auth", () => {
     localStorage.removeItem("id");
     localStorage.removeItem("role");
     localStorage.removeItem("name");
-    // localStorage.removeItem("email");
+    localStorage.removeItem("email");
     router.replace("/login");
   };
 
