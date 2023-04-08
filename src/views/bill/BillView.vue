@@ -11,25 +11,23 @@ onMounted(async () => {
   await billStore.getBills();
 });
 
-const deleteBill = async (id: number) => {
-  try {
-    await confirmDlg.value.openDialog(
-      "Please Confirm",
-      `คุณต้องการลบ ${id} หรือไม่`
-    );
-    await billStore.deleteBill(id);
-  } catch (e) {
-    console.log(e);
-  }
-};
+// const deleteBill = async (id: number) => {
+//   try {
+//     await confirmDlg.value.openDialog(
+//       "Please Confirm",
+//       `คุณต้องการลบ ${id} หรือไม่`
+//     );
+//     await billStore.deleteBill(id);
+//   } catch (e) {
+//     console.log(e);
+//   }
+// };
 </script>
 
 <template>
   <BillDialog></BillDialog>
   <v-container>
     <v-row>
-      <v-spacer></v-spacer>
-
       <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
         <div style="width: 500px">
           <v-text-field
@@ -48,26 +46,30 @@ const deleteBill = async (id: number) => {
     </v-row>
   </v-container>
 
-  <v-container>
-    <v-table fixed-header height="480px" class="rounded-lg">
+  <v-container class="rounded-lg">
+    <v-table fixed-header height="620px">
       <thead>
         <tr>
           <th>ID</th>
           <th>Shop Name</th>
+          <th>Date</th>
+          <th>Time</th>
           <th>Total</th>
           <th>Buy</th>
           <th>Change</th>
-          <th>Status</th>
+          <!-- <th>Operations</th> -->
           <th></th>
         </tr>
       </thead>
       <tbody v-for="item of billStore.Bill" :key="item.id">
         <td>{{ item.id }}</td>
         <td>{{ item.shop_name }}</td>
+        <!-- <td>{{ item.date }}</td>
+        <td>{{ item.time }}</td> -->
         <td>{{ item.total }}</td>
         <td>{{ item.buy }}</td>
         <td>{{ item.change }}</td>
-        <td>
+        <!-- <td>
           <v-btn
             class="ma-2"
             variant="text"
@@ -75,7 +77,7 @@ const deleteBill = async (id: number) => {
             color="red"
             @click="deleteBill(item.id!)"
           ></v-btn>
-        </td>
+        </td> -->
       </tbody>
     </v-table>
   </v-container>

@@ -1,12 +1,13 @@
 import type BillDetail from "./BillDetail";
+import type Employee from "./Employee";
 
 export default interface Bill {
   id?: number;
-  shop_name: string;
+  shop_name?: string;
 
-  // date: Date;
+  // date?: String;
 
-  // time: Date;
+  // time?: String;
 
   total?: number;
 
