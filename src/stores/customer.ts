@@ -75,7 +75,8 @@ export const useCustomerStore = defineStore("Customer", () => {
       discount.value = -5;
       return find;
     }
-    return null;
+    discount.value = 0;
+    return { name: "ไม่พบข้อมูล", tel };
   };
 
   return {
@@ -87,5 +88,6 @@ export const useCustomerStore = defineStore("Customer", () => {
     editCustomer,
     deleteCustomer,
     findCustomer,
+    discount,
   };
 });
