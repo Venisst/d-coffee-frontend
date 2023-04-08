@@ -14,6 +14,7 @@ export const useMaterialStore = defineStore("Material", () => {
     mat_price_per_unit: 0,
   });
 
+  //watch เมื่อค่า dialog มีการเปลี่ยนแปลง และเก็บค่าลงใน editMaterial
   watch(navDraw, (newNav, oldNav) => {
     if (!newNav) {
       editMaterial.value = {

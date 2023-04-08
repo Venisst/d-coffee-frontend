@@ -5,6 +5,11 @@ import CheckInOuts from "@/services/checkInOut";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
 export const useCheckInOut = defineStore("Cio", () => {
+<<<<<<< HEAD
+  const email = localStorage.getItem("user");
+=======
+  const email = localStorage.getItem("email");
+>>>>>>> f6622329bb88fd98285a08fd886cd617a1cc4ac4
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   const btn = ref(false);
@@ -21,16 +26,35 @@ export const useCheckInOut = defineStore("Cio", () => {
     loadingStore.isLoading = false;
   }
 
+<<<<<<< HEAD
+  async function check() {
+    console.log();
+=======
   async function check(email: string) {
+>>>>>>> f6622329bb88fd98285a08fd886cd617a1cc4ac4
     try {
       const cioo = await CheckInOuts.check(email);
       btn.value = cioo.data;
       console.log(btn.value);
+      console.log(email);
+      console.log(cioo);
     } catch (e) {
       console.log(e);
     }
   }
 
+<<<<<<< HEAD
+  async function saveCio(email: string) {
+    loadingStore.isLoading = true;
+    const js = { email: email };
+    try {
+      const ress = await CheckInOuts.saveCio(js);
+      await check();
+    } catch (e) {
+      console.log(e);
+    }
+
+=======
   async function saveCio(id: number) {
     loadingStore.isLoading = true;
     const js = { id: id };
@@ -39,6 +63,7 @@ export const useCheckInOut = defineStore("Cio", () => {
     } catch (e) {
       console.log(e);
     }
+>>>>>>> f6622329bb88fd98285a08fd886cd617a1cc4ac4
     loadingStore.isLoading = false;
     await getCio();
   }
