@@ -26,7 +26,6 @@ onMounted(async () => {
     <v-container>
       <v-row>
         <v-spacer></v-spacer>
-        <v-co></v-co>
         <v-col>
           <div style="width: 350px">
             <v-text-field

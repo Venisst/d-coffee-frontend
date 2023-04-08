@@ -4,6 +4,10 @@ function getCustomers() {
   return http.get("/customers");
 }
 
+function getCustomers_info() {
+  return http.get("/report/customer");
+}
+
 function saveCustomer(customer: Customer) {
   return http.post("/customers", customer);
 }
