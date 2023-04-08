@@ -7,12 +7,12 @@ import type { VForm } from "vuetify/components";
 const form = ref<VForm | null>(null);
 const materialStore = useMaterialStore();
 const checkMatStore = useCheckMaterialStore();
+
 async function save() {
   const { valid } = await form.value!.validate();
   if (valid) {
     await checkMatStore.addCheckMatDetails();
   }
-  console.log(save);
 }
 
 onMounted(async () => {

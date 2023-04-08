@@ -6,11 +6,24 @@ import { ref } from "vue";
 import CheckMatNav from "./CheckMatNav.vue";
 const materialStore = useMaterialStore();
 const checkMatStore = useCheckMaterialStore();
+const confirmDlg = ref();
 onMounted(async () => {
   await materialStore.getMaterials;
   await checkMatStore.getCheckMaterials;
   await checkMatStore.addCheckMatDetails;
 });
+
+// const deleteMatDItem = async (id: number) => {
+//   try {
+//     await confirmDlg.value.openDialog(
+//       "Please Confirm",
+//       `คุณต้องการลบ ${id} หรือไม่`
+//     );
+//     await checkMatStore.deleteCheckMatDetail(id);
+//   } catch (e) {
+//     /* empty */
+//   }
+// };
 </script>
 
 <template>
@@ -70,16 +83,18 @@ onMounted(async () => {
                 <td>{{ item.mat_qty_remain }}</td>
                 <td>{{ item.mat_qty_expire }}</td>
                 <td>
-                  <v-btn
+                  <!-- <v-btn
                     class="ma-2"
                     variant="text"
-                    icon="mdi-pencil-outline"
-                    color="green-lighten-1"
-                  ></v-btn>
+                    icon="mdi-delete"
+                    color="error"
+                    @click="deleteMatDItem(item.matId!)"
+                  ></v-btn> -->
                 </td>
               </tr>
-            </tbody> </v-table
-        ></v-container>
+            </tbody>
+          </v-table></v-container
+        >
       </v-card>
       <CheckMatNav />
     </v-dialog>
