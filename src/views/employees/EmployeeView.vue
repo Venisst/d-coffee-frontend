@@ -3,6 +3,7 @@ import { useEmployeeStore } from "@/stores/employee";
 import { onMounted, ref } from "vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
 import EmployeeDialog from "./EmployeeDialog.vue";
+import { useReportStore } from "@/stores/report";
 const employeeStore = useEmployeeStore();
 const confirmDlg = ref();
 const backendURL = import.meta.env.VITE_BACKEND_URL;
@@ -25,7 +26,9 @@ const deleteEmployee = async (id: number) => {
 </script>
 
 <template>
-  <EmployeeDialog></EmployeeDialog>
+  <!-- <v-switch label="Switch" @click="reportStore.getEmployee_info"></v-switch>
+  <v-switch label="Switch" @click="employeeStore.getEmployee"></v-switch> -->
+  <EmployeeDialog> </EmployeeDialog>
   <v-img
     class="bg-white"
     height="815"
