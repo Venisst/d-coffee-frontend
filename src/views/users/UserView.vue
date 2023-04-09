@@ -35,26 +35,8 @@ const deleteUser = async (id: number) => {
             <div class="ma-6">
               <v-conteiner>
                 <v-row>
-                  <v-col cols="6"></v-col>
+                  <v-col cols="6"><div class="font-color">User</div></v-col>
                   <v-col>
-                    <v-text-field
-                      density="compact"
-                      variant="solo"
-                      label="Search"
-                      append-inner-icon="mdi-magnify"
-                      single-line
-                      hide-details
-                      style="width: 400px"
-                      @click="userStore.searchUser($event)"
-                    ></v-text-field>
-                  </v-col>
-                  <v-col>
-                    <v-btn
-                      @click="userStore.dialog = true"
-                      class="botton"
-                      prepend-icon="mdi-account-multiple-plus"
-                    >
-                    </v-btn>
                     <v-text-field
                       density="compact"
                       variant="solo"
@@ -130,5 +112,12 @@ const deleteUser = async (id: number) => {
 .bg-color {
   background-color: #eae3c8;
   min-height: 93vh;
+}
+
+.font-color {
+  font-size: 30px;
+  font-weight: bolder;
+  color: aliceblue;
+  padding-left: 20%;
 }
 </style>
