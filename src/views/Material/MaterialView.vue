@@ -39,18 +39,17 @@ const deleteMaterial = async (id: number) => {
               <v-card
                 :elevation="isHovering ? 6 : 2"
                 :class="{ 'on-hover': isHovering }"
-                class="mx-auto"
+                class="mx-auto bg-num"
                 v-bind="props"
                 width="250px"
                 height="85px"
-                color="green-lighten-5"
               >
                 <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
                   <template v-slot:subtitle>
                     <v-icon
                       icon="mdi-coffee-maker-check"
                       size="30"
-                      color="green-darken-2"
+                      color="green-darken-4"
                       class="me-1 pb-1"
                     ></v-icon>
                   </template> </v-card-item
@@ -63,18 +62,17 @@ const deleteMaterial = async (id: number) => {
               <v-card
                 :elevation="isHovering ? 6 : 2"
                 :class="{ 'on-hover': isHovering }"
-                class="mx-auto"
+                class="mx-auto bg-warn"
                 v-bind="props"
                 width="250px"
                 height="85px"
-                color="amber-lighten-5"
               >
                 <v-card-item title="จำนวนสินค้าที่ใกล้หมด">
                   <template v-slot:subtitle>
                     <v-icon
                       icon="mdi-alert"
                       size="30"
-                      color="yellow-darken-2"
+                      color="yellow-darken-4"
                       class="me-1 pb-1"
                     ></v-icon>
 
@@ -136,86 +134,90 @@ const deleteMaterial = async (id: number) => {
     </v-row>
   </v-container>
 
-  <br>
+  <br />
   <!-- Show List Stock -->
   <v-container>
     <v-row>
-            <v-card
-              color="#795447"
-              width="100%"
-              height="64.5vh"
-              style="padding: 12px"
-            >
-    <v-table fixed-header height="540px" class="rounded-lg">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Quantity</th>
-          <th>Unit</th>
-          <th>Price Per Unit</th>
-          <th>Status</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody
-        v-for="(item, index) of materialStore.materials"
-        :key="item.mat_id"
+      <v-card
+        color="#795447"
+        width="100%"
+        height="64.5vh"
+        style="padding: 12px"
       >
-        <tr
-          :class="[
-            index % 2 === 0 ? 'bg-white' : index % 1 === 0 ? 'bg-white' : '',
-          ]"
-        >
-          <td>{{ item.mat_id }}</td>
-          <td>{{ item.mat_name }}</td>
-          <td>{{ item.mat_quantity }}</td>
-          <td>{{ item.mat_unit }}</td>
-          <td>{{ item.mat_price_per_unit }}</td>
-          <td>
-            <v-icon
-              icon="mdi-coffee-off"
-              v-if="item.mat_quantity === 0"
-              class="ma-2"
-              color="red-darken-2"
+        <v-table fixed-header height="540px" class="rounded-lg">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Price Per Unit</th>
+              <th>Status</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody
+            v-for="(item, index) of materialStore.materials"
+            :key="item.mat_id"
+          >
+            <tr
+              :class="[
+                index % 2 === 0
+                  ? 'bg-white'
+                  : index % 1 === 0
+                  ? 'bg-white'
+                  : '',
+              ]"
             >
-            </v-icon>
-            <v-icon
-              icon=" mdi-alert"
-              v-else-if="item.mat_quantity <= item.mat_min_quantity"
-              class="ma-2"
-              color="orange-accent-3"
-            >
-            </v-icon>
-            <v-icon
-              icon="mdi-coffee-maker-check"
-              v-else
-              class="ma-2"
-              color="green-darken-1"
-            >
-            </v-icon>
-          </td>
+              <td>{{ item.mat_id }}</td>
+              <td>{{ item.mat_name }}</td>
+              <td>{{ item.mat_quantity }}</td>
+              <td>{{ item.mat_unit }}</td>
+              <td>{{ item.mat_price_per_unit }}</td>
+              <td>
+                <v-icon
+                  icon="mdi-coffee-off"
+                  v-if="item.mat_quantity === 0"
+                  class="ma-2"
+                  color="red-darken-2"
+                >
+                </v-icon>
+                <v-icon
+                  icon=" mdi-alert"
+                  v-else-if="item.mat_quantity <= item.mat_min_quantity"
+                  class="ma-2"
+                  color="orange-accent-3"
+                >
+                </v-icon>
+                <v-icon
+                  icon="mdi-coffee-maker-check"
+                  v-else
+                  class="ma-2"
+                  color="green-darken-1"
+                >
+                </v-icon>
+              </td>
 
-          <td>
-            <v-btn
-              class="ma-2"
-              variant="text"
-              icon="mdi-pencil-outline"
-              color="green"
-              @click="materialStore.fixMaterial(item)"
-            ></v-btn>
-            <v-btn
-              class="ma-2"
-              variant="text"
-              icon="mdi-delete-circle"
-              color="red"
-              @click="deleteMaterial(item.mat_id!)"
-            ></v-btn>
-          </td>
-        </tr>
-      </tbody>
-    </v-table>
-    </v-card>
+              <td>
+                <v-btn
+                  class="ma-2"
+                  variant="text"
+                  icon="mdi-pencil-outline"
+                  color="green"
+                  @click="materialStore.fixMaterial(item)"
+                ></v-btn>
+                <v-btn
+                  class="ma-2"
+                  variant="text"
+                  icon="mdi-delete-circle"
+                  color="red"
+                  @click="deleteMaterial(item.mat_id!)"
+                ></v-btn>
+              </td>
+            </tr>
+          </tbody>
+        </v-table>
+      </v-card>
     </v-row>
   </v-container>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
@@ -238,5 +240,13 @@ const deleteMaterial = async (id: number) => {
 .botton:hover {
   background-color: #ffffff;
   color: black;
+}
+
+.bg-num {
+  background-color: #aed09e;
+}
+
+.bg-warn {
+  background-color: #f4eec0;
 }
 </style>
