@@ -55,6 +55,77 @@ const billStore = useBillStore();
       </v-container> -->
 
       <v-container>
+        <v-card
+          class="ma-5 text-center"
+          height="100px"
+          color="brown-darken-1"
+          rounded="lg"
+        >
+          <v-card-text>
+            <!-- <v-form ref="form">
+              <v-row>
+                <v-col cols="12">
+                  <v-text-field
+                    variant="outlined"
+                    color="brown-darken-3"
+                    label="Shop Name*"
+                    v-model="billStore.billHeader.shop_name"
+                  ></v-text-field>
+                  <v-text-field
+                    variant="outlined"
+                    color="brown-darken-3"
+                    label="Buy*"
+                    v-model="billStore.billHeader.buy"
+                  ></v-text-field>
+                  <v-text-field
+                    variant="outlined"
+                    color="brown-darken-3"
+                    label="Employee Id*"
+                    v-model="billStore.billHeader.employeeId"
+                  ></v-text-field>
+                </v-col>
+              </v-row>
+            </v-form> -->
+            <v-form>
+              <v-container>
+                <v-row>
+                  <v-col cols="12" md="4">
+                    <v-text-field
+                      variant="outlined"
+                      color="white"
+                      label="Shop Name*"
+                      v-model="billStore.billHeader.shop_name"
+                      required
+                    ></v-text-field>
+                  </v-col>
+
+                  <v-col cols="12" md="4">
+                    <v-text-field
+                      variant="outlined"
+                      color="brown-darken-3"
+                      label="Buy*"
+                      v-model="billStore.billHeader.buy"
+                      required
+                    ></v-text-field>
+                  </v-col>
+
+                  <v-col cols="12" md="4">
+                    <v-text-field
+                      variant="outlined"
+                      color="brown-darken-3"
+                      label="Employee Id*"
+                      v-model="billStore.billHeader.employeeId"
+                      required
+                    ></v-text-field>
+                  </v-col>
+                </v-row>
+              </v-container>
+            </v-form>
+          </v-card-text>
+        </v-card>
+
+        <v-spacer></v-spacer>
+
         <v-table fixed-header height="480px" class="rounded-lg">
           <thead>
             <tr>

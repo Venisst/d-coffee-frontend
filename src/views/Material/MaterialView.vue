@@ -30,10 +30,10 @@ const deleteMaterial = async (id: number) => {
   <CheckMaterialDialog />
   <MaterialNav />
 
-  <v-container>
-    <v-row class="justify-center align-center mt-5">
-      <v-card color="#F5B553" width="100%" height="15vh">
-        <v-row class="mt-2">
+  <v-container fluid>
+    <v-row class="justify-center align-center">
+      <v-card color="#795447" width="100%" height="27vh">
+        <v-row class="mt-6">
           <v-col cols="4">
             <v-hover v-slot="{ isHovering, props }" close-delay="200">
               <v-card
@@ -109,91 +109,31 @@ const deleteMaterial = async (id: number) => {
             </v-hover>
           </v-col>
         </v-row>
+
+        <v-row>
+          <v-space></v-space>
+          <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
+            <div style="width: 500px">
+              <v-text-field
+                density="compact"
+                variant="solo"
+                label="Search"
+                append-inner-icon="mdi-magnify"
+                single-line
+                hide-details
+                @keydown.enter="materialStore.searcMaterial($event)"
+              ></v-text-field>
+            </div>
+            <v-btn class="ma-5 botton" @click="materialStore.navDraw = true"
+              ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
+            </v-btn>
+            <v-btn width="" class="botton" @click="checkMatStore.dialog = true"
+              ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
+            ></v-btn>
+          </v-col>
+        </v-row>
       </v-card>
     </v-row>
-    <v-row>
-      <!-- <v-col cols="2" class="ma-2 pa-2 ml-16">
-          <div style="width: 250px">
-            <v-select
-              density="compact"
-              label="Status"
-              :items="['สินค้าทั้งหมด', 'สินค้าที่ใกล้หมด', 'สินค้าที่หมดแล้ว']"
-              variant="solo"
-            ></v-select>
-          </div>
-        </v-col> -->
-
-      <v-spacer></v-spacer>
-
-      <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
-        <div style="width: 500px">
-          <v-text-field
-            density="compact"
-            variant="solo"
-            label="Search"
-            append-inner-icon="mdi-magnify"
-            single-line
-            hide-details
-            @keydown.enter="materialStore.searcMaterial($event)"
-          ></v-text-field>
-        </div>
-        <v-btn
-          class="ma-5"
-          @click="materialStore.navDraw = true"
-          color="brown-darken-2"
-          ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
-        </v-btn>
-        <v-btn
-          width=""
-          color="brown-darken-2"
-          @click="checkMatStore.dialog = true"
-          ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
-        ></v-btn>
-      </v-col>
-    </v-row>
-
-    <v-container>
-      <v-row>
-        <!-- <v-col cols="2" class="ma-2 pa-2 ml-16">
-          <div style="width: 250px">
-            <v-select
-              density="compact"
-              label="Status"
-              :items="['สินค้าทั้งหมด', 'สินค้าที่ใกล้หมด', 'สินค้าที่หมดแล้ว']"
-              variant="solo"
-            ></v-select>
-          </div>
-        </v-col> -->
-
-        <v-spacer></v-spacer>
-
-        <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
-          <div style="width: 500px">
-            <v-text-field
-              density="compact"
-              variant="solo"
-              label="Search"
-              append-inner-icon="mdi-magnify"
-              single-line
-              hide-details
-              @keydown.enter="materialStore.searcMaterial($event)"
-            ></v-text-field>
-          </div>
-          <v-btn
-            class="ma-5"
-            @click="materialStore.navDraw = true"
-            color="brown-darken-2"
-            ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
-          </v-btn>
-          <v-btn
-            width=""
-            color="brown-darken-2"
-            @click="checkMatStore.dialog = true"
-            ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
-          ></v-btn>
-        </v-col>
-      </v-row>
-    </v-container>
   </v-container>
 
   <!-- Show List Stock -->
@@ -278,5 +218,15 @@ const deleteMaterial = async (id: number) => {
 
 .blue-bg {
   background-color: #cfe1f2;
+}
+
+.botton {
+  background-color: #f5b553;
+  color: rgb(0, 0, 0);
+}
+
+.botton:hover {
+  background-color: #ffffff;
+  color: black;
 }
 </style>

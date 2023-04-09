@@ -64,8 +64,8 @@ onMounted(async () => {
       <tbody v-for="item of billStore.Bill" :key="item.id">
         <td>{{ item.id }}</td>
         <td>{{ item.shop_name }}</td>
-        <!-- <td>{{ item.date }}</td>
-        <td>{{ item.time }}</td> -->
+        <td>{{ item.date }}</td>
+        <td>{{ item.time }}</td>
         <td>{{ item.total }}</td>
         <td>{{ item.buy }}</td>
         <td>{{ item.change }}</td>

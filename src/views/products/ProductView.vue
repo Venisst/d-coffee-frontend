@@ -52,7 +52,7 @@ const deleteProduct = async (id: number) => {
       <ProductDialog></ProductDialog>
       <v-container fluid>
         <v-row class="justify-center align-center">
-          <v-card color="#F5B553" width="100%" height="89px">
+          <v-card color="#795447" width="100%" height="89px">
             <v-container>
               <v-row class="ma-1">
                 <v-col>
@@ -102,7 +102,7 @@ const deleteProduct = async (id: number) => {
         <v-container>
           <v-row>
             <v-card
-              color="#F5B553"
+              color="#795447"
               width="100%"
               height="80vh"
               style="padding: 12px"
@@ -157,3 +157,20 @@ const deleteProduct = async (id: number) => {
   </v-layout>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
+
+<style scoped>
+.botton {
+  background-color: #f5b553;
+  color: rgb(0, 0, 0);
+}
+
+.botton:hover {
+  background-color: #ffffff;
+  color: black;
+}
+
+.bg-color {
+  background-color: #ffffff;
+  min-height: 93vh;
+}
+</style>
