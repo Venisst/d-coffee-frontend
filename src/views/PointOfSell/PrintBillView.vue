@@ -1,137 +1,368 @@
-<script setup lang="ts">
+<script lang="ts" setup>
 import { ref } from "vue";
 
 const dialog = ref(false);
+const title = ref("Title");
+const desc = ref("Desc");
+const ok = ref("Ok");
+const cancle = ref("Cancle");
+let onOk: (value: unknown) => void;
+let onCancle: (reason?: any) => void;
+const openDialog = (
+  titleStr: string,
+  descStr: string,
+  okStr: string = "Ok",
+  cancleStr: string = "Cancle"
+) => {
+  title.value = titleStr;
+  desc.value = descStr;
+  ok.value = okStr;
+  cancle.value = cancleStr;
+  dialog.value = true;
+  return new Promise((resolve, reject) => {
+    onOk = resolve;
+    onCancle = reject;
+  });
+};
+defineExpose({ openDialog });
+function cancleFunc() {
+  dialog.value = false;
+  onCancle("Cancle");
+}
+function okFunc() {
+  dialog.value = false;
+  onOk("Ok");
+}
 </script>
 
 <template>
-  <v-row justify="center">
-    <v-dialog v-model="dialog" persistent width="500">
-      <template v-slot:activator="{ props }">
-        <v-btn
-          v-bind="props"
-          pill
-          outlined
-          class="btn-payment"
-          color="brown-darken-1"
-          style="height: 45px; width: 110px"
-        >
-          <div class="btn-top">
-            <v-icon icon="mdi-credit-card" size="x-large"></v-icon>
+  <div class="body-wrap">
+    <div class="container" style="width: 600px">
+      <div class="content">
+        <div class="main" style="width: 100%">
+          <div class="content-wrap aligncenter">
+            <table style="width: 100%" cellpadding="0" cellspacing="0">
+              <tbody>
+                <tr>
+                  <td class="content-block">
+                    <h2>D-Coffee</h2>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="content-block">
+                    <table class="invoice">
+                      <tbody>
+                        <tr>
+                          <td>
+                            Anna Smith<br />Invoice #0001<br />April 07 2023
+                          </td>
+                        </tr>
+                        <tr>
+                          <td>
+                            <table
+                              class="invoice-items"
+                              cellpadding="0"
+                              cellspacing="0"
+                            >
+                              <tbody>
+                                <tr>
+                                  <td>Drink 1</td>
+                                  <td class="alignright">฿ 60</td>
+                                </tr>
+                                <tr>
+                                  <td>Drink 2</td>
+                                  <td class="alignright">฿ 60</td>
+                                </tr>
+                                <tr>
+                                  <td>Drink 3</td>
+                                  <td class="alignright">฿ 60</td>
+                                </tr>
+                                <tr class="total">
+                                  <td class="alignright" style="width: 80%">
+                                    Total
+                                  </td>
+                                  <td class="alignright">฿ 120</td>
+                                </tr>
+                              </tbody>
+                            </table>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="content-block">
+                    <a>Thanks for order</a>
+                  </td>
+                </tr>
+                <tr>
+                  <td class="content-block">
+                    Faculty of Allied Health Sciences, Burapha University, Chon
+                    Buri, Thailand
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-          <div>
-            <v-card-text class="text-center mt-2">
-              <strong>Credit Card</strong>
-            </v-card-text>
-          </div>
-        </v-btn>
-      </template>
-      <v-card>
-        <v-card-title>
-          <div>
-            <span class="text-h5">Credit/Debit</span>
-
-            <v-img src="/img/55555.png" width="180" class="img-right"></v-img>
-
-            <v-img src="/img/cc.png" width="180" class="img-right"></v-img>
-          </div>
-        </v-card-title>
-        <v-card-text>
-          <v-container>
-            <v-row>
-              <v-col cols="12">
-                <p>Credit/debit card number</p>
-                <v-text-field
-                  label="0000 0000 0000 0000"
-                  required
-                  :rules="[
-                    (v) => !!v || 'Item is required',
-                    (v) => v.length == 16 || 'Length must be lenght 16',
-                  ]"
-                  clearable
-                ></v-text-field>
-              </v-col>
-            </v-row>
-            <v-row>
-              <v-col cols="6">
-                <p>expiration date</p>
-                <v-text-field
-                  label="MM/YY"
-                  required
-                  :rules="[
-                    (v) => !!v || 'Item is required',
-                    (v) => v.length == 4 || 'Length must be lenght 4',
-                  ]"
-                ></v-text-field>
-              </v-col>
-              <v-col cols="6">
-                <p>CCV</p>
-                <v-text-field
-                  label="000"
-                  required
-                  :rules="[
-                    (v) => !!v || 'Item is required',
-                    (v) => v.length == 3 || 'Length must be lenght 3',
-                  ]"
-                ></v-text-field>
-              </v-col>
-
-              <v-row>
-                <v-col cols="12">
-                  <p>Name on card</p>
-                  <v-text-field
-                    label="Name"
-                    required
-                    clearable
-                    :rules="[
-                      (v) => !!v || 'Item is required',
-                      (v) => v.length >= 3 || 'Length must be lenght 3',
-                    ]"
-                  ></v-text-field>
-                </v-col>
-                <v-col cols="12">
-                  <p>Name on card</p>
-                  <v-text-field
-                    label="Name"
-                    required
-                    clearable
-                    :rules="[
-                      (v) => !!v || 'Item is required',
-                      (v) => v.length >= 3 || 'Length must be lenght 3',
-                    ]"
-                  ></v-text-field>
-                </v-col>
-              </v-row>
-            </v-row>
-          </v-container>
-          <small>*indicates required field</small>
-        </v-card-text>
-        <v-card-actions>
-          <v-spacer></v-spacer>
-          <v-btn color="blue-darken-1" variant="text" @click="dialog = false">
-            Close
-          </v-btn>
-          <v-btn color="blue-darken-1" variant="text" @click="dialog = false">
-            Save
-          </v-btn>
-        </v-card-actions>
-      </v-card>
-    </v-dialog>
-  </v-row>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
-
-<style scoped>
-.btn-top {
-  position: absolute;
-  top: 0;
+<style>
+/* -------------------------------------
+    GLOBAL
+    A very basic CSS reset
+------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  font-family: "Helvetica Neue", "Helvetica", Helvetica, Arial, sans-serif;
+  box-sizing: border-box;
+  font-size: 14px;
 }
 
-.img-right {
-  float: right;
+img {
+  max-width: 100%;
 }
 
-.img-container {
-  background-color: transparent;
-  display: inline-block;
+body {
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: none;
+  width: 100% !important;
+  height: 100%;
+  line-height: 1.6;
+}
+
+/* Let's make sure all tables have defaults */
+table td {
+  vertical-align: top;
+}
+
+/* -------------------------------------
+    BODY & CONTAINER
+------------------------------------- */
+body {
+  background-color: #f6f6f6;
+}
+
+.body-wrap {
+  background-color: #f6f6f6;
+  width: 100%;
+}
+
+.container {
+  display: block !important;
+  max-width: 600px !important;
+  margin: 0 auto !important;
+  /* makes it centered */
+  clear: both !important;
+}
+
+.content {
+  max-width: 600px;
+  margin: 0 auto;
+  display: block;
+  padding: 20px;
+}
+
+/* -------------------------------------
+    HEADER, FOOTER, MAIN
+------------------------------------- */
+.main {
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 3px;
+}
+
+.content-wrap {
+  padding: 20px;
+}
+
+.content-block {
+  padding: 0 0 20px;
+}
+
+.header {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.footer {
+  width: 100%;
+  clear: both;
+  color: #999;
+  padding: 20px;
+}
+.footer a {
+  color: #999;
+}
+.footer p,
+.footer a,
+.footer unsubscribe,
+.footer td {
+  font-size: 12px;
+}
+
+/* -------------------------------------
+    TYPOGRAPHY
+------------------------------------- */
+h1,
+h2,
+h3 {
+  font-family: "Helvetica Neue", Helvetica, Arial, "Lucida Grande", sans-serif;
+  color: #000;
+  margin: 40px 0 0;
+  line-height: 1.2;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 32px;
+  font-weight: 500;
+}
+
+h2 {
+  font-size: 24px;
+}
+
+h3 {
+  font-size: 18px;
+}
+
+h4 {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+p,
+ul,
+ol {
+  margin-bottom: 10px;
+  font-weight: normal;
+}
+p li,
+ul li,
+ol li {
+  margin-left: 5px;
+  list-style-position: inside;
+}
+
+/* -------------------------------------
+    OTHER STYLES THAT MIGHT BE USEFUL
+------------------------------------- */
+.last {
+  margin-bottom: 0;
+}
+
+.first {
+  margin-top: 0;
+}
+
+.aligncenter {
+  text-align: center;
+}
+
+.alignright {
+  text-align: right;
+}
+
+.alignleft {
+  text-align: left;
+}
+
+.clear {
+  clear: both;
+}
+
+/* -------------------------------------
+    ALERTS
+    Change the class depending on warning email, good email or bad email
+------------------------------------- */
+.alert {
+  font-size: 16px;
+  color: #fff;
+  font-weight: 500;
+  padding: 20px;
+  text-align: center;
+  border-radius: 3px 3px 0 0;
+}
+.alert a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+}
+.alert.alert-warning {
+  background: #f8ac59;
+}
+.alert.alert-bad {
+  background: #ed5565;
+}
+.alert.alert-good {
+  background: #1ab394;
+}
+
+/* -------------------------------------
+    INVOICE
+    Styles for the billing table
+------------------------------------- */
+.invoice {
+  margin: 40px auto;
+  text-align: left;
+  width: 80%;
+}
+.invoice td {
+  padding: 5px 0;
+}
+.invoice .invoice-items {
+  width: 100%;
+}
+.invoice .invoice-items td {
+  border-top: #eee 1px solid;
+}
+.invoice .invoice-items .total td {
+  border-top: 2px solid #333;
+  border-bottom: 2px solid #333;
+  font-weight: 700;
+}
+
+/* -------------------------------------
+    RESPONSIVE AND MOBILE FRIENDLY STYLES
+------------------------------------- */
+@media only screen and (max-width: 640px) {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 600 !important;
+    margin: 20px 0 5px !important;
+  }
+
+  h1 {
+    font-size: 22px !important;
+  }
+
+  h2 {
+    font-size: 18px !important;
+  }
+
+  h3 {
+    font-size: 16px !important;
+  }
+
+  .container {
+    width: 100% !important;
+  }
+
+  .content,
+  .content-wrap {
+    padding: 10px !important;
+  }
+
+  .invoice {
+    width: 100% !important;
+  }
 }
 </style>

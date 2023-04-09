@@ -8,7 +8,6 @@ import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
 import { useAuthStore } from "./auth";
 import { useCustomerStore } from "@/stores/customer";
-import { useProductStore } from "./product";
 
 export const useOrderStore = defineStore("Order", () => {
   const order = ref<Order[]>([]);
@@ -16,7 +15,6 @@ export const useOrderStore = defineStore("Order", () => {
   const OrderView = ref<OrderItem[]>([]);
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
-  const productStore = useProductStore();
   const authStore = useAuthStore();
   const dialog = ref(false);
   const member = ref();
@@ -24,6 +22,7 @@ export const useOrderStore = defineStore("Order", () => {
   const CASH = ref(0);
   const tel = ref("");
   const payment = ref("Cash");
+  const dialogInvoice = ref(false);
   const CustomerStore = useCustomerStore();
   const orderList = ref<
     {
@@ -83,7 +82,6 @@ export const useOrderStore = defineStore("Order", () => {
         amount: 1,
         total: item.price,
       };
-      productStore.dialogAdd = false;
       OrderView.value.push(newOrderView);
     } else {
       OrderItem.value[index].amount++;
@@ -135,6 +133,18 @@ export const useOrderStore = defineStore("Order", () => {
     return sum;
   });
 
+  const orderBill = ref<{
+    id: number;
+    createdDate: string;
+    time: string;
+    total: number;
+    recevied: number;
+    change: number;
+  }>();
+  const orderDetail = ref<{ amount: number; name: string; price: number }[]>(
+    []
+  );
+
   async function openOrder() {
     loadingStore.isLoading = true;
     const user: { id: number } = authStore.getUser();
@@ -155,8 +165,10 @@ export const useOrderStore = defineStore("Order", () => {
     console.log(order);
     try {
       const res = await OrderService.saveOrder(order);
-      dialog.value = false;
+      orderBill.value = res.data;
+      orderDetail.value = res.data.orderItems;
       messageStore.showSuccess("บันทึก Order สำเร็จ!");
+      dialogInvoice.value = true;
       clearOrder();
     } catch (e) {
       messageStore.showError("ไม่สามารถบันทึก Order ได้");
@@ -170,6 +182,22 @@ export const useOrderStore = defineStore("Order", () => {
     try {
       const res = await OrderService.getOrder();
       order.value = res.data;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล Order ได้");
+    }
+    loadingStore.isLoading = false;
+  }
+
+  async function getOrderID(id: number) {
+    loadingStore.isLoading = true;
+    try {
+      const res = await OrderService.getOrderID(id);
+      orderBill.value = res.data;
+      orderDetail.value = res.data.orderItems;
+      console.log(orderBill.value);
+      console.log(orderDetail.value);
+      dialogInvoice.value = true;
     } catch (e) {
       console.log(e);
       messageStore.showError("ไม่สามารถดึงข้อมูล Order ได้");
@@ -197,5 +225,9 @@ export const useOrderStore = defineStore("Order", () => {
     getOrder,
     tel,
     order,
+    orderDetail,
+    orderBill,
+    dialogInvoice,
+    getOrderID,
   };
 });

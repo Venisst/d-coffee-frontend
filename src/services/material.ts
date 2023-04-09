@@ -1,7 +1,7 @@
 import type Material from "@/types/Material";
 import http from "./axios";
 function getMaterials() {
-  return http.get("/materials");
+  return http.get("/report/material");
 }
 
 function getMaterialsById() {

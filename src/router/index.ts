@@ -16,6 +16,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
     {
@@ -29,6 +30,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
     {
@@ -52,6 +54,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
 
@@ -65,6 +68,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
     {
@@ -77,6 +81,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
     {
@@ -89,6 +94,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
     {
@@ -102,6 +108,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
 
@@ -116,6 +123,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
 
@@ -130,6 +138,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
 
@@ -144,6 +153,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
     {
@@ -157,6 +167,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
     {
@@ -170,6 +181,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
     {
@@ -183,9 +195,26 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
+        requiresAuth: true,
       },
     },
   ],
+});
+
+function isLogin() {
+  const user = localStorage.getItem("user");
+  if (user) {
+    return true;
+  }
+  return false;
+}
+router.beforeEach((to, from) => {
+  if (to.meta.requiresAuth && !isLogin()) {
+    return {
+      path: "/login",
+      query: { redirect: to.fullPath },
+    };
+  }
 });
 
 export default router;

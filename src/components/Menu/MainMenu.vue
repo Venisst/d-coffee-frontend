@@ -104,7 +104,7 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
-        prepend-icon="mdi-account-group"
+        prepend-icon="mdi mdi-clipboard-text-clock"
         title="History"
         value="history"
         to="/history"

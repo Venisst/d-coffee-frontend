@@ -1,8 +1,7 @@
 <script lang="ts" setup>
-import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
 import { useCategoryStore } from "@/stores/category";
-import { useUserStore } from "@/stores/user";
+import InvoiceDialog from "@/views/DialogInvoice/InvoiceDialog.vue";
 import { onMounted } from "vue";
 import { ref } from "vue";
 import ListOrder from "./ListOrder.vue";
@@ -12,7 +11,7 @@ const tab = ref(null);
 
 const productStore = useProductStore();
 const categoryStore = useCategoryStore();
-const OrderStore = useOrderStore();
+
 //const UserStore = useUserStore();
 onMounted(async () => {
   await categoryStore.getCategories();
@@ -23,7 +22,7 @@ onMounted(async () => {
 
 <template>
   <!-- tab -->
-<MenuOption/>
+  <MenuOption />
   <v-img class="bg-color1">
     <v-container>
       <v-row>
@@ -57,7 +56,7 @@ onMounted(async () => {
                 v-for="item of categoryStore.categories"
                 :value="item.id"
                 :key="item.id"
-                ><h3>{{ item.name }}</h3></v-tab
+                ><h4>{{ item.name }}</h4></v-tab
               >
             </v-tabs></v-card
           >
@@ -107,6 +106,7 @@ onMounted(async () => {
           </v-window>
         </v-col>
       </v-row>
+      <InvoiceDialog></InvoiceDialog>
     </v-container>
   </v-img>
   <ListOrder />

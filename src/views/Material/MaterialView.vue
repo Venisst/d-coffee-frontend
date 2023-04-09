@@ -5,9 +5,12 @@ import MaterialNav from "./MaterialNav.vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
 import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 import CheckMaterialDialog from "./CheckMaterialDialog.vue";
+import { useBillStore } from "@/stores/bill";
+import BillDialog from "../bill/BillDialog.vue";
 const materialStore = useMaterialStore();
 const checkMatStore = useCheckMaterialStore();
 const confirmDlg = ref();
+const billStore = useBillStore();
 
 onMounted(async () => {
   await materialStore.getMaterials();
@@ -31,10 +34,16 @@ const deleteMaterial = async (id: number) => {
     <v-row>
       <CheckMaterialDialog />
       <MaterialNav />
+      <BillDialog></BillDialog>
 
       <v-container fluid>
         <v-row class="justify-center align-center">
-          <v-card color="#3C2317" width="100%" height="25.5vh">
+          <v-card
+            class="rounded"
+            color="brown-darken-2"
+            width="100%"
+            height="25.5vh"
+          >
             <v-row class="mt-6">
               <v-col cols="4">
                 <v-hover v-slot="{ isHovering, props }" close-delay="200">
@@ -122,15 +131,13 @@ const deleteMaterial = async (id: number) => {
                     label="Search"
                     append-inner-icon="mdi-magnify"
                     single-line
-                    hide-details
                     @keydown.enter="materialStore.searcMaterial($event)"
                   ></v-text-field>
                 </div>
-                <v-btn class="ma-5 botton" @click="materialStore.navDraw = true"
+                <v-btn class="ma-5 botton" @click="billStore.dialog = true"
                   ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
                 </v-btn>
                 <v-btn
-                  width=""
                   class="botton"
                   @click="checkMatStore.dialog = true"
                   ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
@@ -146,7 +153,7 @@ const deleteMaterial = async (id: number) => {
       <v-container>
         <v-row>
           <v-card
-            color="#3C2317"
+            color="brown-darken-2"
             width="100%"
             height="64.5vh"
             style="padding: 12px"
@@ -246,8 +253,8 @@ const deleteMaterial = async (id: number) => {
 }
 
 .botton {
-  background-color: #f5b553;
-  color: rgb(0, 0, 0);
+  background-color: #5cd76bcf;
+  color: rgb(255, 255, 255);
 }
 
 .botton:hover {
