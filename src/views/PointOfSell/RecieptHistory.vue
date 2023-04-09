@@ -26,6 +26,7 @@ onMounted(async () => {
           <th>Change</th>
           <th>Payment</th>
           <th>Date</th>
+          <th>Operations</th>
         </tr>
       </thead>
       <tbody>
@@ -37,11 +38,14 @@ onMounted(async () => {
           <td>{{ item.change }}</td>
           <td>{{ item.payment }}</td>
           <td>{{ item.createdDate }}</td>
-          <v-btn
-            color="success"
-            size="35"
-            @click="orderStore.getOrderID(item.id!)"
-          ></v-btn>
+          <td>
+            <v-btn
+              color="success"
+              size="35"
+              icon="mdi mdi-eye"
+              @click="orderStore.getOrderID(item.id!)"
+            ></v-btn>
+          </td>
         </tr>
       </tbody>
     </v-table>

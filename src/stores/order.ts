@@ -139,7 +139,7 @@ export const useOrderStore = defineStore("Order", () => {
     time: string;
     total: number;
     recevied: number;
-    changed: number;
+    change: number;
   }>();
   const orderDetail = ref<{ amount: number; name: string; price: number }[]>(
     []
@@ -167,8 +167,8 @@ export const useOrderStore = defineStore("Order", () => {
       const res = await OrderService.saveOrder(order);
       orderBill.value = res.data;
       orderDetail.value = res.data.orderItems;
-      dialog.value = false;
       messageStore.showSuccess("บันทึก Order สำเร็จ!");
+      dialogInvoice.value = true;
       clearOrder();
     } catch (e) {
       messageStore.showError("ไม่สามารถบันทึก Order ได้");
