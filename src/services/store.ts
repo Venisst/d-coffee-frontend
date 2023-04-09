@@ -17,7 +17,7 @@ function deleteStore(id: number) {
 }
 
 function getStoreByName(name: string) {
-  return http.get(`/users/user/${name}`);
+  return http.get(`/stores/stare/${name}`);
 }
 
 export default {

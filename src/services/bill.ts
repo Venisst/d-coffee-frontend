@@ -10,7 +10,7 @@ function saveBill(Bill: Bill) {
 function updateBill(id: number, Bill: Bill) {
   return http.patch(`/bill/${id}`, Bill);
 }
-function deleteBill(item: BillDetail) {
-  return http.delete(`/bill/${item}`);
+function deleteBill(id: number) {
+  return http.delete(`/bill/${id}`);
 }
 export default { getBill, saveBill, updateBill, deleteBill };

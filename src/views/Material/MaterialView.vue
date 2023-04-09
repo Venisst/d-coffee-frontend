@@ -132,7 +132,7 @@ const deleteMaterial = async (id: number) => {
                 <v-btn
                   width=""
                   class="botton"
-                  @click="checkMatStore.dialog = true"
+                  @keydown.enter="checkMatStore.dialog = true"
                   ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
                 ></v-btn>
               </v-col>

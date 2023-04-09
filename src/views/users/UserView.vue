@@ -45,7 +45,7 @@ const deleteUser = async (id: number) => {
                       single-line
                       hide-details
                       style="width: 400px"
-                      @click="userStore.searchUser($event)"
+                      @keydown.enter="userStore.searchUser($event)"
                     ></v-text-field>
                   </v-col>
                 </v-row>

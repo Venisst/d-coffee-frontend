@@ -22,6 +22,7 @@ export const useOrderStore = defineStore("Order", () => {
   const CASH = ref(0);
   const tel = ref("");
   const payment = ref("Cash");
+  const dialogInvoice = ref(false);
   const CustomerStore = useCustomerStore();
   const orderList = ref<
     {
@@ -132,6 +133,18 @@ export const useOrderStore = defineStore("Order", () => {
     return sum;
   });
 
+  const orderBill = ref<{
+    id: number;
+    createdDate: string;
+    time: string;
+    total: number;
+    recevied: number;
+    changed: number;
+  }>();
+  const orderDetail = ref<{ amount: number; name: string; price: number }[]>(
+    []
+  );
+
   async function openOrder() {
     loadingStore.isLoading = true;
     const user: { id: number } = authStore.getUser();
@@ -152,6 +165,8 @@ export const useOrderStore = defineStore("Order", () => {
     console.log(order);
     try {
       const res = await OrderService.saveOrder(order);
+      orderBill.value = res.data;
+      orderDetail.value = res.data.orderItems;
       dialog.value = false;
       messageStore.showSuccess("บันทึก Order สำเร็จ!");
       clearOrder();
@@ -167,6 +182,22 @@ export const useOrderStore = defineStore("Order", () => {
     try {
       const res = await OrderService.getOrder();
       order.value = res.data;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล Order ได้");
+    }
+    loadingStore.isLoading = false;
+  }
+
+  async function getOrderID(id: number) {
+    loadingStore.isLoading = true;
+    try {
+      const res = await OrderService.getOrderID(id);
+      orderBill.value = res.data;
+      orderDetail.value = res.data.orderItems;
+      console.log(orderBill.value);
+      console.log(orderDetail.value);
+      dialogInvoice.value = true;
     } catch (e) {
       console.log(e);
       messageStore.showError("ไม่สามารถดึงข้อมูล Order ได้");
@@ -194,5 +225,9 @@ export const useOrderStore = defineStore("Order", () => {
     getOrder,
     tel,
     order,
+    orderDetail,
+    orderBill,
+    dialogInvoice,
+    getOrderID,
   };
 });

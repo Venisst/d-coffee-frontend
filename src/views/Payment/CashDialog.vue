@@ -1,12 +1,14 @@
 <script setup lang="ts">
+import { useOrderStore } from "@/stores/order";
 import { ref } from "vue";
 const dialog = ref(false);
 const CASH = ref("");
+const orderStore = useOrderStore();
 </script>
 
 <template>
   <div class="text-center">
-    <v-dialog v-model="dialog" width="auto">
+    <v-dialog v-model="orderStore.dialogInvoice" width="auto">
       <template v-slot:activator="{ props }">
         <v-btn
           v-bind="props"

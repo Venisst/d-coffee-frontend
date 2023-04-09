@@ -33,7 +33,7 @@ const tab = ref(null);
                       single-line
                       hide-details
                       style="width: 400px"
-                      @click="employeeStore.searchEMP($event)"
+                      @keydown.enter="employeeStore.searchEMP($event)"
                     ></v-text-field>
                   </v-col>
                   <v-col>
