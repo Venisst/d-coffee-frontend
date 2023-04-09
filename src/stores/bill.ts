@@ -3,6 +3,7 @@ import { defineStore } from "pinia";
 import type Bill from "@/types/Bill";
 import type BillDetail from "@/types/BillDetail";
 import billService from "@/services/bill";
+import billDetail from "@/services/billDetail";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
 import BillDialogVue from "@/views/bill/BillDialog.vue";

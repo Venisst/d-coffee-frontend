@@ -4,6 +4,7 @@ import http from "./axios";
 function getBill() {
   return http.get("/bill");
 }
+
 function saveBill(Bill: Bill) {
   return http.post("/bill", Bill);
 }
