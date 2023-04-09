@@ -25,9 +25,7 @@ function pay(salary: Salary) {
 }
 
 onMounted(async () => {
-  await ssStore.getSalarys();
-  const a = await ssStore.getSalarys();
-  console.log(ssStore.salarys);
+  await ssStore.getSalaryBySt("Paid");
 });
 </script>
 
@@ -55,14 +53,14 @@ onMounted(async () => {
           <span
             :class="{
               'status paid': item.status === 'Paid',
-              'status unpaid': item.status === 'Un Paid',
+              'status unpaid': item.status === 'UnPaid',
             }"
           >
             {{ item.status }}
           </span>
         </td>
         <td>
-          <button v-if="item.status === 'Un Paid'" @click="pay(item)">
+          <button v-if="item.status === 'UnPaid'" @click="pay(item)">
             Pay
           </button>
         </td>

@@ -24,6 +24,10 @@ function getSalaryByName(name: string) {
   return http.get(`/summary-salary/summary-salary/${name}`);
 }
 
+function getSalaryBySt(st: string) {
+  return http.get(`/summary-salary/${st}`);
+}
+
 export default {
   getSalary,
   saveSalary,
@@ -31,4 +35,5 @@ export default {
   updateSalary,
   getSalaryByName,
   editSalary,
+  getSalaryBySt,
 };

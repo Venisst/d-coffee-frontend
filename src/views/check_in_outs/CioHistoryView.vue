@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import { useCheckInOut } from "@/stores/checkInOut";
-import { useUserStore } from "@/stores/user";
 import { onMounted, ref } from "vue";
 
 const CioStore = useCheckInOut();
@@ -9,7 +8,6 @@ const isCheckedIn = ref(false);
 
 onMounted(async () => {
   await CioStore.getCio();
-
   await CioStore.check(email!);
   // await CioStore.check()
   // set isCheckedIn to true if the user has already checked in today

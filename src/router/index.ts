@@ -1,7 +1,9 @@
 import LoginView from "@/views/LoginView.vue";
 import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "../views/HomeView.vue";
-import { useUserStore } from "@/stores/user";
+// function getUser() {
+//   const user = localStorage.getItem("user");
+// }
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -189,6 +191,20 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/Salary/SalaryView.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+        requiresAuth: true,
+      },
+    },
+    {
+      path: "/salaryhistory",
+      name: "salaryhistory",
+
+      components: {
+        default: () => import("../views/Salary/SalaryHistoryView.vue"),
         menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },

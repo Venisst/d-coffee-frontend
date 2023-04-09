@@ -35,6 +35,17 @@ export const useSalaryStore = defineStore("Salary", () => {
     }
     loadingStore.isLoading = false;
   }
+  async function getSalaryBySt(st: string) {
+    loadingStore.isLoading = true;
+    try {
+      const res = await salaryService.getSalaryBySt(st);
+      salarys.value = res.data;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล Salary ได้");
+    }
+    loadingStore.isLoading = false;
+  }
 
   async function saveSalary() {
     loadingStore.isLoading = true;
@@ -94,5 +105,6 @@ export const useSalaryStore = defineStore("Salary", () => {
     editSalary,
     updateSalary,
     deleteSalary,
+    getSalaryBySt,
   };
 });
