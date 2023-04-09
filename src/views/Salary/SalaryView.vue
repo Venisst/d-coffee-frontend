@@ -1,27 +1,76 @@
 <script lang="ts" setup>
-import { ref } from "vue";
+import { useSalaryStore } from "@/stores/salary";
+import type Salary from "@/types/Salary";
+import { onMounted, ref } from "vue";
 
-interface Employee {
-  id: number;
-  name: string;
-  date: number;
-  salary: number;
-  status: string;
+// interface Employee {
+//   id: number;
+//   name: string;
+//   date: number;
+//   salary: number;
+//   status: string;
+// }
+
+// const employees = ref<Employee[]>([
+//   { id: 1, name: "ไข่กับไก่", date: 6, salary: 18000, status: "unpaid" },
+//   { id: 2, name: "เป็นไรเอ่ย", date: 4, salary: 15000, status: "unpaid" },
+//   { id: 3, name: "Manonkan", date: 2, salary: 13000, status: "unpaid" },
+// ]);
+
+const ssStore = useSalaryStore();
+
+function pay(salary: Salary) {
+  ssStore.updateSalary(salary);
+  salary.status = "Paid";
 }
 
-const employees = ref<Employee[]>([
-  { id: 1, name: "ไข่กับไก่", date: 6, salary: 18000, status: "unpaid" },
-  { id: 2, name: "เป็นไรเอ่ย", date: 4, salary: 15000, status: "unpaid" },
-  { id: 3, name: "Manonkan", date: 2, salary: 13000, status: "unpaid" },
-]);
-
-function pay(employee: Employee) {
-  employee.status = "paid";
-}
+onMounted(async () => {
+  await ssStore.getSalarys();
+  const a = await ssStore.getSalarys();
+  console.log(ssStore.salarys);
+});
 </script>
 
 <template>
   <v-table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Work-Hour</th>
+        <th>Date</th>
+        <th>Salary</th>
+        <th>Status</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr v-for="item of ssStore.salarys" :key="item.id">
+        <td>{{ item.id }}</td>
+        <td>{{ item.checkinout?.employee?.name }}</td>
+        <td>{{ item.workhour }}</td>
+        <td>{{ item.date }}</td>
+        <td>{{ item.salary }}</td>
+        <td>
+          <span
+            :class="{
+              'status paid': item.status === 'Paid',
+              'status unpaid': item.status === 'Un Paid',
+            }"
+          >
+            {{ item.status }}
+          </span>
+        </td>
+        <td>
+          <button v-if="item.status === 'Un Paid'" @click="pay(item)">
+            Pay
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </v-table>
+
+  <!-- <v-table>
     <thead>
       <tr>
         <th>ID</th>
@@ -57,7 +106,7 @@ function pay(employee: Employee) {
         </td>
       </tr>
     </tbody>
-  </v-table>
+  </v-table> -->
 </template>
 
 <style>

@@ -67,11 +67,7 @@ const deleteBill = async (id: number) => {
         <br />
         <v-container class="rounded-lg">
           <v-row>
-            <v-card
-              color="#3C2317"
-              width="100%"
-              class="v-card-round"
-            >
+            <v-card color="#3C2317" width="100%" class="v-card-round">
               <v-table width="200" fixed-header height="78.3vh">
                 <thead>
                   <tr>

@@ -107,11 +107,7 @@ const deleteProduct = async (id: number) => {
         <br />
         <v-container>
           <v-row>
-            <v-card
-              color="#3C2317"
-              width="100%"
-              class="v-card-round"
-            >
+            <v-card color="#3C2317" width="100%" class="v-card-round">
               <v-table fixed-header height="78.3vh">
                 <thead>
                   <tr>

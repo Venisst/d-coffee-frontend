@@ -22,6 +22,18 @@ export const useCheckInOut = defineStore("Cio", () => {
     loadingStore.isLoading = false;
   }
 
+  async function getCioByEmail(email: string) {
+    loadingStore.isLoading = true;
+    try {
+      const res = await checkInOut.getCioByEmail(email);
+      cio.value = res.data;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล CheckInOut ได้");
+    }
+    loadingStore.isLoading = false;
+  }
+
   async function check(email: string) {
     try {
       const cioo = await checkInOut.check(email);
@@ -61,5 +73,5 @@ export const useCheckInOut = defineStore("Cio", () => {
     await getCio();
   }
 
-  return { cio, getCio, saveCio, check, btn, updateCio };
+  return { cio, getCio, saveCio, check, btn, updateCio, getCioByEmail };
 });

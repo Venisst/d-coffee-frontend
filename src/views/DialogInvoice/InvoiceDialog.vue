@@ -1,6 +1,8 @@
 <script setup lang="ts">
+import { useCustomerStore } from "@/stores/customer";
 import { useOrderStore } from "@/stores/order";
 const OrderStore = useOrderStore();
+const CustomerStore = useCustomerStore();
 </script>
 
 <template>
@@ -41,9 +43,13 @@ const OrderStore = useOrderStore();
                       class="content-wrap aligncenter"
                     >
                       <td class="alignleft">{{ item.name }}</td>
-                      <td>{{ item.price }}</td>
-                      <td>{{ item.amount }}</td>
-                      <td>{{ item.price * item.amount }}</td>
+                      <td class="content-wrap aligncenter">{{ item.price }}</td>
+                      <td class="content-wrap aligncenter">
+                        {{ item.amount }}
+                      </td>
+                      <td class="content-wrap aligncenter">
+                        {{ item.price * item.amount }}
+                      </td>
                     </tr>
                   </tbody>
                   <tr>
@@ -52,6 +58,14 @@ const OrderStore = useOrderStore();
                     <td></td>
                     <td class="content-wrap aligncenter">
                       {{ OrderStore.orderBill.total }}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td style="width: 75%">Discount</td>
+                    <td></td>
+                    <td></td>
+                    <td class="content-wrap aligncenter">
+                      {{ CustomerStore.discount }}
                     </td>
                   </tr>
                   <tr>
