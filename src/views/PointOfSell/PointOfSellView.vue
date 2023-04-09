@@ -6,6 +6,7 @@ import { useUserStore } from "@/stores/user";
 import { onMounted } from "vue";
 import { ref } from "vue";
 import ListOrder from "./ListOrder.vue";
+import MenuOption from "../MenuOption.vue";
 
 const tab = ref(null);
 
@@ -22,6 +23,7 @@ onMounted(async () => {
 
 <template>
   <!-- tab -->
+<MenuOption/>
   <v-img class="bg-color1">
     <v-container>
       <v-row>
@@ -81,7 +83,7 @@ onMounted(async () => {
                         class="rounded-xl card-color font"
                         max-width="344"
                         v-bind="props"
-                        @Click="OrderStore.addNewOrderItem(item)"
+                        @Click="productStore.editAddProduct(item)"
                       >
                         <v-card-item>
                           <div>

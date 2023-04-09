@@ -8,6 +8,7 @@ import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
 import { useAuthStore } from "./auth";
 import { useCustomerStore } from "@/stores/customer";
+import { useProductStore } from "./product";
 
 export const useOrderStore = defineStore("Order", () => {
   const order = ref<Order[]>([]);
@@ -15,6 +16,7 @@ export const useOrderStore = defineStore("Order", () => {
   const OrderView = ref<OrderItem[]>([]);
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
+  const productStore = useProductStore();
   const authStore = useAuthStore();
   const dialog = ref(false);
   const member = ref();
@@ -81,6 +83,7 @@ export const useOrderStore = defineStore("Order", () => {
         amount: 1,
         total: item.price,
       };
+      productStore.dialogAdd = false;
       OrderView.value.push(newOrderView);
     } else {
       OrderItem.value[index].amount++;
