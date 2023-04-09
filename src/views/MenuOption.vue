@@ -10,15 +10,22 @@ const Topping = ref();
 </script>
 
 <template>
-  <div class="text-center ">
+  <div class="text-center">
     <v-dialog v-model="productStore.dialogAdd" width="650px">
-      <v-card v-if="productStore.editedProduct.categoryId == 1" class="mx-auto pa-10  ">
+      <v-card
+        v-if="productStore.editedProduct.categoryId == 1"
+        class="mx-auto pa-10"
+      >
         <v-card-text></v-card-text>
 
         <v-card style="width: 400px; height: 100px" class="mx-auto pa-4 card">
           <p style="color: orange">ระดับความหวาน</p>
-          <v-chip-group v-model="select" selected-class="text-deep-purple-darken-1" mandatory>
-            <v-chip class="custom-chip ">หวานน้อย</v-chip>
+          <v-chip-group
+            v-model="select"
+            selected-class="text-deep-purple-darken-1"
+            mandatory
+          >
+            <v-chip class="custom-chip">หวานน้อย</v-chip>
             <v-chip class="custom-chip">หวานปกติ</v-chip>
             <v-chip class="custom-chip">หวานจึ้ง</v-chip>
             <v-chip class="custom-chip">หวานเจี๊ยบ</v-chip>
@@ -27,7 +34,11 @@ const Topping = ref();
         <v-card-text></v-card-text>
         <v-card style="width: 400px; height: 100px" class="mx-auto pa-4 card">
           <p style="color: orange">ท็อปปิ้ง</p>
-          <v-chip-group v-model="Topping" selected-class="text-deep-purple-accent-4" mandatory>
+          <v-chip-group
+            v-model="Topping"
+            selected-class="text-deep-purple-accent-4"
+            mandatory
+          >
             <v-chip class="custom-chip">วิปครีม</v-chip>
             <v-chip class="custom-chip">ไข่มุก</v-chip>
             <v-chip class="custom-chip">ปีโป้</v-chip>
@@ -38,7 +49,11 @@ const Topping = ref();
         <v-card-text>
           <span class="subheading">เลือกขนาด</span>
 
-          <v-chip-group v-model="selection" selected-class="text-deep-purple-accent-4" mandatory>
+          <v-chip-group
+            v-model="selection"
+            selected-class="text-deep-purple-accent-4"
+            mandatory
+          >
             <v-chip class="custom-chip">S</v-chip>
             <v-chip class="custom-chip">M</v-chip>
             <v-chip class="custom-chip">L</v-chip>
@@ -47,8 +62,13 @@ const Topping = ref();
         </v-card-text>
 
         <v-col>
-          <v-btn @click="OrderStore.addNewOrderItem(productStore.editedProduct)" block color="primary">Add to
-            cart</v-btn></v-col>
+          <v-btn
+            @click="OrderStore.addNewOrderItem(productStore.editedProduct)"
+            block
+            color="primary"
+            >Add to cart</v-btn
+          ></v-col
+        >
       </v-card>
 
       <!-- ////////////////////////// -->
@@ -60,8 +80,13 @@ const Topping = ref();
         </v-radio-group>
 
         <v-col>
-          <v-btn @click="OrderStore.addNewOrderItem(productStore.editedProduct)" block color="primary">Add to
-            cart</v-btn></v-col>
+          <v-btn
+            @click="OrderStore.addNewOrderItem(productStore.editedProduct)"
+            block
+            color="primary"
+            >Add to cart</v-btn
+          ></v-col
+        >
       </v-card>
 
       <!-- /////////////////// -->
@@ -81,8 +106,13 @@ const Topping = ref();
         </v-radio-group>
 
         <v-col>
-          <v-btn @click="OrderStore.addNewOrderItem(productStore.editedProduct)" block color="primary">Add to
-            cart</v-btn></v-col>
+          <v-btn
+            @click="OrderStore.addNewOrderItem(productStore.editedProduct)"
+            block
+            color="primary"
+            >Add to cart</v-btn
+          ></v-col
+        >
       </v-card>
     </v-dialog>
   </div>
@@ -94,7 +124,6 @@ const Topping = ref();
   display: flex;
   justify-content: center;
   align-items: center;
-
 }
 
 .card {

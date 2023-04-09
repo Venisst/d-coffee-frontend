@@ -1,79 +1,3 @@
-<<<<<<< HEAD
-<template>
-  <div class="body-wrap">
-    <div class="container" style="width: 600px">
-      <div class="content">
-        <div class="main" style="width: 100%">
-          <div class="content-wrap aligncenter">
-            <table style="width: 100%" cellpadding="0" cellspacing="0">
-              <tbody>
-                <tr>
-                  <td class="content-block">
-                    <h2>D-Coffee</h2>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="content-block">
-                    <table class="invoice">
-                      <tbody>
-                        <tr>
-                          <td>
-                            Anna Smith<br />Invoice #0001<br />April 07 2023
-                          </td>
-                        </tr>
-                        <tr>
-                          <td>
-                            <table
-                              class="invoice-items"
-                              cellpadding="0"
-                              cellspacing="0"
-                            >
-                              <tbody>
-                                <tr>
-                                  <td>Drink 1</td>
-                                  <td class="alignright">฿ 60</td>
-                                </tr>
-                                <tr>
-                                  <td>Drink 2</td>
-                                  <td class="alignright">฿ 60</td>
-                                </tr>
-                                <tr>
-                                  <td>Drink 3</td>
-                                  <td class="alignright">฿ 60</td>
-                                </tr>
-                                <tr class="total">
-                                  <td class="alignright" style="width: 80%">
-                                    Total
-                                  </td>
-                                  <td class="alignright">฿ 120</td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </td>
-                        </tr>
-                      </tbody>
-                    </table>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="content-block">
-                    <a>Thanks for order</a>
-                  </td>
-                </tr>
-                <tr>
-                  <td class="content-block">
-                    Faculty of Allied Health Sciences, Burapha University, Chon
-                    Buri, Thailand
-                  </td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-=======
 <script lang="ts" setup>
 import { useSalaryStore } from "@/stores/salary";
 import type Salary from "@/types/Salary";
@@ -150,40 +74,39 @@ onMounted(async () => {
     <thead>
       <tr>
         <th>ID</th>
-        <th>Name</th>
-        <th>Total-Hour</th>
-        <th>Salary</th>
-        <th>Status</th>
-        <th>Action</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr v-for="(employee, index) in employees" :key="index">
-        <td>{{ employee.id }}</td>
-        <td>{{ employee.name }}</td>
-        <td>{{ employee.date }}</td>
-        <td>{{ employee.salary }}</td>
+          <th>Name</th>
+          <th>Total-Hour</th>
+          <th>Salary</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr v-for="(employee, index) in employees" :key="index">
+          <td>{{ employee.id }}</td>
+          <td>{{ employee.name }}</td>
+          <td>{{ employee.date }}</td>
+          <td>{{ employee.salary }}</td>
 
-        <td>
-          <span
-            :class="{
-              'status paid': employee.status === 'paid',
-              'status unpaid': employee.status === 'unpaid',
-            }"
-          >
-            {{ employee.status }}
-          </span>
-        </td>
+          <td>
+            <span
+              :class="{
+                'status paid': employee.status === 'paid',
+                'status unpaid': employee.status === 'unpaid',
+              }"
+            >
+              {{ employee.status }}
+            </span>
+          </td>
 
-        <td>
-          <button v-if="employee.status === 'unpaid'" @click="pay(employee)">
-            Pay
-          </button>
-        </td>
-      </tr>
-    </tbody>
-  </v-table> -->
->>>>>>> dc31ced341259993fbfbdc74bc421c874ed8588f
+          <td>
+            <button v-if="employee.status === 'unpaid'" @click="pay(employee)">
+              Pay
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </v-table> -->
 </template>
 <style>
 /* -------------------------------------
@@ -270,9 +193,11 @@ body {
   color: #999;
   padding: 20px;
 }
+
 .footer a {
   color: #999;
 }
+
 .footer p,
 .footer a,
 .footer unsubscribe,
@@ -317,6 +242,7 @@ ol {
   margin-bottom: 10px;
   font-weight: normal;
 }
+
 p li,
 ul li,
 ol li {
@@ -363,18 +289,22 @@ ol li {
   text-align: center;
   border-radius: 3px 3px 0 0;
 }
+
 .alert a {
   color: #fff;
   text-decoration: none;
   font-weight: 500;
   font-size: 16px;
 }
+
 .alert.alert-warning {
   background: #f8ac59;
 }
+
 .alert.alert-bad {
   background: #ed5565;
 }
+
 .alert.alert-good {
   background: #1ab394;
 }
@@ -388,15 +318,19 @@ ol li {
   text-align: left;
   width: 80%;
 }
+
 .invoice td {
   padding: 5px 0;
 }
+
 .invoice .invoice-items {
   width: 100%;
 }
+
 .invoice .invoice-items td {
   border-top: #eee 1px solid;
 }
+
 .invoice .invoice-items .total td {
   border-top: 2px solid #333;
   border-bottom: 2px solid #333;
