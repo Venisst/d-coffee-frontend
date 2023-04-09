@@ -32,7 +32,7 @@ const deleteMaterial = async (id: number) => {
 
   <v-container fluid>
     <v-row class="justify-center align-center">
-      <v-card color="#795447" width="100%" height="25.5vh">
+      <v-card color="#3C2317" width="100%" height="25.5vh">
         <v-row class="mt-6">
           <v-col cols="4">
             <v-hover v-slot="{ isHovering, props }" close-delay="200">
@@ -139,7 +139,7 @@ const deleteMaterial = async (id: number) => {
   <v-container>
     <v-row>
       <v-card
-        color="#795447"
+        color="#3C2317"
         width="100%"
         height="64.5vh"
         style="padding: 12px"
