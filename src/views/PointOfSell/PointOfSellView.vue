@@ -114,7 +114,7 @@ onMounted(async () => {
 
 <style>
 .card-color {
-  background-color: #795447;
+  background-color: #7f6157;
   /* #795548 */
 }
 .bg-color1 {
@@ -139,6 +139,6 @@ onMounted(async () => {
 
 .tab {
   border-radius: 15px; /* เท่ากับ 5 หน่วยของ rounded-5 */
-  background-color: #654321; /* สีพื้นหลัง */
+  background-color: #704d2b; /* สีพื้นหลัง */
 }
 </style>
