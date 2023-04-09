@@ -34,4 +34,5 @@ export default {
   updateCustomer,
   deleteCustomer,
   getUserByName,
+  getCustomers_info,
 };

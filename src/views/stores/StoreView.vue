@@ -23,36 +23,54 @@ const deleteStore = async (id: number) => {
 };
 </script>
 <template>
-  <StoreDialog></StoreDialog>
-  <v-container>
+  <v-layout class="bg-color">
     <v-row>
-      <v-spacer></v-spacer>
-      <v-col>
-        <div style="width: 450px">
-          <v-text-field
-            density="compact"
-            variant="solo"
-            label="Search"
-            append-inner-icon="mdi-magnify"
-            single-line
-            hide-details
-            @click="storeStore.searchStore($event)"
-          ></v-text-field>
-        </div>
-      </v-col>
+  <StoreDialog></StoreDialog>
+  <!-- 1 -->
+  <v-container fluid>
+        <v-row class="justify-center align-center">
+          <v-card color="#3C2317" width="100%" height="80px">
+            <div class="ma-6">
+              <v-conteiner>
+                <v-row>
+                  <v-col cols="6"></v-col>
+                  <v-col>
+                    <v-text-field
+                      density="compact"
+                      variant="solo"
+                      label="Search"
+                      append-inner-icon="mdi-magnify"
+                      single-line
+                      hide-details
+                      style="width: 400px"
+                      @click="storeStore.searchStore($event)"
+                    ></v-text-field>
+                  </v-col>
+                  <v-col>
+                    <v-btn
+                    @click="storeStore.dialog = true"
+                      class="botton"
+                      prepend-icon="mdi-storefront-plus"
+                    >
+                    </v-btn>
+                  </v-col>
+                </v-row>
+              </v-conteiner>
+            </div>
+          </v-card>
+        </v-row>
 
-      <v-col>
-        <v-btn
-          icon="mdi-storefront-plus"
-          variant="text"
-          color="green"
-          @click="storeStore.dialog = true"
-        ></v-btn>
-      </v-col>
-    </v-row>
-  </v-container>
-
-  <v-table>
+        <!-- ตาราง -->
+        <br />
+        <v-container>
+          <v-row>
+            <v-card
+              color="#3C2317"
+              width="100%"
+              height="80vh"
+              style="padding: 12px"
+            >
+            <v-table fixed-header height="77vh">
     <thead>
       <tr>
         <th>ID</th>
@@ -89,5 +107,28 @@ const deleteStore = async (id: number) => {
       </tr>
     </tbody>
   </v-table>
+            </v-card>
+          </v-row>
+        </v-container>
+      </v-container>
+      <!-- 1 -->
+    </v-row>
+  </v-layout>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
+
+<style scoped>
+.bg-color {
+  background-color: #eae3c8;
+  min-height: 93vh;
+}
+.botton {
+  background-color: #f5b553;
+  color: rgb(0, 0, 0);
+}
+
+.botton:hover {
+  background-color: #ffffff;
+  color: black;
+}
+</style>
