@@ -2,6 +2,7 @@
 import { onMounted, ref } from "vue";
 import { useReportStore } from "@/stores/report";
 import { useOrderStore } from "@/stores/order";
+import InvoiceDialog from "@/views/DialogInvoice/InvoiceDialog.vue";
 const orderStore = useOrderStore();
 const reportStore = useReportStore();
 const backendURL = import.meta.env.VITE_BACKEND_URL;
@@ -12,9 +13,9 @@ onMounted(async () => {
 </script>
 
 <template>
+  <InvoiceDialog></InvoiceDialog>
   <!-- <v-switch label="Switch" @click="reportStore.getEmployee_info"></v-switch>
   <v-switch label="Switch" @click="employeeStore.getEmployee"></v-switch> -->
-
   <v-container>
     <v-row>
       <v-col cols="7"></v-col>
@@ -54,6 +55,11 @@ onMounted(async () => {
           <td>{{ item.change }}</td>
           <td>{{ item.payment }}</td>
           <td>{{ item.createdDate }}</td>
+          <v-btn
+            color="success"
+            size="35"
+            @click="orderStore.getOrderID(item.id!)"
+          ></v-btn>
         </tr>
       </tbody>
     </v-table>

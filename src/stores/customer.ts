@@ -101,8 +101,7 @@ export const useCustomerStore = defineStore("Customer", () => {
       if (key) {
         const res = await customerService.getUserByName(key);
         data = res.data;
-      } 
-      else{
+      } else {
         const res = await customerService.getCustomers();
         data = res.data;
       }
