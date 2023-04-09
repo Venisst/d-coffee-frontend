@@ -5,16 +5,15 @@ import ConfirmDialog from "../ConfirmDialog.vue";
 import CheckMatNav from "./CheckMatNav.vue";
 import { onMounted, ref } from "vue";
 const checkMatStore = useCheckMaterialStore();
-
+const confirmDlg = ref();
 onMounted(async () => {
   await checkMatStore.getCheckMaterials();
 });
-const confirmDlg = ref();
 
-const deleteCheckMaterial = async (id: number) => {
+const deleteCheckMaterial = async (mat_id: number) => {
   try {
-    await confirmDlg.value.openDialog(`คุณต้องการลบ ID ที่ ${id} หรือไม่`);
-    await checkMatStore.deleteCheckMatDetail(id);
+    await confirmDlg.value.openDialog(`คุณต้องการลบ ID ที่ ${mat_id} หรือไม่`);
+    await checkMatStore.deleteCheckMat(mat_id);
   } catch (e) {
     /*empty*/
   }

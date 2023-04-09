@@ -7,9 +7,7 @@
 <template>
   <v-container>
     <v-row align="center" cols="12">
-      <v-col cols="6">
-
-      </v-col>
+      <v-col cols="6"> </v-col>
       <v-col cols="6">
         <!-- <LineView></LineView> -->
       </v-col>

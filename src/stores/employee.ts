@@ -106,8 +106,7 @@ export const useEmployeeStore = defineStore("Employee", () => {
       if (key) {
         const res = await employeeService.getEmployeeByName(key);
         data = res.data;
-      } 
-      else{
+      } else {
         const res = await employeeService.getEmployee();
         data = res.data;
       }
@@ -118,7 +117,6 @@ export const useEmployeeStore = defineStore("Employee", () => {
     }
     // loadingStore.isLoading = false;
   }
-
 
   return {
     employees,

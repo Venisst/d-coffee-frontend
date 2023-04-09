@@ -4,6 +4,7 @@ import type Store from "@/types/Store";
 import storeService from "@/services/store";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
+import customer from "@/services/customer";
 
 export const useStoreStore = defineStore("Store", () => {
   const loadingStore = useLoadingStore();
@@ -67,6 +68,27 @@ export const useStoreStore = defineStore("Store", () => {
     dialog.value = true;
   }
 
+  async function searchStore(event: Event) {
+    const { target } = event;
+    const key = (target as HTMLButtonElement).value;
+    // loadingStore.isLoading = true;
+    try {
+      let data = [];
+      if (key) {
+        const res = await storeService.getStoreByName(key);
+        data = res.data;
+      } else {
+        const res = await storeService.getStores();
+        data = res.data;
+      }
+      stores.value = data;
+    } catch (e) {
+      console.log(e);
+      // messageStore.showError("ไม่สามารถดึงข้อมูลได้");
+    }
+    // loadingStore.isLoading = false;
+  }
+
   return {
     stores,
     getStores,
@@ -74,6 +96,7 @@ export const useStoreStore = defineStore("Store", () => {
     editedStore,
     saveStore,
     editStore,
+    searchStore,
     deleteStore,
   };
 });

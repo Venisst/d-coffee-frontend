@@ -31,108 +31,102 @@ const tab = ref(null);
   <v-layout class="bg-color">
     <v-row>
       <CustomerDialog></CustomerDialog>
-
-      <v-container>
-        <v-row>
-          <v-col cols="6"></v-col>
-          <v-col class="ml-15">
-            <v-text-field
-              density="compact"
-              variant="solo"
-              label="Search"
-              append-inner-icon="mdi-magnify"
-              single-line
-              hide-details
-              style="width: 300px"
-            ></v-text-field>
-          </v-col>
-          <v-col class=""
-            ><v-btn @click="customerStore.dialog = true" class="botton"
-              ><v-icon icon="mdi-account-multiple-plus" size="25" color="white">
-              </v-icon> </v-btn
-          ></v-col>
-        </v-row>
-      </v-container>
-
-      <!-- งาน -->
-      <v-row>
-        <v-col>
-          <v-window v-model="tab">
-            <v-window-item v-for="i in 3" :key="i" :value="i">
-              <v-container fluid>
+      <v-container fluid>
+        <v-row class="justify-center align-center">
+          <v-card color="#3C2317" width="100%" height="80px">
+            <div class="ma-6">
+              <v-conteiner>
                 <v-row>
-                  <!-- วนโชว์การ์ด -->
-                  <v-col
-                    v-for="item in customerStore.customers"
-                    :key="item.id"
-                    cols="0"
-                  >
-                    <!-- ลูกเล่นการ์ด -->
-                    <v-hover v-slot="{ isHovering, props }">
-                      <!-- การ์ดทั้งหมด -->
-                      <v-card
-                        :elevation="isHovering ? 16 : 2"
-                        :class="{ 'on-hover': isHovering }"
-                        class="mx-auto"
-                        max-width="900"
-                        v-bind="props"
-                      >
-                        <!-- ชื่อ -->
-                        <v-card-text
-                          ><p class="text-h5 text--primary">
-                            {{ item.name }}
-                          </p></v-card-text
-                        >
-
-                        <v-card-text>
-                          <v-row>
-                            <v-col>{{ item.id }}</v-col>
-
-                            <v-col>{{ item.name }}</v-col>
-                            <v-col>{{ item.tel }}</v-col>
-
-                            <v-btn
-                              class="ma-2"
-                              variant="text"
-                              icon="mdi-pencil-outline"
-                              color="green"
-                              @click="customerStore.editCustomer(item)"
-                            ></v-btn>
-                            <v-btn
-                              class="ma-2"
-                              variant="text"
-                              icon="mdi-delete-circle"
-                              color="red"
-                              @click="deleteCustomer(item.id!)"
-                            ></v-btn>
-                          </v-row>
-                        </v-card-text>
-                      </v-card>
-                    </v-hover>
+                  <v-col cols="6"></v-col>
+                  <v-col>
+                    <v-text-field
+                      density="compact"
+                      variant="solo"
+                      label="Search"
+                      append-inner-icon="mdi-magnify"
+                      single-line
+                      hide-details
+                      style="width: 400px"
+                      @click="customerStore.searchCus($event)"
+                    ></v-text-field>
+                  </v-col>
+                  <v-col>
+                    <v-btn
+                      @click="customerStore.dialog = true"
+                      class="botton"
+                      prepend-icon="mdi-account-multiple-plus"
+                    >
+                    </v-btn>
                   </v-col>
                 </v-row>
-              </v-container>
-            </v-window-item>
-          </v-window>
-        </v-col>
-      </v-row>
+              </v-conteiner>
+            </div>
+          </v-card>
+        </v-row>
 
-      <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
+        <br />
+        <v-container>
+          <v-row>
+            <v-card
+              color="#3C2317"
+              width="100%"
+              height="80vh"
+              style="padding: 12px"
+            >
+              <v-table fixed-header height="77vh">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Tel.</th>
+                    <th>Operations</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="item of customerStore.customers" :key="item.id">
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.tel }}</td>
+                    <td>
+                      <v-btn
+                        class="ma-2"
+                        variant="text"
+                        icon="mdi-pencil-outline"
+                        color="green"
+                        @click="customerStore.editCustomer(item)"
+                      ></v-btn
+                      ><v-btn
+                        class="ma-2"
+                        variant="text"
+                        icon="mdi-delete-circle"
+                        color="red"
+                        @click="deleteCustomer(item.id!)"
+                      ></v-btn>
+                    </td>
+                  </tr>
+                </tbody>
+              </v-table>
+            </v-card>
+          </v-row>
+        </v-container>
+      </v-container>
     </v-row>
   </v-layout>
+  <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 
 <style scoped>
+.bg-color {
+  background-color: #eae3c8;
+  min-height: 93vh;
+}
 .botton {
-  background-color: rgb(36, 186, 13);
+  background-color: #f5b553;
+  color: rgb(0, 0, 0);
 }
 
 .botton:hover {
-  background-color: rgb(34, 122, 20);
-}
-
-.bg-color {
-  background-color: rgb(193, 149, 112);
-  min-height: 93vh;
+  background-color: #ffffff;
+  color: black;
 }
 </style>

@@ -27,51 +27,60 @@ const deleteUser = async (id: number) => {
 
 <template>
   <v-layout class="bg-color">
-    <UserDialog></UserDialog>
-    <v-container fluid>
-      <v-row class="justify-center align-center">
-        <v-card color="#F5B553" width="100%" height="80px">
-          <div class="ma-6">
-            <v-conteiner>
-              <v-row>
-                <v-col cols="6"></v-col>
-                <v-col>
-                  <v-text-field
-                    density="compact"
-                    variant="solo"
-                    label="Search"
-                    append-inner-icon="mdi-magnify"
-                    single-line
-                    hide-details
-                    style="width: 400px"
-                    @click="userStore.searchUser($event)"
-                  ></v-text-field>
-                </v-col>
-              </v-row>
-            </v-conteiner>
-          </div>
-        </v-card>
-      </v-row>
-    </v-container>
-    <v-container>
-      <v-table fixed-header height="620px" class="rounded-lg">
-        <thead>
-          <tr>
-            <th>ID</th>
-            <th>Name</th>
-            <th>Role</th>
-            <th>Email</th>
-            <!-- <th>Operations</th> -->
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="item of employeeStore.employees" :key="item.id">
-            <td>{{ item.id }}</td>
-            <td>{{ item.name }}</td>
-            <td>{{ item.position }}</td>
-            <td>{{ item.email }}</td>
+    <v-row>
+      <UserDialog></UserDialog>
+      <v-container fluid>
+        <v-row class="justify-center align-center">
+          <v-card color="#3C2317" width="100%" height="80px">
+            <div class="ma-6">
+              <v-conteiner>
+                <v-row>
+                  <v-col cols="6"></v-col>
+                  <v-col>
+                    <v-text-field
+                      density="compact"
+                      variant="solo"
+                      label="Search"
+                      append-inner-icon="mdi-magnify"
+                      single-line
+                      hide-details
+                      style="width: 400px"
+                      @click="userStore.searchUser($event)"
+                    ></v-text-field>
+                  </v-col>
+                </v-row>
+              </v-conteiner>
+            </div>
+          </v-card>
+        </v-row>
 
-            <!-- <td>
+        <br />
+        <v-container>
+          <v-row>
+            <v-card
+              color="#3C2317"
+              width="100%"
+              height="80vh"
+              style="padding: 12px"
+            >
+              <v-table fixed-header height="77vh">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Email</th>
+                    <!-- <th>Operations</th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="item of employeeStore.employees" :key="item.id">
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.position }}</td>
+                    <td>{{ item.email }}</td>
+
+                    <!-- <td>
               <v-btn
                 class="ma-2"
                 variant="text"
@@ -87,17 +96,21 @@ const deleteUser = async (id: number) => {
                 @click="deleteUser(item.id!)"
               ></v-btn>
             </td> -->
-          </tr>
-        </tbody>
-      </v-table>
-    </v-container>
+                  </tr>
+                </tbody>
+              </v-table>
+            </v-card>
+          </v-row>
+        </v-container>
+      </v-container>
+    </v-row>
   </v-layout>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 
 <style scoped>
 .bg-color {
-  background-color: rgb(255, 255, 255);
+  background-color: #eae3c8;
   min-height: 93vh;
 }
 </style>

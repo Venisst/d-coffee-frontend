@@ -28,4 +28,11 @@ function getUserByName(name: string) {
   return http.get(`/customers/customer/${name}`);
 }
 
-export default { getCustomers, saveCustomer, updateCustomer, deleteCustomer, getUserByName };
+export default {
+  getCustomers,
+  saveCustomer,
+  updateCustomer,
+  deleteCustomer,
+  getUserByName,
+  getCustomers_info,
+};

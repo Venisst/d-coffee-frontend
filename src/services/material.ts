@@ -29,5 +29,5 @@ export default {
   updateMaterial,
   deleteMaterial,
   getMaterialsById,
-  getMaterialsByName
+  getMaterialsByName,
 };

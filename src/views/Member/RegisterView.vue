@@ -12,9 +12,21 @@ onMounted(async () => {
   <RegisterDialog></RegisterDialog>
   <v-btn
     @click="customerStore.dialog = true"
-    color="#9CC89E"
+    class="botton-reg"
     height="40px"
     width="225px"
     >REGISTER</v-btn
   >
 </template>
+
+<style scoped>
+.botton-reg {
+  background-color: #22d331;
+  color: rgb(0, 0, 0);
+}
+
+.botton-reg:hover {
+  background-color: #321313;
+  color: rgb(255, 255, 255);
+}
+</style>
