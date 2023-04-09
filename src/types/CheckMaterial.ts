@@ -7,5 +7,5 @@ export default interface CheckMaterial {
   employee?: Employee;
   check_mat_date?: string;
   check_mat_time?: string;
-  checkMatDetails?: CheckMaterialDetail[];
+  check_material_detail?: CheckMaterialDetail[];
 }

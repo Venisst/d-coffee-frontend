@@ -58,7 +58,7 @@ onMounted(async () => {
         </v-toolbar> -->
 
         <v-container>
-          <v-table>
+          <v-table width="50%">
             <thead>
               <tr>
                 <th>ID</th>
@@ -70,15 +70,12 @@ onMounted(async () => {
               </tr>
             </thead>
             <tbody>
-              <tr
-                v-for="item of checkMatStore.checkMatD"
-                :key="item.check_mat_id"
-              >
-                <td>{{ item.check_mat_id }}</td>
+              <tr v-for="item of checkMatStore.checkMatD" :key="item.cmd_id">
+                <td>{{ item.cmd_id }}</td>
                 <td>{{ item.cmd_name }}</td>
-                <td>{{ item.mat_qty_last }}</td>
-                <td>{{ item.mat_qty_remain }}</td>
-                <td>{{ item.mat_qty_expire }}</td>
+                <td>{{ item.cmd_qty_last }}</td>
+                <td>{{ item.cmd_qty_remain }}</td>
+                <td>{{ item.cmd_qty_expire }}</td>
               </tr>
             </tbody>
           </v-table>

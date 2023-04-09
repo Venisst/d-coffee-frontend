@@ -4,8 +4,8 @@ function getCheckMaterial() {
   return http.get("/check-mat");
 }
 
-function getcheckMaterialById() {
-  return http.get("/check-mat/:id");
+function getcheckMaterialById(cmd_id: number) {
+  return http.get(`/check-mat/${cmd_id}`);
 }
 function savecheckMaterial(CheckMaterial: CheckMaterial) {
   return http.post("/check-mat", CheckMaterial);

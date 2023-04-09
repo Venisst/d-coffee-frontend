@@ -14,17 +14,7 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
   const dialog = ref(false);
   const dialogShowMatDetail = ref(false);
   const checkMat = ref<CheckMaterial[]>([]); // เก็บข้อมูล CheckMaterial ที่ดึงมาจาก API
-  const checkMatD = ref<
-    {
-      check_mat_id: number;
-      cmd_name: string;
-      mat_qty_last: number;
-      mat_qty_remain: number;
-      mat_qty_expire: number;
-    }[]
-  >([]);
   const temp = ref();
-
   const matD = ref<
     //เก็บรายการ CheckMaterialDetail ที่ถูกเพิ่มเข้าไปในรายการตรวจสอบ
     {
@@ -84,6 +74,32 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
       messageStore.showError("ไม่สามารถดึงข้อมูลได้");
     }
     dialog.value = false;
+    loadingStore.isLoading = false;
+  }
+
+  const checkM = ref<{ check_mat_date: string; check_mat_time: string }>();
+  const checkMatD = ref<
+    {
+      cmd_id: number;
+      cmd_name: string;
+      cmd_qty_last: number;
+      cmd_qty_remain: number;
+      cmd_qty_expire: number;
+    }[]
+  >([]);
+
+  async function getcheckMaterialById(cmd_id: number) {
+    navDrawCheckMat.value = false;
+    loadingStore.isLoading = true;
+    try {
+      const res = await checkMaterialService.getcheckMaterialById(cmd_id);
+      checkM.value = res.data;
+      checkMatD.value = res.data.check_material_detail;
+      dialogShowMatDetail.value = true;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล Order ได้");
+    }
     loadingStore.isLoading = false;
   }
 
@@ -149,7 +165,7 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     try {
       const res = await checkMaterialService.savecheckMaterial({
         empId: empId,
-        checkMatDetails: matD.value,
+        check_material_detail: matD.value,
         check_mat_date: "",
         check_mat_time: "",
       });
@@ -177,5 +193,6 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     temp,
     dialogShowMatDetail,
     checkMatD,
+    getcheckMaterialById,
   };
 });
