@@ -109,7 +109,7 @@ const deleteUser = async (id: number) => {
 
 <style scoped>
 .bg-color {
-  background-color: rgb(255, 255, 255);
+  background-color: #eae3c8;
   min-height: 93vh;
 }
 </style>

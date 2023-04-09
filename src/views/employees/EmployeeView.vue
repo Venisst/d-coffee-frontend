@@ -147,13 +147,16 @@ const tab = ref(null);
           </v-window>
         </v-col>
       </v-row>
-
-      <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
     </v-row>
   </v-layout>
+  <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 
 <style scoped>
+.bg-color {
+  background-color: #eae3c8;
+  min-height: 93vh;
+}
 .card-img-container {
   padding: 7px;
   height: 200px; /* กำหนดขนาดสูงเท่ากัน */

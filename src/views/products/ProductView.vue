@@ -170,7 +170,7 @@ const deleteProduct = async (id: number) => {
 }
 
 .bg-color {
-  background-color: #ffffff;
+  background-color: #eae3c8;
   min-height: 93vh;
 }
 </style>
