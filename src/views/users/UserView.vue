@@ -53,34 +53,34 @@ const deleteUser = async (id: number) => {
             </div>
           </v-card>
         </v-row>
-      </v-container>
 
-      <v-container>
-        <v-row>
-          <v-card
-            color="#3C2317"
-            width="100%"
-            height="80vh"
-            style="padding: 12px"
-          >
-            <v-table fixed-header height="672px" class="rounded-lg">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Name</th>
-                  <th>Role</th>
-                  <th>Email</th>
-                  <!-- <th>Operations</th> -->
-                </tr>
-              </thead>
-              <tbody>
-                <tr v-for="item of employeeStore.employees" :key="item.id">
-                  <td>{{ item.id }}</td>
-                  <td>{{ item.name }}</td>
-                  <td>{{ item.position }}</td>
-                  <td>{{ item.email }}</td>
+        <br />
+        <v-container>
+          <v-row>
+            <v-card
+              color="#3C2317"
+              width="100%"
+              height="80vh"
+              style="padding: 12px"
+            >
+              <v-table fixed-header height="77vh">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Role</th>
+                    <th>Email</th>
+                    <!-- <th>Operations</th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="item of employeeStore.employees" :key="item.id">
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.position }}</td>
+                    <td>{{ item.email }}</td>
 
-                  <!-- <td>
+                    <!-- <td>
               <v-btn
                 class="ma-2"
                 variant="text"
@@ -96,11 +96,12 @@ const deleteUser = async (id: number) => {
                 @click="deleteUser(item.id!)"
               ></v-btn>
             </td> -->
-                </tr>
-              </tbody>
-            </v-table>
-          </v-card>
-        </v-row>
+                  </tr>
+                </tbody>
+              </v-table>
+            </v-card>
+          </v-row>
+        </v-container>
       </v-container>
     </v-row>
   </v-layout>
