@@ -52,7 +52,7 @@ const deleteProduct = async (id: number) => {
       <ProductDialog></ProductDialog>
       <v-container fluid>
         <v-row class="justify-center align-center">
-          <v-card color="#3C2317" width="100%" height="89px">
+          <v-card color="brown-darken-2" width="100%" height="89px">
             <v-container>
               <v-row class="ma-1">
                 <v-col>
@@ -102,7 +102,7 @@ const deleteProduct = async (id: number) => {
         <v-container>
           <v-row>
             <v-card
-              color="#3C2317"
+              color="brown-darken-2"
               width="100%"
               height="80vh"
               style="padding: 12px"

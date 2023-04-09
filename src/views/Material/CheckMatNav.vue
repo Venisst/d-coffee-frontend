@@ -5,6 +5,9 @@ import { onMounted } from "vue";
 import { ref } from "vue";
 import type { VForm } from "vuetify/components";
 const form = ref<VForm | null>(null);
+const resetNav = () => {
+  form.value?.reset();
+};
 const materialStore = useMaterialStore();
 const checkMatStore = useCheckMaterialStore();
 
@@ -29,7 +32,7 @@ onMounted(async () => {
     width="450"
   >
     <!-- {{ checkMatStore.editCheckMaterial }} -->
-    {{ checkMatStore.temp }}
+    <!-- {{ checkMatStore.temp }} -->
     <v-card class="ma-5" width="400" color="brown-darken-1" rounded="lg">
       <v-card-title>Check Material</v-card-title>
       <v-card-text>
@@ -83,14 +86,17 @@ onMounted(async () => {
           icon="mdi-close-circle"
           color="red-lighten-2"
           size="x-large"
-          @click="checkMatStore.navDrawCheckMat = false"
+          @click="
+            checkMatStore.navDrawCheckMat = false;
+            resetNav();
+          "
         ></v-btn>
         <v-btn
           class="ma-2"
           icon="mdi-checkbox-marked-circle"
           color="green-lighten-1"
           size="x-large"
-          @click="save"
+          @click="save()"
         >
         </v-btn>
       </v-card-actions>

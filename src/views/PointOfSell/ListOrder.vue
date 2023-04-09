@@ -31,6 +31,16 @@ const totalchange = computed(() => {
 const calVAT = computed(() => {
   return (OrderStore.sumPrice * 7) / 100;
 });
+const confirmDlg = ref();
+
+const dialogBill = async (mat_id: number) => {
+  try {
+    await confirmDlg.value.openDialog(`คุณต้องการลบสั่งซื้อใช่หรือไม่`);
+    await OrderStore.openOrder();
+  } catch (e) {
+    /*empty*/
+  }
+};
 </script>
 
 <template>
@@ -304,6 +314,7 @@ const calVAT = computed(() => {
     </v-container>
     <div></div>
   </v-navigation-drawer>
+  <PrintBillView ref="confirmDlg"></PrintBillView>
 </template>
 
 <style scoped>
