@@ -23,20 +23,21 @@ const deleteCheckMaterial = async (mat_id: number) => {
 
 <template>
   <v-layout class="bg-color">
-    <v-row>
-      <CheckMatNav />
-      <CheckMatDetailShow />
-
+    <v-row class="mt-6">
       <v-container>
+        <CheckMatNav />
+        <CheckMatDetailShow />
+
+        <!-- Show List Stock -->
         <v-container>
-          <v-row class="justify-center align-center">
+          <v-row>
             <v-card
               color="brown-darken-2"
               width="100%"
-              height="80vh"
+              height="88vh"
               style="padding: 12px"
             >
-              <v-table fixed-header height="77vh">
+              <v-table fixed-header height="85vh" class="rounded-lg">
                 <thead>
                   <tr>
                     <th>ID</th>
@@ -56,6 +57,7 @@ const deleteCheckMaterial = async (mat_id: number) => {
                     <td>{{ item.check_mat_date }}</td>
                     <td>{{ item.check_mat_time }}</td>
                     <td>{{ item.employee?.name }}</td>
+
                     <td>
                       <v-btn
                         class="ma-2"
@@ -85,3 +87,17 @@ const deleteCheckMaterial = async (mat_id: number) => {
   </v-layout>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
+
+<style scoped>
+.bg-color {
+  background-color: #eae3c8;
+  min-height: 93vh;
+}
+.green-bg {
+  background-color: #d8f3dc;
+}
+
+.blue-bg {
+  background-color: #cfe1f2;
+}
+</style>

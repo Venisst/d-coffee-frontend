@@ -10,7 +10,7 @@ const selection = ref();
 <template>
   <div class="text-center">
     <v-dialog v-model="productStore.dialogAdd" width="650px">
-      <v-card v-if="productStore.editedProduct.categoryId==1">
+      <v-card v-if="productStore.editedProduct.categoryId == 1">
         <v-card-text> Options </v-card-text>
         <v-card-text> ระดับความหวาน </v-card-text>
         <v-radio-group>
@@ -53,7 +53,7 @@ const selection = ref();
       </v-card>
 
       <!-- ////////////////////////// -->
-      <v-card v-if="productStore.editedProduct.categoryId==2">
+      <v-card v-if="productStore.editedProduct.categoryId == 2">
         <v-card-text> Options </v-card-text>
         <v-radio-group>
           <v-radio label="พิเศษ" value="1"></v-radio>
@@ -70,9 +70,8 @@ const selection = ref();
         >
       </v-card>
 
-
       <!-- /////////////////// -->
-      <v-card v-if="productStore.editedProduct.categoryId==3">
+      <v-card v-if="productStore.editedProduct.categoryId == 3">
         <v-card-text> Options </v-card-text>
         <v-card-text> เพิ่มเติม </v-card-text>
         <v-radio-group>
