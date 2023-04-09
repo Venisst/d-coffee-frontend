@@ -131,7 +131,6 @@ const deleteMaterial = async (id: number) => {
                     label="Search"
                     append-inner-icon="mdi-magnify"
                     single-line
-                    hide-details
                     @keydown.enter="materialStore.searcMaterial($event)"
                   ></v-text-field>
                 </div>
@@ -139,7 +138,6 @@ const deleteMaterial = async (id: number) => {
                   ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
                 </v-btn>
                 <v-btn
-                  width=""
                   class="botton"
                   @click="checkMatStore.dialog = true"
                   ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
