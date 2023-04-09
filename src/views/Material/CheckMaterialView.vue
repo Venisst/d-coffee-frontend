@@ -24,36 +24,20 @@ const deleteCheckMaterial = async (mat_id: number) => {
 <template>
   <v-layout class="bg-color">
     <v-row>
-      <CheckMatDetailShow />
-      <CheckMaterialDialog />
+      <v-container>
+        <CheckMatNav />
+        <CheckMatDetailShow />
 
-      <v-container>
-        <v-row>
-          <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
-            <div style="width: 500px">
-              <v-text-field
-                density="compact"
-                variant="solo"
-                label="Search"
-                append-inner-icon="mdi-magnify"
-                single-line
-                hide-details
-              ></v-text-field>
-            </div>
-            <v-btn
-              class="ma-5"
-              @click="checkMatStore.dialog = true"
-              color="green"
-              ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
-            </v-btn>
-          </v-col>
-        </v-row>
-      </v-container>
-      <v-container>
+        <!-- Show List Stock -->
         <v-container>
-          <v-row class="justify-center align-center">
-            <v-card color="brown-darken-2" width="100%" style="padding: 12px">
-              <v-table fixed-header height="77vh">
+          <v-row>
+            <v-card
+              color="brown-darken-2"
+              width="100%"
+              height="88vh"
+              style="padding: 12px"
+            >
+              <v-table fixed-header height="85vh" class="rounded-lg">
                 <thead>
                   <tr>
                     <th>ID</th>
@@ -73,6 +57,7 @@ const deleteCheckMaterial = async (mat_id: number) => {
                     <td>{{ item.check_mat_date }}</td>
                     <td>{{ item.check_mat_time }}</td>
                     <td>{{ item.employee?.name }}</td>
+
                     <td>
                       <v-btn
                         class="ma-2"
@@ -102,3 +87,17 @@ const deleteCheckMaterial = async (mat_id: number) => {
   </v-layout>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
+
+<style scoped>
+.bg-color {
+  background-color: #eae3c8;
+  min-height: 93vh;
+}
+.green-bg {
+  background-color: #d8f3dc;
+}
+
+.blue-bg {
+  background-color: #cfe1f2;
+}
+</style>
