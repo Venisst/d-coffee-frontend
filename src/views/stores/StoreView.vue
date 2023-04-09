@@ -25,9 +25,9 @@ const deleteStore = async (id: number) => {
 <template>
   <v-layout class="bg-color">
     <v-row>
-  <StoreDialog></StoreDialog>
-  <!-- 1 -->
-  <v-container fluid>
+      <StoreDialog></StoreDialog>
+      <!-- 1 -->
+      <v-container fluid>
         <v-row class="justify-center align-center">
           <v-card color="#3C2317" width="100%" height="80px">
             <div class="ma-6">
@@ -48,7 +48,7 @@ const deleteStore = async (id: number) => {
                   </v-col>
                   <v-col>
                     <v-btn
-                    @click="storeStore.dialog = true"
+                      @click="storeStore.dialog = true"
                       class="botton"
                       prepend-icon="mdi-storefront-plus"
                     >
@@ -70,43 +70,43 @@ const deleteStore = async (id: number) => {
               height="80vh"
               style="padding: 12px"
             >
-            <v-table fixed-header height="77vh">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Name</th>
-        <th>Address</th>
-        <th>Tel.</th>
+              <v-table fixed-header height="77vh">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Address</th>
+                    <th>Tel.</th>
 
-        <th>Operations</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr v-for="item of storeStore.stores" :key="item.id">
-        <td>{{ item.id }}</td>
-        <td>{{ item.name }}</td>
-        <td>{{ item.address }}</td>
-        <td>{{ item.tel }}</td>
+                    <th>Operations</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr v-for="item of storeStore.stores" :key="item.id">
+                    <td>{{ item.id }}</td>
+                    <td>{{ item.name }}</td>
+                    <td>{{ item.address }}</td>
+                    <td>{{ item.tel }}</td>
 
-        <td>
-          <v-btn
-            icon="mdi-storefront-edit"
-            variant="text"
-            size="normal"
-            color="green"
-            @click="storeStore.editStore(item)"
-          ></v-btn>
-          <v-btn
-            icon="mdi-delete-forever"
-            variant="text"
-            size="normal"
-            color="error"
-            @click="deleteStore(item.id!)"
-          ></v-btn>
-        </td>
-      </tr>
-    </tbody>
-  </v-table>
+                    <td>
+                      <v-btn
+                        icon="mdi-storefront-edit"
+                        variant="text"
+                        size="normal"
+                        color="green"
+                        @click="storeStore.editStore(item)"
+                      ></v-btn>
+                      <v-btn
+                        icon="mdi-delete-forever"
+                        variant="text"
+                        size="normal"
+                        color="error"
+                        @click="deleteStore(item.id!)"
+                      ></v-btn>
+                    </td>
+                  </tr>
+                </tbody>
+              </v-table>
             </v-card>
           </v-row>
         </v-container>
