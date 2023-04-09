@@ -35,6 +35,7 @@ onMounted(async () => {
                       single-line
                       hide-details
                       style="width: 400px"
+                      @click="orderStore.searchHis($event)"
                     ></v-text-field>
                   </v-col>
                 </v-row>

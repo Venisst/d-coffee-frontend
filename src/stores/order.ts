@@ -177,7 +177,28 @@ export const useOrderStore = defineStore("Order", () => {
     loadingStore.isLoading = false;
   }
 
+  async function searchHis(id: number) {
+    console.log("key:: ", id);
+    // loadingStore.isLoading = true;
+    try {
+      let data = [];
+      if (IDBFactory) {
+        const res = await OrderService.getHisByName(id);
+        data = res.data;
+      } else {
+        const res = await OrderService.getOrder();
+        data = res.data;
+      }
+      order.value = data;
+    } catch (e) {
+      console.log(e);
+      // messageStore.showError("ไม่สามารถดึงข้อมูลได้");
+    }
+    // loadingStore.isLoading = false;
+  }
+
   return {
+    searchHis,
     OrderItem,
     addNewOrderItem,
     btnRemoveOrderItem,

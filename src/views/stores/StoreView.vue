@@ -43,7 +43,7 @@ const deleteStore = async (id: number) => {
                       single-line
                       hide-details
                       style="width: 400px"
-                      @click="storeStore.searchStore($event)"
+                      @keydown.enter="storeStore.searchStore($event)"
                     ></v-text-field>
                   </v-col>
                   <v-col>

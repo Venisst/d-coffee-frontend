@@ -47,7 +47,7 @@ const tab = ref(null);
                       single-line
                       hide-details
                       style="width: 400px"
-                      @click="customerStore.searchCus($event)"
+                      @keydown.enter="customerStore.searchCus($event)"
                     ></v-text-field>
                   </v-col>
                   <v-col>
