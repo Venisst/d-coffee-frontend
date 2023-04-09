@@ -32,7 +32,7 @@ const deleteMaterial = async (id: number) => {
 
   <v-container fluid>
     <v-row class="justify-center align-center">
-      <v-card color="#795447" width="100%" height="27vh">
+      <v-card color="#795447" width="100%" height="25.5vh">
         <v-row class="mt-6">
           <v-col cols="4">
             <v-hover v-slot="{ isHovering, props }" close-delay="200">
@@ -42,7 +42,7 @@ const deleteMaterial = async (id: number) => {
                 class="mx-auto"
                 v-bind="props"
                 width="250px"
-                height="90px"
+                height="85px"
                 color="green-lighten-5"
               >
                 <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
@@ -66,7 +66,7 @@ const deleteMaterial = async (id: number) => {
                 class="mx-auto"
                 v-bind="props"
                 width="250px"
-                height="90px"
+                height="85px"
                 color="amber-lighten-5"
               >
                 <v-card-item title="จำนวนสินค้าที่ใกล้หมด">
@@ -93,7 +93,7 @@ const deleteMaterial = async (id: number) => {
                 class="mx-auto"
                 v-bind="props"
                 width="250px"
-                height="90px"
+                height="85px"
                 color="red-lighten-5"
               >
                 <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
@@ -136,9 +136,17 @@ const deleteMaterial = async (id: number) => {
     </v-row>
   </v-container>
 
+  <br>
   <!-- Show List Stock -->
   <v-container>
-    <v-table fixed-header height="480px" class="rounded-lg">
+    <v-row>
+            <v-card
+              color="#795447"
+              width="100%"
+              height="64.5vh"
+              style="padding: 12px"
+            >
+    <v-table fixed-header height="540px" class="rounded-lg">
       <thead>
         <tr>
           <th>ID</th>
@@ -207,6 +215,8 @@ const deleteMaterial = async (id: number) => {
         </tr>
       </tbody>
     </v-table>
+    </v-card>
+    </v-row>
   </v-container>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
