@@ -45,8 +45,8 @@ onMounted(async () => {
       </v-row>
 
       <v-row>
-        <v-col class="d-flex justify-center">
-          <v-card width="100%" class="tab"
+        <v-col>
+          <v-card
             ><v-tabs
               v-model="productStore.category"
               bg-color="brown-darken-2"
@@ -56,8 +56,9 @@ onMounted(async () => {
                 v-for="item of categoryStore.categories"
                 :value="item.id"
                 :key="item.id"
-                ><h4>{{ item.name }}</h4></v-tab
               >
+                <h4>{{ item.name }}</h4>
+              </v-tab>
             </v-tabs></v-card
           >
         </v-col>
@@ -117,28 +118,43 @@ onMounted(async () => {
   background-color: #7f6157;
   /* #795548 */
 }
+
 .bg-color1 {
   background-color: #ffffff;
 }
+
 .font {
   color: aliceblue;
 }
+
 .card-img-container {
-  height: 300px; /* กำหนดขนาดสูงเท่ากัน */
-  width: 330px; /* กำหนดขนาดกว้างเท่ากัน */
-  height: 225px; /* กำหนดขนาดสูงเท่ากัน */
-  width: 200px; /* กำหนดขนาดกว้างเท่ากัน */
-  margin: auto; /* กำหนดให้รูปอยู่ตรงกลาง */
-  overflow: hidden; /* กำหนดให้ภาพขยายเต็มกรอบ */
+  height: 300px;
+  /* กำหนดขนาดสูงเท่ากัน */
+  width: 330px;
+  /* กำหนดขนาดกว้างเท่ากัน */
+  height: 225px;
+  /* กำหนดขนาดสูงเท่ากัน */
+  width: 200px;
+  /* กำหนดขนาดกว้างเท่ากัน */
+  margin: auto;
+  /* กำหนดให้รูปอยู่ตรงกลาง */
+  overflow: hidden;
+  /* กำหนดให้ภาพขยายเต็มกรอบ */
 }
+
 .card-img-container v-img {
-  height: 100%; /* กำหนดขนาดสูงเท่ากับความสูงของพื้นที่ */
-  width: 100%; /* กำหนดขนาดกว้างเท่ากับความกว้างของพื้นที่ */
-  object-fit: cover; /* กำหนดให้ภาพขยายเต็มกรอบและตัดทิ้งส่วนที่เกิน */
+  height: 100%;
+  /* กำหนดขนาดสูงเท่ากับความสูงของพื้นที่ */
+  width: 100%;
+  /* กำหนดขนาดกว้างเท่ากับความกว้างของพื้นที่ */
+  object-fit: cover;
+  /* กำหนดให้ภาพขยายเต็มกรอบและตัดทิ้งส่วนที่เกิน */
 }
 
 .tab {
-  border-radius: 15px; /* เท่ากับ 5 หน่วยของ rounded-5 */
-  background-color: #704d2b; /* สีพื้นหลัง */
+  border-radius: 15px;
+  /* เท่ากับ 5 หน่วยของ rounded-5 */
+  background-color: #704d2b;
+  /* สีพื้นหลัง */
 }
 </style>

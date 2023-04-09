@@ -50,7 +50,7 @@ const deleteUser = async (id: number) => {
                       single-line
                       hide-details
                       style="width: 400px"
-                      @click="userStore.searchUser($event)"
+                      @keydown.enter="userStore.searchUser($event)"
                     ></v-text-field>
                   </v-col>
                   <v-col>
@@ -89,21 +89,21 @@ const deleteUser = async (id: number) => {
                     <td>{{ item.email }}</td>
 
                     <!-- <td>
-                            <v-btn
-                              class="ma-2"
-                              variant="text"
-                              icon="mdi-pencil-outline"
-                              color="green"
-                              @click="userStore.editUser(item)"
-                            ></v-btn>
-                            <v-btn
-                              class="ma-2"
-                              variant="text"
-                              icon="mdi-delete-circle"
-                              color="red"
-                              @click="deleteUser(item.id!)"
-                            ></v-btn>
-                          </td> -->
+                                                                              <v-btn
+                                                                                class="ma-2"
+                                                                                variant="text"
+                                                                                icon="mdi-pencil-outline"
+                                                                                color="green"
+                                                                                @click="userStore.editUser(item)"
+                                                                              ></v-btn>
+                                                                              <v-btn
+                                                                                class="ma-2"
+                                                                                variant="text"
+                                                                                icon="mdi-delete-circle"
+                                                                                color="red"
+                                                                                @click="deleteUser(item.id!)"
+                                                                              ></v-btn>
+                                                                            </td> -->
                   </tr>
                 </tbody>
               </v-table>
@@ -120,6 +120,20 @@ const deleteUser = async (id: number) => {
 .bg-color {
   background-color: #eae3c8;
   min-height: 93vh;
+}
+
+.bg-color {
+  background-color: #eae3c8;
+  min-height: 93vh;
+}
+.botton {
+  background-color: #f5b553;
+  color: rgb(0, 0, 0);
+}
+
+.botton:hover {
+  background-color: #ffffff;
+  color: black;
 }
 
 .font-color {

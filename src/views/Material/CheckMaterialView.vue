@@ -4,7 +4,6 @@ import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 import ConfirmDialog from "../ConfirmDialog.vue";
 import { onMounted, ref } from "vue";
 import CheckMatDetailShow from "./CheckMatDetailShow.vue";
-import CheckMaterialDialog from "./CheckMaterialDialog.vue";
 const checkMatStore = useCheckMaterialStore();
 const confirmDlg = ref();
 onMounted(async () => {

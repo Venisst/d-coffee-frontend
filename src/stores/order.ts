@@ -9,7 +9,6 @@ import { useMessageStore } from "./message";
 import { useAuthStore } from "./auth";
 import { useCustomerStore } from "@/stores/customer";
 import { useProductStore } from "./product";
-
 export const useOrderStore = defineStore("Order", () => {
   const productStore = useProductStore();
   const order = ref<Order[]>([]);
