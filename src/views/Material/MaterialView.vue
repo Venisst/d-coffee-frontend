@@ -30,7 +30,12 @@ const deleteMaterial = async (id: number) => {
 </script>
 
 <template>
-  <v-layout class="bg">
+  <v-img
+    src="https://cdn.discordapp.com/attachments/826114441959309312/1094657752304984125/Untitled89_20230409231858.png"
+    width="100%"
+    cover
+    :aspect-ratio="1"
+  >
     <v-row>
       <CheckMaterialDialog />
       <MaterialNav />
@@ -38,12 +43,7 @@ const deleteMaterial = async (id: number) => {
 
       <v-container fluid>
         <v-row class="justify-center align-center">
-          <v-card
-            class="rounded"
-            color="brown-darken-2"
-            width="100%"
-            height="25vh"
-          >
+          <v-card class="rounded" color="#3C2317" width="100%" height="25vh">
             <v-row class="mt-6">
               <v-col cols="4">
                 <v-hover v-slot="{ isHovering, props }" close-delay="200">
@@ -53,7 +53,7 @@ const deleteMaterial = async (id: number) => {
                     class="mx-auto bg-num"
                     v-bind="props"
                     width="300px"
-                    height="100px"
+                    height="90px"
                     style="border: 3px solid #66bb6a; background-color: #fff"
                   >
                     <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
@@ -77,7 +77,7 @@ const deleteMaterial = async (id: number) => {
                     class="mx-auto bg-warn"
                     v-bind="props"
                     width="300px"
-                    height="100px"
+                    height="90px"
                     style="border: 3px solid #ffe082; background-color: #fff"
                   >
                     <v-card-item title="จำนวนสินค้าที่ใกล้หมด">
@@ -100,7 +100,7 @@ const deleteMaterial = async (id: number) => {
                     class="mx-auto"
                     v-bind="props"
                     width="300px"
-                    height="100px"
+                    height="90px"
                     style="border: 3px solid #ef5350; background-color: #fff"
                   >
                     <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
@@ -148,8 +148,8 @@ const deleteMaterial = async (id: number) => {
       <!-- Show List Stock -->
       <v-container>
         <v-row>
-          <v-card width="100%" height="64.5vh" style="padding: 12px">
-            <v-table fixed-header height="540px" class="rounded-lg">
+          <v-card color="#3C2317" width="100%" class="v-card-round">
+            <v-table fixed-header height="65vh" class="rounded-lg">
               <thead>
                 <tr>
                   <th>ID</th>
@@ -226,11 +226,15 @@ const deleteMaterial = async (id: number) => {
         </v-row>
       </v-container>
     </v-row>
-  </v-layout>
+  </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 
 <style scoped>
+.v-card-round {
+  border: 1px solid;
+  border-radius: 20px;
+}
 .bg-color {
   background-color: #eae3c8;
   min-height: 93vh;

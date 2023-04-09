@@ -5,27 +5,46 @@ import { useProductStore } from "@/stores/product";
 const productStore = useProductStore();
 const OrderStore = useOrderStore();
 const selection = ref();
+const select = ref();
+const Topping = ref();
 </script>
 
 <template>
   <div class="text-center">
     <v-dialog v-model="productStore.dialogAdd" width="650px">
-      <v-card v-if="productStore.editedProduct.categoryId == 1">
-        <v-card-text> Options </v-card-text>
-        <v-card-text> ระดับความหวาน </v-card-text>
-        <v-radio-group>
-          <v-radio label="25%" value="1"></v-radio>
-          <v-radio label="50%" value="2"></v-radio>
-          <v-radio label="75%" value="3"></v-radio>
-          <v-radio label="100%" value="4"></v-radio>
-        </v-radio-group>
-        <v-card-text>ท้อปปิ้ง</v-card-text>
+      <v-card
+        v-if="productStore.editedProduct.categoryId == 1"
+        class="mx-auto pa-10"
+      >
+        <v-card-text></v-card-text>
 
-        <v-radio-group>
-          <v-radio label="วิปครีม" value="1"></v-radio>
-          <v-radio label="เยลลี่" value="2"></v-radio>
-          <v-radio label="ไข่มุก" value="3"></v-radio>
-        </v-radio-group>
+        <v-card style="width: 400px; height: 100px" class="mx-auto pa-4 card">
+          <p style="color: orange">ระดับความหวาน</p>
+          <v-chip-group
+            v-model="select"
+            selected-class="text-deep-purple-darken-1"
+            mandatory
+          >
+            <v-chip class="custom-chip">หวานน้อย</v-chip>
+            <v-chip class="custom-chip">หวานปกติ</v-chip>
+            <v-chip class="custom-chip">หวานจึ้ง</v-chip>
+            <v-chip class="custom-chip">หวานเจี๊ยบ</v-chip>
+          </v-chip-group>
+        </v-card>
+        <v-card-text></v-card-text>
+        <v-card style="width: 400px; height: 100px" class="mx-auto pa-4 card">
+          <p style="color: orange">ท็อปปิ้ง</p>
+          <v-chip-group
+            v-model="Topping"
+            selected-class="text-deep-purple-accent-4"
+            mandatory
+          >
+            <v-chip class="custom-chip">วิปครีม</v-chip>
+            <v-chip class="custom-chip">ไข่มุก</v-chip>
+            <v-chip class="custom-chip">ปีโป้</v-chip>
+            <v-chip class="custom-chip">เยลลี่</v-chip>
+          </v-chip-group>
+        </v-card>
 
         <v-card-text>
           <span class="subheading">เลือกขนาด</span>
@@ -35,10 +54,10 @@ const selection = ref();
             selected-class="text-deep-purple-accent-4"
             mandatory
           >
-            <v-chip>S</v-chip>
-            <v-chip>M</v-chip>
-            <v-chip>L</v-chip>
-            <v-chip>XL</v-chip>
+            <v-chip class="custom-chip">S</v-chip>
+            <v-chip class="custom-chip">M</v-chip>
+            <v-chip class="custom-chip">L</v-chip>
+            <v-chip class="custom-chip">XL</v-chip>
           </v-chip-group>
         </v-card-text>
 
@@ -98,3 +117,19 @@ const selection = ref();
     </v-dialog>
   </div>
 </template>
+<style scoped>
+.custom-chip {
+  width: 80px;
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  border-radius: 15px;
+  /* ปรับขนาดของเส้นขอบเป็น 10px */
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+  /* เพิ่มเงาใต้ขอบ */
+}
+</style>
