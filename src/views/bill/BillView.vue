@@ -11,17 +11,17 @@ onMounted(async () => {
   await billStore.getBills();
 });
 
-// const deleteBill = async (id: number) => {
-//   try {
-//     await confirmDlg.value.openDialog(
-//       "Please Confirm",
-//       `คุณต้องการลบ ${id} หรือไม่`
-//     );
-//     await billStore.deleteBill(id);
-//   } catch (e) {
-//     console.log(e);
-//   }
-// };
+const deleteBill = async (id: number) => {
+  try {
+    await confirmDlg.value.openDialog(
+      "Please Confirm",
+      `คุณต้องการลบ ID ที่ ${id} หรือไม่`
+    );
+    await billStore.deleteBill(id);
+  } catch (e) {
+    console.log(e);
+  }
+};
 </script>
 
 <template>
@@ -47,7 +47,7 @@ onMounted(async () => {
   </v-container>
 
   <v-container class="rounded-lg">
-    <v-table fixed-header height="620px">
+    <v-table width="200" fixed-header height="620px">
       <thead>
         <tr>
           <th>ID</th>
@@ -57,27 +57,29 @@ onMounted(async () => {
           <th>Total</th>
           <th>Buy</th>
           <th>Change</th>
-          <!-- <th>Operations</th> -->
+          <th>Operations</th>
           <th></th>
         </tr>
       </thead>
-      <tbody v-for="item of billStore.Bill" :key="item.id">
-        <td>{{ item.id }}</td>
-        <td>{{ item.shop_name }}</td>
-        <!-- <td>{{ item.date }}</td>
-        <td>{{ item.time }}</td> -->
-        <td>{{ item.total }}</td>
-        <td>{{ item.buy }}</td>
-        <td>{{ item.change }}</td>
-        <!-- <td>
-          <v-btn
-            class="ma-2"
-            variant="text"
-            icon="mdi-delete-circle"
-            color="red"
-            @click="deleteBill(item.id!)"
-          ></v-btn>
-        </td> -->
+      <tbody>
+        <tr v-for="item of billStore.Bill" :key="item.id">
+          <td>{{ item.id }}</td>
+          <td>{{ item.shop_name }}</td>
+          <td>{{ item.date }}</td>
+          <td>{{ item.time }}</td>
+          <td>{{ item.total }}</td>
+          <td>{{ item.buy }}</td>
+          <td>{{ item.change }}</td>
+          <td>
+            <v-btn
+              class="ma-2"
+              variant="text"
+              icon="mdi-delete-circle"
+              color="red-lighten-2"
+              @click="deleteBill(item.id!)"
+            ></v-btn>
+          </td>
+        </tr>
       </tbody>
     </v-table>
   </v-container>

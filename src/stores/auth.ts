@@ -29,6 +29,7 @@ export const useAuthStore = defineStore("auth", () => {
     loadingStore.isLoading = true;
     try {
       const res = await auth.login(username, password);
+      localStorage.setItem("empId", JSON.stringify(res.data.user.employee.id));
       console.log(res);
       localStorage.setItem("user", JSON.stringify(res.data.user));
       localStorage.setItem("name", res.data.user.name);

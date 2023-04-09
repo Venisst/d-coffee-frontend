@@ -6,6 +6,8 @@ import type CheckMaterialDetail from "@/types/CheckMaterialDetail";
 import checkMaterialService from "@/services/checkMaterial";
 import type CheckMaterial from "@/types/CheckMaterial";
 import employee from "@/services/employee";
+import { useMessageStore } from "./message";
+import { useLoadingStore } from "./loading";
 
 export const useCheckMaterialStore = defineStore("checkMaterial", () => {
   const navDrawCheckMat = ref(false);
@@ -40,6 +42,12 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     mat_qty_expire: 0,
   });
 
+  //watch เมื่อค่า dialog มีการเปลี่ยนแปลง และเก็บค่าลงใน editMaterial
+  watch(dialog, (newDialog, oldNav) => {
+    if (!newDialog) {
+      matD.value = [];
+    }
+  });
   watch(temp, (newTemp) => {
     if (newTemp) {
       editCheckMaterial.value = {
@@ -52,18 +60,26 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     }
   });
 
+  const messageStore = useMessageStore();
+  const loadingStore = useLoadingStore();
+
   // ดึงข้อมูล CheckMaterial จาก API
   async function getCheckMaterials() {
+    loadingStore.isLoading = true;
     try {
       const res = await checkMaterialService.getCheckMaterial();
       checkMat.value = res.data;
     } catch (e) {
       console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูลได้");
     }
+    dialog.value = false;
+    loadingStore.isLoading = false;
   }
 
   //เพิ่มข้อมูล CheckMaterialDetail เข้าไปใน matD
   const addCheckMatDetails = () => {
+    loadingStore.isLoading = true;
     const index = matD.value.findIndex(
       (item) => item.matId == editCheckMaterial.value.matId
     );
@@ -78,21 +94,27 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
         mat_qty_remain: editCheckMaterial.value.mat_qty_remain,
       };
     }
+    navDrawCheckMat.value = false;
+    loadingStore.isLoading = false;
   };
 
   function deleteCheckMatDetail(mat_id: number): void {
-    const index = matD.value.findIndex((item) => item.matId === mat_id);
+    const index = matD.value.findIndex((item) => item.matId == mat_id);
     if (index !== -1) {
       matD.value.splice(index, 1);
     }
   }
   async function deleteCheckMat(mat_id: number) {
+    loadingStore.isLoading = true;
     try {
       const res = await checkMaterialService.deleteCheckMaterial(mat_id);
       await getCheckMaterials();
     } catch (e) {
       console.log(e);
+      messageStore.showError("ไม่สามารถลบข้อมูลได้");
     }
+    loadingStore.isLoading = false;
+    messageStore.showSuccess("ลบข้อมูลเสร็จสิ้นแล้ว");
   }
 
   function editCheckMatDetail(item: {
@@ -111,11 +133,11 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     };
   }
 
-  const id = parseInt(localStorage.getItem("id")!);
+  const empId = parseInt(localStorage.getItem("empId")!);
   async function savecheckMaterial() {
     try {
       const res = await checkMaterialService.savecheckMaterial({
-        empId: id,
+        empId: empId,
         checkMatDetails: matD.value,
         check_mat_date: "",
         check_mat_time: "",
@@ -124,6 +146,7 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     } catch (e) {
       console.log(e);
     }
+    dialog.value = false;
   }
 
   return {

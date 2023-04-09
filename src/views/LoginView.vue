@@ -70,6 +70,7 @@ const reset = () => {
                     single-line
                     hide-details
                     v-model="loginName"
+                    prepend-inner-icon="mdi-lock-outline"
                     :rules="[
                       (v) => !!v || 'Email is required',
                       (v) =>
@@ -104,7 +105,6 @@ const reset = () => {
                     density="compact"
                     placeholder="Enter your password"
                     prepend-inner-icon="mdi-lock-outline"
-                    variant="outlined"
                     @click:append-inner="showPassword = !showPassword"
                     v-model="password"
                     :rules="[

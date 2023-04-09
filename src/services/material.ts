@@ -19,10 +19,15 @@ function deleteMaterial(mat_id: number) {
   return http.delete(`/materials/${mat_id}`);
 }
 
+function getMaterialsByName(name: string) {
+  return http.get(`/materials/material/${name}`);
+}
+
 export default {
   getMaterials,
   saveMaterial,
   updateMaterial,
   deleteMaterial,
   getMaterialsById,
+  getMaterialsByName,
 };

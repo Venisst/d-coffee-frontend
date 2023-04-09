@@ -182,8 +182,7 @@ const calVAT = computed(() => {
               v-bind="props"
               pill
               outlined
-              class="btn-payment"
-              color="brown-darken-1"
+              class="btn-payment botton-cash"
               style="height: 45px; width: 110px"
             >
               <div class="btn-top">
@@ -239,10 +238,9 @@ const calVAT = computed(() => {
               <v-dialog v-model="memdialog" width="auto">
                 <template v-slot:activator="{ props }">
                   <v-btn
-                    color="#E4C520"
                     v-bind="props"
                     rounded="lg"
-                    class="mb-3"
+                    class="mb-3 botton-memb"
                     height="40px"
                     width="225px"
                   >
@@ -321,5 +319,25 @@ const calVAT = computed(() => {
 }
 .bold {
   font-weight: 600;
+}
+
+.botton-cash {
+  background-color: #854836;
+  color: rgb(255, 255, 255);
+}
+
+.botton-cash:hover {
+  background-color: #f5b553;
+  color: black;
+}
+
+.botton-memb {
+  background-color: #f4991a;
+  color: rgb(0, 0, 0);
+}
+
+.botton-memb:hover {
+  background-color: #321313;
+  color: rgb(255, 255, 255);
 }
 </style>

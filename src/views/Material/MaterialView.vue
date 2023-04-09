@@ -27,294 +27,239 @@ const deleteMaterial = async (id: number) => {
 </script>
 
 <template>
-  <CheckMaterialDialog />
-  <MaterialNav />
+  <v-layout class="bg-color">
+    <v-row>
+      <CheckMaterialDialog />
+      <MaterialNav />
 
-  <v-container>
-    <v-row class="justify-center align-center mt-5">
-      <v-card color="#F5B553" width="100%" height="15vh" style="padding: ">
-        <v-row class="mt-2">
-          <v-col cols="4">
-            <v-hover v-slot="{ isHovering, props }" close-delay="200">
-              <v-card
-                :elevation="isHovering ? 6 : 2"
-                :class="{ 'on-hover': isHovering }"
-                class="mx-auto"
-                v-bind="props"
-                width="250px"
-                height="90px"
-                color="green-lighten-5"
-              >
-                <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
-                  <template v-slot:subtitle>
-                    <v-icon
-                      icon="mdi-coffee-maker-check"
-                      size="30"
-                      color="green-darken-2"
-                      class="me-1 pb-1"
-                    ></v-icon>
-                  </template> </v-card-item
-              ></v-card>
-            </v-hover>
-          </v-col>
+      <v-container fluid>
+        <v-row class="justify-center align-center">
+          <v-card color="#3C2317" width="100%" height="25.5vh">
+            <v-row class="mt-6">
+              <v-col cols="4">
+                <v-hover v-slot="{ isHovering, props }" close-delay="200">
+                  <v-card
+                    :elevation="isHovering ? 6 : 2"
+                    :class="{ 'on-hover': isHovering }"
+                    class="mx-auto bg-num"
+                    v-bind="props"
+                    width="250px"
+                    height="85px"
+                  >
+                    <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
+                      <template v-slot:subtitle>
+                        <v-icon
+                          icon="mdi-coffee-maker-check"
+                          size="30"
+                          color="green-darken-4"
+                          class="me-1 pb-1"
+                        ></v-icon>
+                      </template> </v-card-item
+                  ></v-card>
+                </v-hover>
+              </v-col>
 
-          <v-col cols="4">
-            <v-hover v-slot="{ isHovering, props }" close-delay="200">
-              <v-card
-                :elevation="isHovering ? 6 : 2"
-                :class="{ 'on-hover': isHovering }"
-                class="mx-auto"
-                v-bind="props"
-                width="250px"
-                height="90px"
-                color="amber-lighten-5"
-              >
-                <v-card-item title="จำนวนสินค้าที่ใกล้หมด">
-                  <template v-slot:subtitle>
-                    <v-icon
-                      icon="mdi-alert"
-                      size="30"
-                      color="yellow-darken-2"
-                      class="me-1 pb-1"
-                    ></v-icon>
+              <v-col cols="4">
+                <v-hover v-slot="{ isHovering, props }" close-delay="200">
+                  <v-card
+                    :elevation="isHovering ? 6 : 2"
+                    :class="{ 'on-hover': isHovering }"
+                    class="mx-auto bg-warn"
+                    v-bind="props"
+                    width="250px"
+                    height="85px"
+                  >
+                    <v-card-item title="จำนวนสินค้าที่ใกล้หมด">
+                      <template v-slot:subtitle>
+                        <v-icon
+                          icon="mdi-alert"
+                          size="30"
+                          color="yellow-darken-4"
+                          class="me-1 pb-1"
+                        ></v-icon>
 
-                    999
-                  </template>
-                </v-card-item></v-card
+                        999
+                      </template>
+                    </v-card-item></v-card
+                  >
+                </v-hover></v-col
               >
-            </v-hover></v-col
+
+              <v-col cols="4">
+                <v-hover v-slot="{ isHovering, props }" close-delay="200"
+                  ><v-card
+                    :elevation="isHovering ? 6 : 2"
+                    :class="{ 'on-hover': isHovering }"
+                    class="mx-auto"
+                    v-bind="props"
+                    width="250px"
+                    height="85px"
+                    color="red-lighten-5"
+                  >
+                    <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
+                      <template v-slot:subtitle>
+                        <v-icon
+                          icon="mdi-coffee-off"
+                          size="30"
+                          color="red-darken-4"
+                          class="me-1 pb-1"
+                        ></v-icon>
+                      </template> </v-card-item
+                  ></v-card>
+                </v-hover>
+              </v-col>
+            </v-row>
+
+            <v-row>
+              <v-space></v-space>
+              <v-col
+                class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2"
+              >
+                <div style="width: 500px">
+                  <v-text-field
+                    density="compact"
+                    variant="solo"
+                    label="Search"
+                    append-inner-icon="mdi-magnify"
+                    single-line
+                    hide-details
+                    @keydown.enter="materialStore.searcMaterial($event)"
+                  ></v-text-field>
+                </div>
+                <v-btn class="ma-5 botton" @click="materialStore.navDraw = true"
+                  ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
+                </v-btn>
+                <v-btn
+                  width=""
+                  class="botton"
+                  @click="checkMatStore.dialog = true"
+                  ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
+                ></v-btn>
+              </v-col>
+            </v-row>
+          </v-card>
+        </v-row>
+      </v-container>
+
+      <br />
+      <!-- Show List Stock -->
+      <v-container>
+        <v-row>
+          <v-card
+            color="#3C2317"
+            width="100%"
+            height="64.5vh"
+            style="padding: 12px"
           >
-
-          <v-col cols="4">
-            <v-hover v-slot="{ isHovering, props }" close-delay="200"
-              ><v-card
-                :elevation="isHovering ? 6 : 2"
-                :class="{ 'on-hover': isHovering }"
-                class="mx-auto"
-                v-bind="props"
-                width="250px"
-                height="90px"
-                color="red-lighten-5"
+            <v-table fixed-header height="540px" class="rounded-lg">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Name</th>
+                  <th>Quantity</th>
+                  <th>Unit</th>
+                  <th>Price Per Unit</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody
+                v-for="(item, index) of materialStore.materials"
+                :key="item.mat_id"
               >
-                <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
-                  <template v-slot:subtitle>
+                <tr
+                  :class="[
+                    index % 2 === 0
+                      ? 'bg-white'
+                      : index % 1 === 0
+                      ? 'bg-white'
+                      : '',
+                  ]"
+                >
+                  <td>{{ item.mat_id }}</td>
+                  <td>{{ item.mat_name }}</td>
+                  <td>{{ item.mat_quantity }}</td>
+                  <td>{{ item.mat_unit }}</td>
+                  <td>{{ item.mat_price_per_unit }}</td>
+                  <td>
                     <v-icon
                       icon="mdi-coffee-off"
-                      size="30"
-                      color="red-darken-4"
-                      class="me-1 pb-1"
-                    ></v-icon>
-                  </template> </v-card-item
-              ></v-card>
-            </v-hover>
-          </v-col>
+                      v-if="item.mat_quantity === 0"
+                      class="ma-2"
+                      color="red-darken-2"
+                    >
+                    </v-icon>
+                    <v-icon
+                      icon=" mdi-alert"
+                      v-else-if="item.mat_quantity <= item.mat_min_quantity"
+                      class="ma-2"
+                      color="orange-accent-3"
+                    >
+                    </v-icon>
+                    <v-icon
+                      icon="mdi-coffee-maker-check"
+                      v-else
+                      class="ma-2"
+                      color="green-darken-1"
+                    >
+                    </v-icon>
+                  </td>
+
+                  <td>
+                    <v-btn
+                      class="ma-2"
+                      variant="text"
+                      icon="mdi-pencil-outline"
+                      color="green"
+                      @click="materialStore.fixMaterial(item)"
+                    ></v-btn>
+                    <v-btn
+                      class="ma-2"
+                      variant="text"
+                      icon="mdi-delete-circle"
+                      color="red"
+                      @click="deleteMaterial(item.mat_id!)"
+                    ></v-btn>
+                  </td>
+                </tr>
+              </tbody>
+            </v-table>
+          </v-card>
         </v-row>
-      </v-card>
+      </v-container>
     </v-row>
-  </v-container>
-
-  <!-- <v-container fluid>
-    <v-row>
-      <v-col cols="4">
-        <v-hover v-slot="{ isHovering, props }" close-delay="200">
-          <v-card
-            :elevation="isHovering ? 6 : 2"
-            :class="{ 'on-hover': isHovering }"
-            class="mx-auto"
-            v-bind="props"
-            width="250px"
-            height="90px"
-            color="green-lighten-5"
-          >
-            <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
-              <template v-slot:subtitle>
-                <v-icon
-                  icon="mdi-coffee-maker-check"
-                  size="30"
-                  color="green-darken-2"
-                  class="me-1 pb-1"
-                ></v-icon>
-              </template> </v-card-item
-          ></v-card>
-        </v-hover>
-      </v-col>
-
-      <v-col cols="4">
-        <v-hover v-slot="{ isHovering, props }" close-delay="200">
-          <v-card
-            :elevation="isHovering ? 6 : 2"
-            :class="{ 'on-hover': isHovering }"
-            class="mx-auto"
-            v-bind="props"
-            width="250px"
-            height="90px"
-            color="amber-lighten-5"
-          >
-            <v-card-item title="จำนวนสินค้าที่ใกล้หมด">
-              <template v-slot:subtitle>
-                <v-icon
-                  icon="mdi-alert"
-                  size="30"
-                  color="yellow-darken-2"
-                  class="me-1 pb-1"
-                ></v-icon>
-
-                999
-              </template>
-            </v-card-item></v-card
-          >
-        </v-hover></v-col
-      >
-
-      <v-col cols="4">
-        <v-hover v-slot="{ isHovering, props }" close-delay="200"
-          ><v-card
-            :elevation="isHovering ? 6 : 2"
-            :class="{ 'on-hover': isHovering }"
-            class="mx-auto"
-            v-bind="props"
-            width="250px"
-            height="90px"
-            color="red-lighten-5"
-          >
-            <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
-              <template v-slot:subtitle>
-                <v-icon
-                  icon="mdi-coffee-off"
-                  size="30"
-                  color="red-darken-4"
-                  class="me-1 pb-1"
-                ></v-icon>
-              </template> </v-card-item
-          ></v-card>
-        </v-hover>
-      </v-col>
-    </v-row>
-  </v-container> -->
-
-  <v-container>
-    <v-row>
-      <!-- <v-col cols="2" class="ma-2 pa-2 ml-16">
-          <div style="width: 250px">
-            <v-select
-              density="compact"
-              label="Status"
-              :items="['สินค้าทั้งหมด', 'สินค้าที่ใกล้หมด', 'สินค้าที่หมดแล้ว']"
-              variant="solo"
-            ></v-select>
-          </div>
-        </v-col> -->
-
-      <v-spacer></v-spacer>
-
-      <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
-        <div style="width: 500px">
-          <v-text-field
-            density="compact"
-            variant="solo"
-            label="Search"
-            append-inner-icon="mdi-magnify"
-            single-line
-            hide-details
-          ></v-text-field>
-        </div>
-        <v-btn
-          class="ma-5"
-          @click="materialStore.navDraw = true"
-          color="brown-darken-2"
-          ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
-        </v-btn>
-        <v-btn
-          width=""
-          color="brown-darken-2"
-          @click="checkMatStore.dialog = true"
-          ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
-        ></v-btn>
-      </v-col>
-    </v-row>
-  </v-container>
-
-  <!-- Show List Stock -->
-  <v-container>
-    <v-table fixed-header height="480px" class="rounded-lg">
-      <thead>
-        <tr>
-          <th>ID</th>
-          <th>Name</th>
-          <th>Quantity</th>
-          <th>Unit</th>
-          <th>Price Per Unit</th>
-          <th>Status</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody
-        v-for="(item, index) of materialStore.materials"
-        :key="item.mat_id"
-      >
-        <tr
-          :class="[
-            index % 2 === 0 ? 'bg-white' : index % 1 === 0 ? 'bg-white' : '',
-          ]"
-        >
-          <td>{{ item.mat_id }}</td>
-          <td>{{ item.mat_name }}</td>
-          <td>{{ item.mat_quantity }}</td>
-          <td>{{ item.mat_unit }}</td>
-          <td>{{ item.mat_price_per_unit }}</td>
-          <td>
-            <v-icon
-              icon="mdi-coffee-off"
-              v-if="item.mat_quantity === 0"
-              class="ma-2"
-              color="red-darken-2"
-            >
-            </v-icon>
-            <v-icon
-              icon=" mdi-alert"
-              v-else-if="item.mat_quantity <= item.mat_min_quantity"
-              class="ma-2"
-              color="orange-accent-3"
-            >
-            </v-icon>
-            <v-icon
-              icon="mdi-coffee-maker-check"
-              v-else
-              class="ma-2"
-              color="green-darken-1"
-            >
-            </v-icon>
-          </td>
-
-          <td>
-            <v-btn
-              class="ma-2"
-              variant="text"
-              icon="mdi-pencil-outline"
-              color="green"
-              @click="materialStore.fixMaterial(item)"
-            ></v-btn>
-            <v-btn
-              class="ma-2"
-              variant="text"
-              icon="mdi-delete-circle"
-              color="red"
-              @click="deleteMaterial(item.mat_id!)"
-            ></v-btn>
-          </td>
-        </tr>
-      </tbody>
-    </v-table>
-  </v-container>
+  </v-layout>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 
 <style scoped>
+.bg-color {
+  background-color: #eae3c8;
+  min-height: 93vh;
+}
 .green-bg {
   background-color: #d8f3dc;
 }
 
 .blue-bg {
   background-color: #cfe1f2;
+}
+
+.botton {
+  background-color: #f5b553;
+  color: rgb(0, 0, 0);
+}
+
+.botton:hover {
+  background-color: #ffffff;
+  color: black;
+}
+
+.bg-num {
+  background-color: #aed09e;
+}
+
+.bg-warn {
+  background-color: #f4eec0;
 }
 </style>

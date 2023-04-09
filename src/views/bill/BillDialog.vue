@@ -41,20 +41,54 @@ const billStore = useBillStore();
         </v-toolbar-items>
       </v-toolbar>
 
-      <!-- <v-container fluid>
-        <v-row>
-          <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
-            <v-btn class="ma-5" color="green" @click="billStore.navDraw = true"
-              ><v-icon icon="mdi-receipt-text-plus" size="35"></v-icon
-            ></v-btn>
-            <v-btn class="ma-5" color="green" @click="billStore.saveBill">
-              <v-icon icon="mdi-receipt-text-check" size="35"></v-icon>
-            </v-btn>
-          </v-col>
-        </v-row>
-      </v-container> -->
-
       <v-container>
+        <v-card
+          class="ma-5 text-center"
+          height="100px"
+          color="brown-darken-1"
+          rounded="lg"
+        >
+          <v-card-text>
+            <v-form>
+              <v-container>
+                <v-row>
+                  <v-col cols="12" md="4">
+                    <v-text-field
+                      variant="outlined"
+                      color="white"
+                      label="Shop Name*"
+                      v-model="billStore.billHeader.shop_name"
+                      required
+                    ></v-text-field>
+                  </v-col>
+
+                  <v-col cols="12" md="4">
+                    <v-text-field
+                      variant="outlined"
+                      color="brown-darken-3"
+                      label="Buy*"
+                      v-model="billStore.billHeader.buy"
+                      required
+                    ></v-text-field>
+                  </v-col>
+
+                  <v-col cols="12" md="4">
+                    <v-text-field
+                      variant="outlined"
+                      color="brown-darken-3"
+                      label="Employee Id*"
+                      v-model="billStore.billHeader.employeeId"
+                      required
+                    ></v-text-field>
+                  </v-col>
+                </v-row>
+              </v-container>
+            </v-form>
+          </v-card-text>
+        </v-card>
+
+        <v-spacer></v-spacer>
+
         <v-table fixed-header height="480px" class="rounded-lg">
           <thead>
             <tr>

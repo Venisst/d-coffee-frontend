@@ -8,7 +8,11 @@ import { useMessageStore } from "./message";
 import BillDialogVue from "@/views/bill/BillDialog.vue";
 
 export const useBillStore = defineStore("Bill", () => {
+  const loadingStore = useLoadingStore();
+  const messageStore = useMessageStore();
+  // const authStore = useAuthStore();
   const Bill = ref<Bill[]>([]);
+
   const BillDetail = ref<
     {
       materialId: number;
@@ -27,9 +31,7 @@ export const useBillStore = defineStore("Bill", () => {
     price: number;
     total: number;
   }>({ materialId: 0, name: "", amount: 0, price: 0, total: 0 });
-  const loadingStore = useLoadingStore();
-  const messageStore = useMessageStore();
-  // const authStore = useAuthStore();
+
   const temp = ref();
   const billHeader = ref<Bill>({
     shop_name: "",
@@ -66,15 +68,19 @@ export const useBillStore = defineStore("Bill", () => {
   // });
 
   async function getBills() {
+    // loadingStore.isLoading = true;
     try {
       const res = await billService.getBill();
       Bill.value = res.data;
-    } catch (error) {
-      console.log(error);
-      messageStore.showError("ไม่สามารถเข้า Store ได้");
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูลได้");
     }
   }
+
   async function addBill() {
+    // loadingStore.isLoading = true;
+
     const index = BillDetail.value.findIndex(
       (item) => item.materialId == editedBill.value.materialId
     );
@@ -93,9 +99,13 @@ export const useBillStore = defineStore("Bill", () => {
       total: 0,
     };
     temp.value = null;
+    navDraw.value = false;
+    loadingStore.isLoading = false;
   }
 
   async function saveBill() {
+    loadingStore.isLoading = true;
+
     try {
       const res = await billService.saveBill(billHeader.value);
     } catch (error) {
@@ -105,15 +115,22 @@ export const useBillStore = defineStore("Bill", () => {
 
   async function editBill() {}
 
+  function deleteBillDetail(id: number): void {
+    const index = BillDetail.value.findIndex((item) => item.materialId == id);
+    if (index !== -1) {
+      BillDetail.value.splice(index, 1);
+    }
+  }
+
   async function deleteBill(id: number) {
     // loadingStore.isLoading = true;
-    // try {
-    //   const res = await billService.deleteBill(id);
-    //   await getBills();
-    // } catch (e) {
-    //   console.log(e);
-    //   messageStore.showError("ไม่สามารถลบ Bill ได้");
-    // }
+    try {
+      const res = await billService.deleteBill(id);
+      await getBills();
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถลบ Bill ได้");
+    }
     // loadingStore.isLoading = false;
   }
 
@@ -130,5 +147,6 @@ export const useBillStore = defineStore("Bill", () => {
     BillDetail,
     temp,
     billHeader,
+    deleteBillDetail,
   };
 });
