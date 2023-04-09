@@ -37,14 +37,6 @@ const deleteUser = async (id: number) => {
                 <v-row>
                   <v-col cols="6"></v-col>
                   <v-col>
-<<<<<<< HEAD
-                    <v-text-field density="compact" variant="solo" label="Search" append-inner-icon="mdi-magnify"
-                      single-line hide-details style="width: 400px" @click="userStore.searchUser($event)"></v-text-field>
-                  </v-col>
-                  <v-col>
-                    <v-btn @click="userStore.dialog = true" class="botton" prepend-icon="mdi-account-multiple-plus">
-                    </v-btn>
-=======
                     <v-text-field
                       density="compact"
                       variant="solo"
@@ -53,26 +45,38 @@ const deleteUser = async (id: number) => {
                       single-line
                       hide-details
                       style="width: 400px"
-                      @keydown.enter="userStore.searchUser($event)"
+                      @click="userStore.searchUser($event)"
                     ></v-text-field>
->>>>>>> e1b279cf79f0d4a60c820c363a8639db58c9df36
+                  </v-col>
+                  <v-col>
+                    <v-btn
+                      @click="userStore.dialog = true"
+                      class="botton"
+                      prepend-icon="mdi-account-multiple-plus"
+                    >
+                    </v-btn>
                   </v-col>
                 </v-row>
-            </v-conteiner>
-          </div>
-        </v-card>
-      </v-row>
+              </v-conteiner>
+            </div>
+          </v-card>
+        </v-row>
 
-      <br />
-      <v-container>
-        <v-row>
-          <v-card color="#3C2317" width="100%" height="80vh" style="padding: 12px">
-            <v-table fixed-header height="77vh">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Name</th>
-                  <th>Role</th>
+        <br />
+        <v-container>
+          <v-row>
+            <v-card
+              color="#3C2317"
+              width="100%"
+              height="80vh"
+              style="padding: 12px"
+            >
+              <v-table fixed-header height="77vh">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Role</th>
                     <th>Email</th>
                     <!-- <th>Operations</th> -->
                   </tr>
