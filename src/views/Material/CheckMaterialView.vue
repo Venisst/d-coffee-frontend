@@ -4,6 +4,7 @@ import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 import ConfirmDialog from "../ConfirmDialog.vue";
 import CheckMatNav from "./CheckMatNav.vue";
 import { onMounted, ref } from "vue";
+import CheckMatDetailShow from "./CheckMatDetailShow.vue";
 const checkMatStore = useCheckMaterialStore();
 const confirmDlg = ref();
 onMounted(async () => {
@@ -22,6 +23,7 @@ const deleteCheckMaterial = async (mat_id: number) => {
 
 <template>
   <CheckMatNav />
+  <CheckMatDetailShow />
 
   <v-container>
     <v-table>
@@ -47,6 +49,13 @@ const deleteCheckMaterial = async (mat_id: number) => {
               icon="mdi-delete-circle"
               color="red-lighten-2"
               @click="deleteCheckMaterial(item.check_mat_id!)"
+            ></v-btn>
+
+            <!-- click add mat detail to show dailog  -->
+            <v-btn
+              class="ma-2"
+              variant="text"
+              icon="mdi-eye-off-outline"
             ></v-btn>
           </td>
         </tr>

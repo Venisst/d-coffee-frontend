@@ -23,6 +23,10 @@ const deleteMatDItem = async (mat_id: number) => {
     /*empty*/
   }
 };
+
+// const reloadNav = () => {
+//   location.reload();
+// };
 </script>
 
 <template>
@@ -47,7 +51,7 @@ const deleteMatDItem = async (mat_id: number) => {
               variant="flat"
               color="green"
               class="mx-0 pl-10 pr-10"
-              @click="checkMatStore.savecheckMaterial"
+              @click="checkMatStore.savecheckMaterial()"
             >
               Save
             </v-btn>

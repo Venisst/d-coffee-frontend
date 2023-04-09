@@ -12,8 +12,17 @@ import { useLoadingStore } from "./loading";
 export const useCheckMaterialStore = defineStore("checkMaterial", () => {
   const navDrawCheckMat = ref(false);
   const dialog = ref(false);
+  const dialogShowMatDetail = ref(false);
   const checkMat = ref<CheckMaterial[]>([]); // เก็บข้อมูล CheckMaterial ที่ดึงมาจาก API
-
+  const checkMatD = ref<
+    {
+      check_mat_id: number;
+      cmd_name: string;
+      mat_qty_last: number;
+      mat_qty_remain: number;
+      mat_qty_expire: number;
+    }[]
+  >([]);
   const temp = ref();
 
   const matD = ref<
@@ -48,6 +57,7 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
       matD.value = [];
     }
   });
+
   watch(temp, (newTemp) => {
     if (newTemp) {
       editCheckMaterial.value = {
@@ -135,6 +145,7 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
 
   const empId = parseInt(localStorage.getItem("empId")!);
   async function savecheckMaterial() {
+    loadingStore.isLoading = true;
     try {
       const res = await checkMaterialService.savecheckMaterial({
         empId: empId,
@@ -147,7 +158,9 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
       console.log(e);
     }
     dialog.value = false;
+    loadingStore.isLoading = true;
   }
+  loadingStore.isLoading = false;
 
   return {
     getCheckMaterials,
@@ -162,5 +175,7 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     checkMat,
     matD,
     temp,
+    dialogShowMatDetail,
+    checkMatD,
   };
 });
