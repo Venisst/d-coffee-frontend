@@ -26,7 +26,12 @@ const deleteUser = async (id: number) => {
 </script>
 
 <template>
-  <v-layout class="bg-color">
+  <v-img
+    src="https://cdn.discordapp.com/attachments/826114441959309312/1094657752304984125/Untitled89_20230409231858.png"
+    width="100%"
+    cover
+    :aspect-ratio="1"
+  >
     <v-row>
       <UserDialog></UserDialog>
       <v-container fluid>
@@ -60,10 +65,9 @@ const deleteUser = async (id: number) => {
             <v-card
               color="#3C2317"
               width="100%"
-              height="80vh"
-              style="padding: 12px"
+              class="v-card-round"
             >
-              <v-table fixed-header height="77vh">
+              <v-table fixed-header height="78.3vh">
                 <thead>
                   <tr>
                     <th>ID</th>
@@ -104,7 +108,7 @@ const deleteUser = async (id: number) => {
         </v-container>
       </v-container>
     </v-row>
-  </v-layout>
+  </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 
@@ -119,5 +123,9 @@ const deleteUser = async (id: number) => {
   font-weight: bolder;
   color: aliceblue;
   padding-left: 20%;
+}
+.v-card-round {
+  border: 1px solid;
+  border-radius: 20px;
 }
 </style>

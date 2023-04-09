@@ -14,7 +14,12 @@ const tab = ref(null);
 </script>
 
 <template>
-  <v-layout class="bg-color">
+  <v-img
+    src="https://cdn.discordapp.com/attachments/826114441959309312/1094657752304984125/Untitled89_20230409231858.png"
+    width="100%"
+    cover
+    :aspect-ratio="1"
+  >
     <v-row>
       <EmployeeDialog></EmployeeDialog>
       <v-container fluid>
@@ -145,7 +150,7 @@ const tab = ref(null);
         </v-col>
       </v-row>
     </v-row>
-  </v-layout>
+  </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 

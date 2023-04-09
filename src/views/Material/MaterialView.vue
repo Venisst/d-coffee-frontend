@@ -30,7 +30,12 @@ const deleteMaterial = async (id: number) => {
 </script>
 
 <template>
-  <v-layout class="bg-color">
+  <v-img
+    src="https://cdn.discordapp.com/attachments/826114441959309312/1094657752304984125/Untitled89_20230409231858.png"
+    width="100%"
+    cover
+    :aspect-ratio="1"
+  >
     <v-row>
       <CheckMaterialDialog />
       <MaterialNav />
@@ -40,9 +45,9 @@ const deleteMaterial = async (id: number) => {
         <v-row class="justify-center align-center">
           <v-card
             class="rounded"
-            color="brown-darken-2"
+            color="#3C2317"
             width="100%"
-            height="25.5vh"
+            height="24.5vh"
           >
             <v-row class="mt-6">
               <v-col cols="4">
@@ -151,12 +156,11 @@ const deleteMaterial = async (id: number) => {
       <v-container>
         <v-row>
           <v-card
-            color="brown-darken-2"
+            color="#3C2317"
             width="100%"
-            height="64.5vh"
-            style="padding: 12px"
+            class="v-card-round"
           >
-            <v-table fixed-header height="540px" class="rounded-lg">
+            <v-table fixed-header height="65vh" class="rounded-lg">
               <thead>
                 <tr>
                   <th>ID</th>
@@ -233,11 +237,15 @@ const deleteMaterial = async (id: number) => {
         </v-row>
       </v-container>
     </v-row>
-  </v-layout>
+  </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 
 <style scoped>
+.v-card-round {
+  border: 1px solid;
+  border-radius: 20px;
+}
 .bg-color {
   background-color: #eae3c8;
   min-height: 93vh;
