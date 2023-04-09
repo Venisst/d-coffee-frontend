@@ -6,6 +6,8 @@ import type CheckMaterialDetail from "@/types/CheckMaterialDetail";
 import checkMaterialService from "@/services/checkMaterial";
 import type CheckMaterial from "@/types/CheckMaterial";
 import employee from "@/services/employee";
+import { useMessageStore } from "./message";
+import { useLoadingStore } from "./loading";
 
 export const useCheckMaterialStore = defineStore("checkMaterial", () => {
   const navDrawCheckMat = ref(false);
@@ -52,6 +54,9 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     }
   });
 
+  const messageStore = useMessageStore();
+  const loadingStore = useLoadingStore();
+
   // ดึงข้อมูล CheckMaterial จาก API
   async function getCheckMaterials() {
     try {
@@ -81,7 +86,7 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
   };
 
   function deleteCheckMatDetail(mat_id: number): void {
-    const index = matD.value.findIndex((item) => item.matId === mat_id);
+    const index = matD.value.findIndex((item) => item.matId == mat_id);
     if (index !== -1) {
       matD.value.splice(index, 1);
     }
@@ -111,11 +116,11 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     };
   }
 
-  const id = parseInt(localStorage.getItem("id")!);
+  const empId = parseInt(localStorage.getItem("empId")!);
   async function savecheckMaterial() {
     try {
       const res = await checkMaterialService.savecheckMaterial({
-        empId: id,
+        empId: empId,
         checkMatDetails: matD.value,
         check_mat_date: "",
         check_mat_time: "",
