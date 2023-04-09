@@ -114,7 +114,7 @@ onMounted(async () => {
 
 <style>
 .card-color {
-  background-color: #795447;
+  background-color: #7f6157;
   /* #795548 */
 }
 .bg-color1 {
@@ -136,4 +136,12 @@ onMounted(async () => {
   width: 100%; /* กำหนดขนาดกว้างเท่ากับความกว้างของพื้นที่ */
   object-fit: cover; /* กำหนดให้ภาพขยายเต็มกรอบและตัดทิ้งส่วนที่เกิน */
 }
+<<<<<<< HEAD
+=======
+
+.tab {
+  border-radius: 15px; /* เท่ากับ 5 หน่วยของ rounded-5 */
+  background-color: #704d2b; /* สีพื้นหลัง */
+}
+>>>>>>> dc31ced341259993fbfbdc74bc421c874ed8588f
 </style>

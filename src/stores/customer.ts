@@ -89,7 +89,7 @@ export const useCustomerStore = defineStore("Customer", () => {
       return find;
     }
     discount.value = 0;
-    return { name: "ไม่พบข้อมูล", tel };
+    return { name: "Non member", tel };
   };
 
   async function searchCus(event: Event) {

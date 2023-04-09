@@ -47,14 +47,20 @@ const deleteProduct = async (id: number) => {
 </script>
 
 <template>
-  <v-layout class="bg-color">
+  <v-img
+    src="https://cdn.discordapp.com/attachments/826114441959309312/1094657752304984125/Untitled89_20230409231858.png"
+    width="100%"
+    cover
+    :aspect-ratio="1"
+  >
     <v-row>
       <ProductDialog></ProductDialog>
       <v-container fluid>
         <v-row class="justify-center align-center">
-          <v-card color="brown-darken-2" width="100%" height="89px">
+          <v-card color="#3C2317" width="100%" height="89px">
             <v-container>
-              <v-row class="ma-1">
+              <v-row class="mt-1">
+                <v-col><div class="font-color">Product</div></v-col>
                 <v-col>
                   <div style="width: 250px">
                     <v-select
@@ -101,13 +107,8 @@ const deleteProduct = async (id: number) => {
         <br />
         <v-container>
           <v-row>
-            <v-card
-              color="brown-darken-2"
-              width="100%"
-              height="80vh"
-              style="padding: 12px"
-            >
-              <v-table fixed-header height="77vh">
+            <v-card color="#3C2317" width="100%" class="v-card-round">
+              <v-table fixed-header height="78.3vh">
                 <thead>
                   <tr>
                     <th>ID</th>
@@ -154,7 +155,7 @@ const deleteProduct = async (id: number) => {
         </v-container>
       </v-container>
     </v-row>
-  </v-layout>
+  </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 
@@ -172,5 +173,16 @@ const deleteProduct = async (id: number) => {
 .bg-color {
   background-color: #eae3c8;
   min-height: 93vh;
+}
+
+.font-color {
+  font-size: 30px;
+  font-weight: bolder;
+  color: aliceblue;
+}
+
+.v-card-round {
+  border: 1px solid;
+  border-radius: 20px;
 }
 </style>

@@ -23,7 +23,12 @@ const deleteStore = async (id: number) => {
 };
 </script>
 <template>
-  <v-layout class="bg-color">
+  <v-img
+    src="https://cdn.discordapp.com/attachments/826114441959309312/1094657752304984125/Untitled89_20230409231858.png"
+    width="100%"
+    cover
+    :aspect-ratio="1"
+  >
     <v-row>
       <StoreDialog></StoreDialog>
       <!-- 1 -->
@@ -33,7 +38,7 @@ const deleteStore = async (id: number) => {
             <div class="ma-6">
               <v-conteiner>
                 <v-row>
-                  <v-col cols="6"></v-col>
+                  <v-col cols="6"><div class="font-color">Store</div></v-col>
                   <v-col>
                     <v-text-field
                       density="compact"
@@ -64,13 +69,8 @@ const deleteStore = async (id: number) => {
         <br />
         <v-container>
           <v-row>
-            <v-card
-              color="#3C2317"
-              width="100%"
-              height="80vh"
-              style="padding: 12px"
-            >
-              <v-table fixed-header height="77vh">
+            <v-card color="#3C2317" width="100%" class="v-card-round">
+              <v-table fixed-header height="78.3vh">
                 <thead>
                   <tr>
                     <th>ID</th>
@@ -113,11 +113,15 @@ const deleteStore = async (id: number) => {
       </v-container>
       <!-- 1 -->
     </v-row>
-  </v-layout>
+  </v-img>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 
 <style scoped>
+.v-card-round {
+  border: 1px solid;
+  border-radius: 20px;
+}
 .bg-color {
   background-color: #eae3c8;
   min-height: 93vh;
@@ -130,5 +134,12 @@ const deleteStore = async (id: number) => {
 .botton:hover {
   background-color: #ffffff;
   color: black;
+}
+
+.font-color {
+  font-size: 30px;
+  font-weight: bolder;
+  color: aliceblue;
+  padding-left: 20%;
 }
 </style>

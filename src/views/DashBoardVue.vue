@@ -50,4 +50,13 @@ import Graph from "@/components/Chartgraph/Graph.vue";
   </v-container>
 </template>
 
-<style scoped></style>
+<style scoped>
+/* .bg {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 1) 0%,
+    rgba(214, 180, 111, 1) 50%,
+    rgba(112, 59, 59, 1) 100%
+  );
+} */
+</style>
