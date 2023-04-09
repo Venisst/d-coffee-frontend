@@ -3,7 +3,6 @@ import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 import { useMaterialStore } from "@/stores/material.js";
 import { onMounted } from "vue";
 import { ref } from "vue";
-import CheckMatNav from "./CheckMatNav.vue";
 import ConfirmDialog from "../ConfirmDialog.vue";
 const materialStore = useMaterialStore();
 const checkMatStore = useCheckMaterialStore();
@@ -21,15 +20,16 @@ onMounted(async () => {
 </script>
 
 <template>
-  <v-row justify="center">
-    <v-dialog
-      v-model="checkMatStore.dialogShowMatDetail"
-      fullscreen
-      :scrim="false"
-      transition="dialog-bottom-transition"
-    >
-      <v-card width="50%">
-        <!-- <v-toolbar dark color="brown-darken-2">
+  <v-container>
+    <v-row justify="center">
+      <v-dialog
+        width="500"
+        v-model="checkMatStore.dialogShowMatDetail"
+        :scrim="false"
+        transition="dialog-bottom-transition"
+      >
+        <v-card>
+          <!-- <v-toolbar dark color="brown-darken-2">
           <v-btn icon dark @click="checkMatStore.dialog = false">
             <v-icon>mdi-close</v-icon>
           </v-btn>
@@ -57,8 +57,7 @@ onMounted(async () => {
           </v-toolbar-items>
         </v-toolbar> -->
 
-        <v-container>
-          <v-table width="50%">
+          <v-table>
             <thead>
               <tr>
                 <th>ID</th>
@@ -66,7 +65,6 @@ onMounted(async () => {
                 <th>Quantity Last</th>
                 <th>Quantity Remain</th>
                 <th>Quantity Expire</th>
-                <th>Operations</th>
               </tr>
             </thead>
             <tbody>
@@ -79,10 +77,12 @@ onMounted(async () => {
               </tr>
             </tbody>
           </v-table>
-        </v-container>
-      </v-card>
-      <CheckMatNav />
-    </v-dialog>
-  </v-row>
+          <v-btn @click="checkMatStore.dialogShowMatDetail = false"
+            >Close</v-btn
+          >
+        </v-card>
+      </v-dialog>
+    </v-row>
+  </v-container>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>

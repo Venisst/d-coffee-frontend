@@ -89,12 +89,12 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
   >([]);
 
   async function getcheckMaterialById(cmd_id: number) {
-    navDrawCheckMat.value = false;
     loadingStore.isLoading = true;
     try {
       const res = await checkMaterialService.getcheckMaterialById(cmd_id);
       checkM.value = res.data;
       checkMatD.value = res.data.check_material_detail;
+
       dialogShowMatDetail.value = true;
     } catch (e) {
       console.log(e);

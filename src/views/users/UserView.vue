@@ -45,6 +45,24 @@ const deleteUser = async (id: number) => {
                       single-line
                       hide-details
                       style="width: 400px"
+                      @click="userStore.searchUser($event)"
+                    ></v-text-field>
+                  </v-col>
+                  <v-col>
+                    <v-btn
+                      @click="userStore.dialog = true"
+                      class="botton"
+                      prepend-icon="mdi-account-multiple-plus"
+                    >
+                    </v-btn>
+                    <v-text-field
+                      density="compact"
+                      variant="solo"
+                      label="Search"
+                      append-inner-icon="mdi-magnify"
+                      single-line
+                      hide-details
+                      style="width: 400px"
                       @keydown.enter="userStore.searchUser($event)"
                     ></v-text-field>
                   </v-col>
@@ -81,21 +99,21 @@ const deleteUser = async (id: number) => {
                     <td>{{ item.email }}</td>
 
                     <!-- <td>
-              <v-btn
-                class="ma-2"
-                variant="text"
-                icon="mdi-pencil-outline"
-                color="green"
-                @click="userStore.editUser(item)"
-              ></v-btn>
-              <v-btn
-                class="ma-2"
-                variant="text"
-                icon="mdi-delete-circle"
-                color="red"
-                @click="deleteUser(item.id!)"
-              ></v-btn>
-            </td> -->
+                            <v-btn
+                              class="ma-2"
+                              variant="text"
+                              icon="mdi-pencil-outline"
+                              color="green"
+                              @click="userStore.editUser(item)"
+                            ></v-btn>
+                            <v-btn
+                              class="ma-2"
+                              variant="text"
+                              icon="mdi-delete-circle"
+                              color="red"
+                              @click="deleteUser(item.id!)"
+                            ></v-btn>
+                          </td> -->
                   </tr>
                 </tbody>
               </v-table>

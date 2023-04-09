@@ -2,9 +2,9 @@
 <script lang="ts" setup>
 import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 import ConfirmDialog from "../ConfirmDialog.vue";
-import CheckMatNav from "./CheckMatNav.vue";
 import { onMounted, ref } from "vue";
 import CheckMatDetailShow from "./CheckMatDetailShow.vue";
+import CheckMaterialDialog from "./CheckMaterialDialog.vue";
 const checkMatStore = useCheckMaterialStore();
 const confirmDlg = ref();
 onMounted(async () => {
@@ -23,7 +23,7 @@ const deleteCheckMaterial = async (mat_id: number) => {
 
 <template>
   <v-layout class="bg-color">
-    <v-row class="mt-6">
+    <v-row>
       <v-container>
         <CheckMatNav />
         <CheckMatDetailShow />
