@@ -20,4 +20,16 @@ function updateOrder(id: number, Order: Order) {
 function deleteOrder(item: OrderItem) {
   return http.delete(`/orders/${item}`);
 }
-export default { getOrder, saveOrder, updateOrder, deleteOrder, getOrderID };
+
+function getHisByName(id: number) {
+  return http.get(`/orders/order/${id}`);
+}
+
+export default {
+  getOrder,
+  saveOrder,
+  updateOrder,
+  deleteOrder,
+  getHisByName,
+  getOrderID,
+};

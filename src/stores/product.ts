@@ -7,6 +7,7 @@ import { useMessageStore } from "./message";
 import category from "@/services/category";
 
 export const useProductStore = defineStore("Product", () => {
+  const dialogAdd = ref(false);
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
   const dialog = ref(false);
@@ -130,6 +131,11 @@ export const useProductStore = defineStore("Product", () => {
     loadingStore.isLoading = false;
   }
 
+  function editAddProduct(product: Product) {
+    editedProduct.value = JSON.parse(JSON.stringify(product)); //แปลงให้เป็น string และแปลงให้กลับมาเป็น Objectอีกครั้ง
+    dialogAdd.value = true;
+  }
+
   return {
     products,
     getProducts,
@@ -141,5 +147,7 @@ export const useProductStore = defineStore("Product", () => {
     category,
     getProductsByCategory,
     searchProduct,
+    editAddProduct,
+    dialogAdd,
   };
 });

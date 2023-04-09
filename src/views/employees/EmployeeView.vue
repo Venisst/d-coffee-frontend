@@ -10,8 +10,6 @@ onMounted(async () => {
   await employeeStore.getEmployee();
 });
 
-const show = ref(false);
-
 const tab = ref(null);
 </script>
 
@@ -21,7 +19,7 @@ const tab = ref(null);
       <EmployeeDialog></EmployeeDialog>
       <v-container fluid>
         <v-row class="justify-center align-center">
-          <v-card color="#F5B553" width="100%" height="80px">
+          <v-card color="#3C2317" width="100%" height="80px">
             <div class="ma-6">
               <v-conteiner>
                 <v-row>
@@ -35,7 +33,7 @@ const tab = ref(null);
                       single-line
                       hide-details
                       style="width: 400px"
-                      @click="employeeStore.searchEMP($event)"
+                      @keydown.enter="employeeStore.searchEMP($event)"
                     ></v-text-field>
                   </v-col>
                   <v-col>
@@ -54,7 +52,6 @@ const tab = ref(null);
       </v-container>
 
       <!-- งาน -->
-
       <v-row>
         <v-col>
           <v-window v-model="tab">
@@ -147,13 +144,16 @@ const tab = ref(null);
           </v-window>
         </v-col>
       </v-row>
-
-      <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
     </v-row>
   </v-layout>
+  <ConfirmDialog ref="confirmDlg"></ConfirmDialog>
 </template>
 
 <style scoped>
+.bg-color {
+  background-color: #eae3c8;
+  min-height: 93vh;
+}
 .card-img-container {
   padding: 7px;
   height: 200px; /* กำหนดขนาดสูงเท่ากัน */
@@ -170,17 +170,12 @@ const tab = ref(null);
 }
 
 .botton {
-  background-color: #854836;
-  color: aliceblue;
+  background-color: #f5b553;
+  color: rgb(0, 0, 0);
 }
 
 .botton:hover {
   background-color: #ffffff;
   color: black;
-}
-
-.bg-color {
-  background-color: #ffffff;
-  min-height: 93vh;
 }
 </style>

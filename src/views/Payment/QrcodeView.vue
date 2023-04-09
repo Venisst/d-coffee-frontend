@@ -12,8 +12,7 @@ const dialog = ref(false);
           v-bind="props"
           pill
           outlined
-          class="btn-payment"
-          color="brown-darken-1"
+          class="btn-payment botton-cash"
           style="height: 45px; width: 110px"
         >
           <div class="btn-top">
@@ -43,5 +42,15 @@ const dialog = ref(false);
 .btn-top {
   position: absolute;
   top: 0;
+}
+
+.botton-cash {
+  background-color: #854836;
+  color: rgb(255, 255, 255);
+}
+
+.botton-cash:hover {
+  background-color: #f5b553;
+  color: black;
 }
 </style>

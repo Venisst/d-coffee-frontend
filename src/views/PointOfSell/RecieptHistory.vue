@@ -14,24 +14,6 @@ onMounted(async () => {
 
 <template>
   <InvoiceDialog></InvoiceDialog>
-  <!-- <v-switch label="Switch" @click="reportStore.getEmployee_info"></v-switch>
-  <v-switch label="Switch" @click="employeeStore.getEmployee"></v-switch> -->
-  <v-container>
-    <v-row>
-      <v-col cols="7"></v-col>
-      <v-col class="ml-15">
-        <v-text-field
-          density="compact"
-          variant="solo"
-          label="Search"
-          append-inner-icon="mdi-magnify"
-          single-line
-          hide-details
-          style="width: 300px"
-        ></v-text-field>
-      </v-col>
-    </v-row>
-  </v-container>
 
   <v-container>
     <v-table fixed-header height="670px" class="rounded-lg">
@@ -65,5 +47,3 @@ onMounted(async () => {
     </v-table>
   </v-container>
 </template>
-
-<script scoped></script>
