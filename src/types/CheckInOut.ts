@@ -1,3 +1,5 @@
+import type Employee from "./Employee";
+
 export default interface CheckInOut {
   id?: number;
 
@@ -10,4 +12,6 @@ export default interface CheckInOut {
   time_out?: string;
 
   total_hour?: number;
+
+  employee?: Employee;
 }

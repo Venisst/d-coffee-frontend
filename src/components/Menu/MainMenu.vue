@@ -97,6 +97,13 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
+        prepend-icon="mdi-clock-time-five"
+        title="CheckIn-CheckOut-History"
+        value="ciohistory"
+        to="/ciohistory"
+      ></v-list-item>
+
+      <v-list-item
         prepend-icon="mdi-account-group"
         title="Salary"
         value="salary"
