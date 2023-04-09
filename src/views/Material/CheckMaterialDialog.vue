@@ -87,7 +87,7 @@ const deleteMatDItem = async (mat_id: number) => {
                     variant="text"
                     icon="mdi-delete"
                     color="error"
-                    @click="deleteMatDItem(item.matId!)"
+                    @click="deleteMatDItem(item.matId)"
                   ></v-btn>
                 </td>
               </tr>
