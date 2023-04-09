@@ -41,19 +41,6 @@ const billStore = useBillStore();
         </v-toolbar-items>
       </v-toolbar>
 
-      <!-- <v-container fluid>
-        <v-row>
-          <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
-            <v-btn class="ma-5" color="green" @click="billStore.navDraw = true"
-              ><v-icon icon="mdi-receipt-text-plus" size="35"></v-icon
-            ></v-btn>
-            <v-btn class="ma-5" color="green" @click="billStore.saveBill">
-              <v-icon icon="mdi-receipt-text-check" size="35"></v-icon>
-            </v-btn>
-          </v-col>
-        </v-row>
-      </v-container> -->
-
       <v-container>
         <v-card
           class="ma-5 text-center"
@@ -62,30 +49,6 @@ const billStore = useBillStore();
           rounded="lg"
         >
           <v-card-text>
-            <!-- <v-form ref="form">
-              <v-row>
-                <v-col cols="12">
-                  <v-text-field
-                    variant="outlined"
-                    color="brown-darken-3"
-                    label="Shop Name*"
-                    v-model="billStore.billHeader.shop_name"
-                  ></v-text-field>
-                  <v-text-field
-                    variant="outlined"
-                    color="brown-darken-3"
-                    label="Buy*"
-                    v-model="billStore.billHeader.buy"
-                  ></v-text-field>
-                  <v-text-field
-                    variant="outlined"
-                    color="brown-darken-3"
-                    label="Employee Id*"
-                    v-model="billStore.billHeader.employeeId"
-                  ></v-text-field>
-                </v-col>
-              </v-row>
-            </v-form> -->
             <v-form>
               <v-container>
                 <v-row>

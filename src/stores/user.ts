@@ -78,8 +78,7 @@ export const useUserStore = defineStore("User", () => {
       if (key) {
         const res = await userService.getUserByName(key);
         data = res.data;
-      } 
-      else{
+      } else {
         const res = await userService.getUsers();
         data = res.data;
       }
