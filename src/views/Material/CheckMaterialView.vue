@@ -41,10 +41,9 @@ const deleteCheckMaterial = async (mat_id: number) => {
                 <thead>
                   <tr>
                     <th>ID</th>
-                    <th>Name</th>
-                    <th>Address</th>
-                    <th>Tel.</th>
-
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Employee.</th>
                     <th>Operations</th>
                   </tr>
                 </thead>

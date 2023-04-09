@@ -30,7 +30,7 @@ const deleteMaterial = async (id: number) => {
 </script>
 
 <template>
-  <v-layout class="bg-color">
+  <v-layout class="bg">
     <v-row>
       <CheckMaterialDialog />
       <MaterialNav />
@@ -42,7 +42,7 @@ const deleteMaterial = async (id: number) => {
             class="rounded"
             color="brown-darken-2"
             width="100%"
-            height="25.5vh"
+            height="25vh"
           >
             <v-row class="mt-6">
               <v-col cols="4">
@@ -52,8 +52,9 @@ const deleteMaterial = async (id: number) => {
                     :class="{ 'on-hover': isHovering }"
                     class="mx-auto bg-num"
                     v-bind="props"
-                    width="250px"
-                    height="85px"
+                    width="300px"
+                    height="100px"
+                    style="border: 3px solid #66bb6a; background-color: #fff"
                   >
                     <v-card-item title="จำนวนสินค้าที่พร้อมขาย">
                       <template v-slot:subtitle>
@@ -75,8 +76,9 @@ const deleteMaterial = async (id: number) => {
                     :class="{ 'on-hover': isHovering }"
                     class="mx-auto bg-warn"
                     v-bind="props"
-                    width="250px"
-                    height="85px"
+                    width="300px"
+                    height="100px"
+                    style="border: 3px solid #ffe082; background-color: #fff"
                   >
                     <v-card-item title="จำนวนสินค้าที่ใกล้หมด">
                       <template v-slot:subtitle>
@@ -86,13 +88,9 @@ const deleteMaterial = async (id: number) => {
                           color="yellow-darken-4"
                           class="me-1 pb-1"
                         ></v-icon>
-
-                        999
-                      </template>
-                    </v-card-item></v-card
-                  >
-                </v-hover></v-col
-              >
+                      </template> </v-card-item
+                  ></v-card> </v-hover
+              ></v-col>
 
               <v-col cols="4">
                 <v-hover v-slot="{ isHovering, props }" close-delay="200"
@@ -101,9 +99,9 @@ const deleteMaterial = async (id: number) => {
                     :class="{ 'on-hover': isHovering }"
                     class="mx-auto"
                     v-bind="props"
-                    width="250px"
-                    height="85px"
-                    color="red-lighten-5"
+                    width="300px"
+                    height="100px"
+                    style="border: 3px solid #ef5350; background-color: #fff"
                   >
                     <v-card-item title="จำนวนสินค้าที่หมดแล้ว">
                       <template v-slot:subtitle>
@@ -150,12 +148,7 @@ const deleteMaterial = async (id: number) => {
       <!-- Show List Stock -->
       <v-container>
         <v-row>
-          <v-card
-            color="brown-darken-2"
-            width="100%"
-            height="64.5vh"
-            style="padding: 12px"
-          >
+          <v-card width="100%" height="64.5vh" style="padding: 12px">
             <v-table fixed-header height="540px" class="rounded-lg">
               <thead>
                 <tr>
