@@ -44,10 +44,15 @@ function deleteEmployee(id: number) {
   return http.delete(`/employee/${id}`);
 }
 
+function getEmployeeByName(name: string) {
+  return http.get(`/employee/employee/${name}`);
+}
+
 export default {
   getEmployee,
   saveEmployee,
   updateEmployee,
   deleteEmployee,
   getEmployee_info,
+  getEmployeeByName,
 };

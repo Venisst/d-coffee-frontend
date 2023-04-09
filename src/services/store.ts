@@ -16,4 +16,14 @@ function deleteStore(id: number) {
   return http.delete(`/stores/${id}`);
 }
 
-export default { getStores, saveStore, deleteStore, updateStore };
+function getStoreByName(name: string) {
+  return http.get(`/users/user/${name}`);
+}
+
+export default {
+  getStores,
+  saveStore,
+  deleteStore,
+  updateStore,
+  getStoreByName,
+};

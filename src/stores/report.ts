@@ -46,8 +46,7 @@ export const useReportStore = defineStore("Employee", () => {
     loadingStore.isLoading = false;
   }
 
-
   return {
-    getEmployee_info
+    getEmployee_info,
   };
 });

@@ -24,4 +24,14 @@ function deleteCustomer(id: number) {
 //   return http.get(`/customer/`)
 // }
 
-export default { getCustomers, saveCustomer, updateCustomer, deleteCustomer };
+function getUserByName(name: string) {
+  return http.get(`/customers/customer/${name}`);
+}
+
+export default {
+  getCustomers,
+  saveCustomer,
+  updateCustomer,
+  deleteCustomer,
+  getUserByName,
+};

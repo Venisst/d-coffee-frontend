@@ -5,9 +5,9 @@ export default interface Bill {
   id?: number;
   shop_name?: string;
 
-  // date?: String;
+  date?: String;
 
-  // time?: String;
+  time?: String;
 
   total?: number;
 

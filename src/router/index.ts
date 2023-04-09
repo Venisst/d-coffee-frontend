@@ -11,7 +11,7 @@ const router = createRouter({
       name: "Dashbord",
       components: {
         default: () => import("@/views/DashBoardVue.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -24,7 +24,7 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/PointOfSell/PointOfSellView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -47,7 +47,7 @@ const router = createRouter({
       name: "product",
       components: {
         default: () => import("../views/products/ProductView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -60,7 +60,7 @@ const router = createRouter({
       name: "material",
       components: {
         default: () => import("../views/Material/MaterialView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -72,7 +72,7 @@ const router = createRouter({
       name: "Check Material",
       components: {
         default: () => import("../views/Material/CheckMaterialView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -84,7 +84,7 @@ const router = createRouter({
       name: "Bill",
       components: {
         default: () => import("../views/bill/BillView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -97,7 +97,7 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/employees/EmployeeView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -111,7 +111,7 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/users/UserView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -125,7 +125,7 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/customers/CustomerView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -139,7 +139,7 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/stores/StoreView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -152,7 +152,7 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/check_in_outs/CioView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -165,7 +165,7 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/Salary/SalaryView.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
@@ -178,7 +178,7 @@ const router = createRouter({
 
       components: {
         default: () => import("../views/PointOfSell/RecieptHistory.vue"),
-        menu: () => import("@/components/menus/MainMenu.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
         header: () => import("@/components/headers/MainHeader.vue"),
       },
       meta: {
