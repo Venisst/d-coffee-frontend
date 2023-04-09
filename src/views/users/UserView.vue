@@ -45,7 +45,6 @@ const deleteUser = async (id: number) => {
                       single-line
                       hide-details
                       style="width: 400px"
-<<<<<<< HEAD
                       @click="userStore.searchUser($event)"
                     ></v-text-field>
                   </v-col>
@@ -56,10 +55,6 @@ const deleteUser = async (id: number) => {
                       prepend-icon="mdi-account-multiple-plus"
                     >
                     </v-btn>
-=======
-                      @keydown.enter="userStore.searchUser($event)"
-                    ></v-text-field>
->>>>>>> 66f56593c7c29caf0955346112be21be1cb2c9e8
                   </v-col>
                 </v-row>
               </v-conteiner>
