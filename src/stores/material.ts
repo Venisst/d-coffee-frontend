@@ -37,7 +37,7 @@ export const useMaterialStore = defineStore("Material", () => {
     loadingStore.isLoading = true;
     try {
       const res = await materialService.getMaterials();
-      materials.value = res.data;
+      materials.value = res.data[0];
       console.log(materials);
     } catch (e) {
       console.log(e);

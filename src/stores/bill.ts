@@ -5,12 +5,13 @@ import type BillDetail from "@/types/BillDetail";
 import billService from "@/services/bill";
 import { useLoadingStore } from "./loading";
 import { useMessageStore } from "./message";
-import BillDialogVue from "@/views/bill/BillDialog.vue";
+import checkMaterial from "@/services/checkMaterial";
+import { useCheckMaterialStore } from "./checkMaterislDetail";
 
 export const useBillStore = defineStore("Bill", () => {
   const loadingStore = useLoadingStore();
   const messageStore = useMessageStore();
-  // const authStore = useAuthStore();
+  const checkMatStore = useCheckMaterialStore();
   const Bill = ref<Bill[]>([]);
 
   const BillDetail = ref<
@@ -24,6 +25,7 @@ export const useBillStore = defineStore("Bill", () => {
   >([]);
   const navDraw = ref(false);
   const dialog = ref(false);
+  const dialogMats = ref(false);
   const editedBill = ref<{
     materialId: number;
     name: string;
@@ -79,8 +81,8 @@ export const useBillStore = defineStore("Bill", () => {
   }
 
   async function addBill() {
+    checkMatStore.navDrawCheckMat = false;
     // loadingStore.isLoading = true;
-
     const index = BillDetail.value.findIndex(
       (item) => item.materialId == editedBill.value.materialId
     );
@@ -148,5 +150,6 @@ export const useBillStore = defineStore("Bill", () => {
     temp,
     billHeader,
     deleteBillDetail,
+    dialogMats,
   };
 });

@@ -1,17 +1,17 @@
 <script lang="ts" setup>
-import { useOrderStore } from "@/stores/order";
 import { useProductStore } from "@/stores/product";
 import { useCategoryStore } from "@/stores/category";
-import { useUserStore } from "@/stores/user";
+import InvoiceDialog from "@/views/DialogInvoice/InvoiceDialog.vue";
 import { onMounted } from "vue";
 import { ref } from "vue";
 import ListOrder from "./ListOrder.vue";
+import MenuOption from "../MenuOption.vue";
 
 const tab = ref(null);
 
 const productStore = useProductStore();
 const categoryStore = useCategoryStore();
-const OrderStore = useOrderStore();
+
 //const UserStore = useUserStore();
 onMounted(async () => {
   await categoryStore.getCategories();
@@ -22,6 +22,7 @@ onMounted(async () => {
 
 <template>
   <!-- tab -->
+  <MenuOption />
   <v-img class="bg-color1">
     <v-container>
       <v-row>
@@ -44,8 +45,8 @@ onMounted(async () => {
       </v-row>
 
       <v-row>
-        <v-col>
-          <v-card
+        <v-col class="d-flex justify-center">
+          <v-card width="100%" class="tab"
             ><v-tabs
               v-model="productStore.category"
               bg-color="brown-darken-2"
@@ -55,7 +56,7 @@ onMounted(async () => {
                 v-for="item of categoryStore.categories"
                 :value="item.id"
                 :key="item.id"
-                ><h3>{{ item.name }}</h3></v-tab
+                ><h4>{{ item.name }}</h4></v-tab
               >
             </v-tabs></v-card
           >
@@ -81,7 +82,7 @@ onMounted(async () => {
                         class="rounded-xl card-color font"
                         max-width="344"
                         v-bind="props"
-                        @Click="OrderStore.addNewOrderItem(item)"
+                        @Click="productStore.editAddProduct(item)"
                       >
                         <v-card-item>
                           <div>
@@ -105,6 +106,7 @@ onMounted(async () => {
           </v-window>
         </v-col>
       </v-row>
+      <InvoiceDialog></InvoiceDialog>
     </v-container>
   </v-img>
   <ListOrder />
@@ -133,5 +135,10 @@ onMounted(async () => {
   height: 100%; /* กำหนดขนาดสูงเท่ากับความสูงของพื้นที่ */
   width: 100%; /* กำหนดขนาดกว้างเท่ากับความกว้างของพื้นที่ */
   object-fit: cover; /* กำหนดให้ภาพขยายเต็มกรอบและตัดทิ้งส่วนที่เกิน */
+}
+
+.tab {
+  border-radius: 15px; /* เท่ากับ 5 หน่วยของ rounded-5 */
+  background-color: #654321; /* สีพื้นหลัง */
 }
 </style>

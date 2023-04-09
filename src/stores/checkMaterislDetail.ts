@@ -12,10 +12,9 @@ import { useLoadingStore } from "./loading";
 export const useCheckMaterialStore = defineStore("checkMaterial", () => {
   const navDrawCheckMat = ref(false);
   const dialog = ref(false);
+  const dialogShowMatDetail = ref(false);
   const checkMat = ref<CheckMaterial[]>([]); // เก็บข้อมูล CheckMaterial ที่ดึงมาจาก API
-
   const temp = ref();
-
   const matD = ref<
     //เก็บรายการ CheckMaterialDetail ที่ถูกเพิ่มเข้าไปในรายการตรวจสอบ
     {
@@ -48,6 +47,7 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
       matD.value = [];
     }
   });
+
   watch(temp, (newTemp) => {
     if (newTemp) {
       editCheckMaterial.value = {
@@ -74,6 +74,32 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
       messageStore.showError("ไม่สามารถดึงข้อมูลได้");
     }
     dialog.value = false;
+    loadingStore.isLoading = false;
+  }
+
+  const checkM = ref<{ check_mat_date: string; check_mat_time: string }>();
+  const checkMatD = ref<
+    {
+      cmd_id: number;
+      cmd_name: string;
+      cmd_qty_last: number;
+      cmd_qty_remain: number;
+      cmd_qty_expire: number;
+    }[]
+  >([]);
+
+  async function getcheckMaterialById(cmd_id: number) {
+    loadingStore.isLoading = true;
+    try {
+      const res = await checkMaterialService.getcheckMaterialById(cmd_id);
+      checkM.value = res.data;
+      checkMatD.value = res.data.check_material_detail;
+
+      dialogShowMatDetail.value = true;
+    } catch (e) {
+      console.log(e);
+      messageStore.showError("ไม่สามารถดึงข้อมูล Order ได้");
+    }
     loadingStore.isLoading = false;
   }
 
@@ -135,10 +161,11 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
 
   const empId = parseInt(localStorage.getItem("empId")!);
   async function savecheckMaterial() {
+    loadingStore.isLoading = true;
     try {
       const res = await checkMaterialService.savecheckMaterial({
         empId: empId,
-        checkMatDetails: matD.value,
+        check_material_detail: matD.value,
         check_mat_date: "",
         check_mat_time: "",
       });
@@ -147,7 +174,9 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
       console.log(e);
     }
     dialog.value = false;
+    loadingStore.isLoading = true;
   }
+  loadingStore.isLoading = false;
 
   return {
     getCheckMaterials,
@@ -162,5 +191,8 @@ export const useCheckMaterialStore = defineStore("checkMaterial", () => {
     checkMat,
     matD,
     temp,
+    dialogShowMatDetail,
+    checkMatD,
+    getcheckMaterialById,
   };
 });

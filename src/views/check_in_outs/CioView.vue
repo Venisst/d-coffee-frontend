@@ -38,6 +38,7 @@ onMounted(async () => {
 </script>
 
 <template>
+  <v-layout class="bg-color"></v-layout>
   <br />
   <v-btn v-if="!CioStore.btn" @click="CioStore.saveCio">Checkin</v-btn>
   <v-btn v-if="CioStore.btn" @click="CioStore.updateCio">Checkout</v-btn>

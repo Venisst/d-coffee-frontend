@@ -2,6 +2,7 @@
 import { onMounted, ref } from "vue";
 import { useReportStore } from "@/stores/report";
 import { useOrderStore } from "@/stores/order";
+import InvoiceDialog from "@/views/DialogInvoice/InvoiceDialog.vue";
 const orderStore = useOrderStore();
 const reportStore = useReportStore();
 const backendURL = import.meta.env.VITE_BACKEND_URL;
@@ -12,25 +13,7 @@ onMounted(async () => {
 </script>
 
 <template>
-  <!-- <v-switch label="Switch" @click="reportStore.getEmployee_info"></v-switch>
-  <v-switch label="Switch" @click="employeeStore.getEmployee"></v-switch> -->
-
-  <v-container>
-    <v-row>
-      <v-col cols="7"></v-col>
-      <v-col class="ml-15">
-        <v-text-field
-          density="compact"
-          variant="solo"
-          label="Search"
-          append-inner-icon="mdi-magnify"
-          single-line
-          hide-details
-          style="width: 300px"
-        ></v-text-field>
-      </v-col>
-    </v-row>
-  </v-container>
+  <InvoiceDialog></InvoiceDialog>
 
   <v-container>
     <v-table fixed-header height="670px" class="rounded-lg">
@@ -43,6 +26,7 @@ onMounted(async () => {
           <th>Change</th>
           <th>Payment</th>
           <th>Date</th>
+          <th>Operations</th>
         </tr>
       </thead>
       <tbody>
@@ -54,10 +38,16 @@ onMounted(async () => {
           <td>{{ item.change }}</td>
           <td>{{ item.payment }}</td>
           <td>{{ item.createdDate }}</td>
+          <td>
+            <v-btn
+              color="success"
+              size="35"
+              icon="mdi mdi-eye"
+              @click="orderStore.getOrderID(item.id!)"
+            ></v-btn>
+          </td>
         </tr>
       </tbody>
     </v-table>
   </v-container>
 </template>
-
-<script scoped></script>

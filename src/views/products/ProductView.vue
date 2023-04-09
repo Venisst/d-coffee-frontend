@@ -54,7 +54,8 @@ const deleteProduct = async (id: number) => {
         <v-row class="justify-center align-center">
           <v-card color="#3C2317" width="100%" height="89px">
             <v-container>
-              <v-row class="ma-1">
+              <v-row class="mt-1">
+                <v-col><div class="font-color">Product</div></v-col>
                 <v-col>
                   <div style="width: 250px">
                     <v-select
@@ -172,5 +173,11 @@ const deleteProduct = async (id: number) => {
 .bg-color {
   background-color: #eae3c8;
   min-height: 93vh;
+}
+
+.font-color {
+  font-size: 30px;
+  font-weight: bolder;
+  color: aliceblue;
 }
 </style>

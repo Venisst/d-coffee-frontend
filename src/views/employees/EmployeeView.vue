@@ -23,7 +23,7 @@ const tab = ref(null);
             <div class="ma-6">
               <v-conteiner>
                 <v-row>
-                  <v-col cols="6"></v-col>
+                  <v-col cols="6"><div class="font-color">Employee</div></v-col>
                   <v-col>
                     <v-text-field
                       density="compact"
@@ -33,7 +33,7 @@ const tab = ref(null);
                       single-line
                       hide-details
                       style="width: 400px"
-                      @click="employeeStore.searchEMP($event)"
+                      @keydown.enter="employeeStore.searchEMP($event)"
                     ></v-text-field>
                   </v-col>
                   <v-col>
@@ -177,5 +177,12 @@ const tab = ref(null);
 .botton:hover {
   background-color: #ffffff;
   color: black;
+}
+
+.font-color {
+  font-size: 30px;
+  font-weight: bolder;
+  color: aliceblue;
+  padding-left: 20%;
 }
 </style>
