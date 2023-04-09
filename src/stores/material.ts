@@ -80,8 +80,7 @@ export const useMaterialStore = defineStore("Material", () => {
       if (key) {
         const res = await materialService.getMaterialsByName(key);
         data = res.data;
-      } 
-      else{
+      } else {
         const res = await materialService.getMaterials();
         data = res.data;
       }
@@ -101,6 +100,6 @@ export const useMaterialStore = defineStore("Material", () => {
     editMaterial,
     fixMaterial,
     deleteMaterial,
-    searcMaterial
+    searcMaterial,
   };
 });

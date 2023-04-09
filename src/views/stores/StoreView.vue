@@ -36,6 +36,7 @@ const deleteStore = async (id: number) => {
             append-inner-icon="mdi-magnify"
             single-line
             hide-details
+            @click="storeStore.searchStore($event)"
           ></v-text-field>
         </div>
       </v-col>
