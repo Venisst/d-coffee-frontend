@@ -122,6 +122,20 @@ const deleteUser = async (id: number) => {
   min-height: 93vh;
 }
 
+.bg-color {
+  background-color: #eae3c8;
+  min-height: 93vh;
+}
+.botton {
+  background-color: #f5b553;
+  color: rgb(0, 0, 0);
+}
+
+.botton:hover {
+  background-color: #ffffff;
+  color: black;
+}
+
 .font-color {
   font-size: 30px;
   font-weight: bolder;

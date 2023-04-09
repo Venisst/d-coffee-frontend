@@ -6,7 +6,7 @@ const roleString = localStorage.getItem("role");
 </script>
 
 <template>
-  <v-app-bar color="brown-darken-2" :elevation="3">
+  <v-app-bar color="#3C2317" :elevation="3">
     <v-img
       class="ma-3"
       src="https://media.discordapp.net/attachments/1014072451187085332/1016573129696485446/25.png?width=662&height=662"
@@ -23,7 +23,15 @@ const roleString = localStorage.getItem("role");
         prepend-avatar="https://randomuser.me/api/portraits/women/85.jpg"
         :title="`${nameString}`"
         :subtitle="`${roleString}`"
+        class="font-color"
       ></v-list-item>
     </div>
   </v-app-bar>
 </template>
+
+<style scoped>
+.font-color {
+  font-weight: bolder;
+  color: aliceblue;
+}
+</style>
