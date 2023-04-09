@@ -160,6 +160,19 @@ const router = createRouter({
       },
     },
     {
+      path: "/ciohistory",
+      name: "ciohistory",
+
+      components: {
+        default: () => import("../views/check_in_outs/CioHistoryView.vue"),
+        menu: () => import("@/components/Menu/MainMenu.vue"),
+        header: () => import("@/components/headers/MainHeader.vue"),
+      },
+      meta: {
+        layout: "MainLayout",
+      },
+    },
+    {
       path: "/salary",
       name: "salary",
 

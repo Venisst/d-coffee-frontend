@@ -76,7 +76,6 @@ export const useEmployeeStore = defineStore("Employee", () => {
       await getEmployee();
     } catch (e) {
       messageStore.showError("ไม่สามารถบันทึก Employee ได้");
-      console.log(e);
     }
     loadingStore.isLoading = false;
   }
