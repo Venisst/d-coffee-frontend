@@ -2,9 +2,9 @@
 <script lang="ts" setup>
 import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 import ConfirmDialog from "../ConfirmDialog.vue";
-import CheckMatNav from "./CheckMatNav.vue";
 import { onMounted, ref } from "vue";
 import CheckMatDetailShow from "./CheckMatDetailShow.vue";
+import CheckMaterialDialog from "./CheckMaterialDialog.vue";
 const checkMatStore = useCheckMaterialStore();
 const confirmDlg = ref();
 onMounted(async () => {
@@ -24,18 +24,35 @@ const deleteCheckMaterial = async (mat_id: number) => {
 <template>
   <v-layout class="bg-color">
     <v-row>
-      <CheckMatNav />
       <CheckMatDetailShow />
+      <CheckMaterialDialog />
 
+      <v-container>
+        <v-row>
+          <v-col class="d-flex justify-center align-center ma-2 ml-lg-16 pa-2">
+            <div style="width: 500px">
+              <v-text-field
+                density="compact"
+                variant="solo"
+                label="Search"
+                append-inner-icon="mdi-magnify"
+                single-line
+                hide-details
+              ></v-text-field>
+            </div>
+            <v-btn
+              class="ma-5"
+              @click="checkMatStore.dialog = true"
+              color="green"
+              ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
+            </v-btn>
+          </v-col>
+        </v-row>
+      </v-container>
       <v-container>
         <v-container>
           <v-row class="justify-center align-center">
-            <v-card
-              color="brown-darken-2"
-              width="100%"
-              height="80vh"
-              style="padding: 12px"
-            >
+            <v-card color="brown-darken-2" width="100%" style="padding: 12px">
               <v-table fixed-header height="77vh">
                 <thead>
                   <tr>

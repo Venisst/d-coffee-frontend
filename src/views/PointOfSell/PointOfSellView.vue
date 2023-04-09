@@ -23,7 +23,7 @@ onMounted(async () => {
 
 <template>
   <!-- tab -->
-<MenuOption/>
+  <MenuOption />
   <v-img class="bg-color1">
     <v-container>
       <v-row>
@@ -46,8 +46,8 @@ onMounted(async () => {
       </v-row>
 
       <v-row>
-        <v-col>
-          <v-card
+        <v-col class="d-flex justify-center">
+          <v-card width="100%" class="tab"
             ><v-tabs
               v-model="productStore.category"
               bg-color="brown-darken-2"
@@ -135,5 +135,10 @@ onMounted(async () => {
   height: 100%; /* กำหนดขนาดสูงเท่ากับความสูงของพื้นที่ */
   width: 100%; /* กำหนดขนาดกว้างเท่ากับความกว้างของพื้นที่ */
   object-fit: cover; /* กำหนดให้ภาพขยายเต็มกรอบและตัดทิ้งส่วนที่เกิน */
+}
+
+.tab {
+  border-radius: 15px; /* เท่ากับ 5 หน่วยของ rounded-5 */
+  background-color: #654321; /* สีพื้นหลัง */
 }
 </style>
