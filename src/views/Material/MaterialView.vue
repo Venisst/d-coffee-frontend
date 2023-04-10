@@ -132,10 +132,12 @@ const deleteMaterial = async (id: number) => {
                     @keydown.enter="materialStore.searcMaterial($event)"
                   ></v-text-field>
                 </div>
-                <v-btn class="ma-5 botton" @click="billStore.dialog = true"
+                <v-btn class="ml-5 mb-5 botton" @click="billStore.dialog = true"
                   ><v-icon icon="mdi-package-variant-plus" size="35"></v-icon>
                 </v-btn>
-                <v-btn class="botton" @click="checkMatStore.dialog = true"
+                <v-btn
+                  class="ml-5 mb-5 botton"
+                  @click="checkMatStore.dialog = true"
                   ><v-icon icon="mdi-file-check-outline" size="35"></v-icon
                 ></v-btn>
               </v-col>
