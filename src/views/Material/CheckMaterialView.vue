@@ -21,8 +21,12 @@ const deleteCheckMaterial = async (mat_id: number) => {
 </script>
 
 <template>
-  <v-img src="https://cdn.discordapp.com/attachments/826114441959309312/1094657752304984125/Untitled89_20230409231858.png"
-    width="100%" cover :aspect-ratio="1">
+  <v-img
+    src="https://cdn.discordapp.com/attachments/826114441959309312/1094657752304984125/Untitled89_20230409231858.png"
+    width="100%"
+    cover
+    :aspect-ratio="1"
+  >
     <v-row>
       <v-container fluid>
         <v-row class="justify-center align-center">
@@ -48,27 +52,39 @@ const deleteCheckMaterial = async (mat_id: number) => {
               <thead>
                 <tr>
                   <th>ID</th>
-                  <th>Name</th>
-                  <th>Address</th>
-                  <th>Tel.</th>
-
+                  <th>Date</th>
+                  <th>Time</th>
+                  <th>Employee</th>
                   <th>Operations</th>
                 </tr>
               </thead>
               <tbody>
-                <tr v-for="item of checkMatStore.checkMat" :key="item.check_mat_id">
+                <tr
+                  v-for="item of checkMatStore.checkMat"
+                  :key="item.check_mat_id"
+                >
                   <td>{{ item.check_mat_id }}</td>
                   <td>{{ item.check_mat_date }}</td>
                   <td>{{ item.check_mat_time }}</td>
                   <td>{{ item.employee?.name }}</td>
 
                   <td>
-                    <v-btn class="ma-2" variant="text" icon="mdi-delete-circle" color="red-lighten-2"
-                      @click="deleteCheckMaterial(item.check_mat_id!)"></v-btn>
+                    <v-btn
+                      class="ma-2"
+                      variant="text"
+                      icon="mdi-delete-circle"
+                      color="red-lighten-2"
+                      @click="deleteCheckMaterial(item.check_mat_id!)"
+                    ></v-btn>
 
-                    <v-btn class="ma-2" variant="text" icon="mdi-eye-outline" @click="
-                      checkMatStore.getcheckMaterialById(item.check_mat_id!)
-                    "></v-btn>
+                    <v-btn
+                      class="ma-2"
+                      variant="text"
+                      icon="mdi-eye-outline"
+                      @click="
+                        checkMatStore.getcheckMaterialById(item.check_mat_id!)
+                      "
+                    ></v-btn>
                   </td>
                 </tr>
               </tbody>
