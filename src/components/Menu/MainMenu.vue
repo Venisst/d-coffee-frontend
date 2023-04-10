@@ -35,6 +35,13 @@ const roleString = localStorage.getItem("role");
       ></v-list-item>
 
       <v-list-item
+        prepend-icon="mdi mdi-clipboard-text-clock"
+        title="Sales history"
+        value="history"
+        to="/history"
+      ></v-list-item>
+
+      <v-list-item
         prepend-icon="mdi-food"
         title="Product"
         value="product"
@@ -94,13 +101,6 @@ const roleString = localStorage.getItem("role");
         title="CheckIn-CheckOut"
         value="cio"
         to="/cio"
-      ></v-list-item>
-
-      <v-list-item
-        prepend-icon="mdi mdi-clipboard-text-clock"
-        title="History"
-        value="history"
-        to="/history"
       ></v-list-item>
     </v-list>
 
@@ -120,6 +120,13 @@ const roleString = localStorage.getItem("role");
       ></v-list-item>
 
       <v-list-item
+        prepend-icon="mdi mdi-clipboard-text-clock"
+        title="Sales history"
+        value="history"
+        to="/history"
+      ></v-list-item>
+
+      <v-list-item
         prepend-icon="mdi-food"
         title="Product"
         value="product"
@@ -135,7 +142,7 @@ const roleString = localStorage.getItem("role");
 
       <v-list-item
         prepend-icon="mdi-basket-check-outline"
-        title="CheckMaterial"
+        title="Check Material"
         value="checkmaterial"
         to="/checkMaterial"
       ></v-list-item>
@@ -177,14 +184,14 @@ const roleString = localStorage.getItem("role");
 
       <v-list-item
         prepend-icon="mdi-timer-check"
-        title="CheckIn-CheckOut"
+        title="Check In - Check Out"
         value="cio"
         to="/cio"
       ></v-list-item>
 
       <v-list-item
         prepend-icon="mdi-clock-time-five"
-        title="CheckIn-CheckOut-History"
+        title="Attendence History"
         value="ciohistory"
         to="/ciohistory"
       ></v-list-item>
@@ -198,16 +205,9 @@ const roleString = localStorage.getItem("role");
 
       <v-list-item
         prepend-icon="mdi-account-group"
-        title="SalaryHistory"
+        title="Salary History"
         value="salaryhistory"
         to="/salaryhistory"
-      ></v-list-item>
-
-      <v-list-item
-        prepend-icon="mdi mdi-clipboard-text-clock"
-        title="History"
-        value="history"
-        to="/history"
       ></v-list-item>
     </v-list>
     <template v-slot:append>

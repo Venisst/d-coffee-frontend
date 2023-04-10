@@ -25,7 +25,7 @@ onMounted(async () => {
           <v-card color="#3C2317" width="100%" height="89px">
             <v-container>
               <v-row class="mt-1">
-                <v-col><div class="font-color">History</div></v-col>
+                <v-col><div class="font-color">Sales History</div></v-col>
                 <InvoiceDialog></InvoiceDialog>
               </v-row>
             </v-container>
@@ -33,6 +33,7 @@ onMounted(async () => {
         </v-row>
       </v-container>
       <v-container>
+        <v-row>
         <v-card color="#3C2317" width="100%" class="v-card-round">
           <v-table fixed-header height="78.3hv">
             <thead>
@@ -68,6 +69,7 @@ onMounted(async () => {
             </tbody>
           </v-table>
         </v-card>
+      </v-row>
       </v-container>
     </v-row>
   </v-img>
