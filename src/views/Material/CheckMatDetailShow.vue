@@ -23,12 +23,12 @@ onMounted(async () => {
 <template>
   <v-row justify="center">
     <v-dialog
+      width="800"
       v-model="checkMatStore.dialogShowMatDetail"
-      fullscreen
       :scrim="false"
       transition="dialog-bottom-transition"
     >
-      <v-card width="50%">
+      <v-card class="pa-10" :elevation="15">
         <!-- <v-toolbar dark color="brown-darken-2">
           <v-btn icon dark @click="checkMatStore.dialog = false">
             <v-icon>mdi-close</v-icon>
@@ -58,7 +58,7 @@ onMounted(async () => {
         </v-toolbar> -->
 
         <v-container>
-          <v-table width="50%">
+          <v-table>
             <thead>
               <tr>
                 <th>ID</th>
@@ -66,7 +66,6 @@ onMounted(async () => {
                 <th>Quantity Last</th>
                 <th>Quantity Remain</th>
                 <th>Quantity Expire</th>
-                <th>Operations</th>
               </tr>
             </thead>
             <tbody>
@@ -79,9 +78,15 @@ onMounted(async () => {
               </tr>
             </tbody>
           </v-table>
+
+          <v-btn
+            color="error"
+            style="position: absolute; bottom: 0; right: 0"
+            @click="checkMatStore.dialogShowMatDetail = false"
+            >Close</v-btn
+          >
         </v-container>
       </v-card>
-      <CheckMatNav />
     </v-dialog>
   </v-row>
   <ConfirmDialog ref="confirmDlg"></ConfirmDialog>

@@ -1,8 +1,9 @@
 <script setup lang="ts">
-const userString = localStorage.getItem("user");
+const userString = localStorage.getItem("user") || "";
 const emailString = localStorage.getItem("email");
 const nameString = localStorage.getItem("name");
 const roleString = localStorage.getItem("role");
+const user = JSON.parse(userString);
 </script>
 
 <template>
@@ -20,7 +21,7 @@ const roleString = localStorage.getItem("role");
 
     <div>
       <v-list-item
-        prepend-avatar="https://randomuser.me/api/portraits/women/85.jpg"
+        :prepend-avatar="`http://localhost:3000/employee/image/${user.employee?.image}`"
         :title="`${nameString}`"
         :subtitle="`${roleString}`"
         class="font-color"

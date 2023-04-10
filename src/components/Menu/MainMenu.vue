@@ -3,7 +3,9 @@ import { ref } from "vue";
 
 const drawer = ref(true);
 const rail = ref(true);
+const roleString = localStorage.getItem("role");
 </script>
+
 <template>
   <v-navigation-drawer
     v-model="drawer"
@@ -16,10 +18,8 @@ const rail = ref(true);
       icon="mdi-chevron-left"
       @click.stop="rail = !rail"
     ></v-btn>
-
     <v-divider></v-divider>
-    <!-- v-if=" == 'Staff'" -->
-    <v-list density="compact" nav>
+    <v-list density="compact" nav v-if="roleString == 'Staff'">
       <v-list-item
         prepend-icon="mdi-home-city"
         title="Dashbord"
@@ -97,6 +97,92 @@ const rail = ref(true);
       ></v-list-item>
 
       <v-list-item
+        prepend-icon="mdi mdi-clipboard-text-clock"
+        title="History"
+        value="history"
+        to="/history"
+      ></v-list-item>
+    </v-list>
+
+    <v-list density="compact" nav v-if="roleString == 'Manager'">
+      <v-list-item
+        prepend-icon="mdi-home-city"
+        title="Dashbord"
+        value="dashbord"
+        to="/"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-cash-register"
+        title="Point Of Sell"
+        value="pos"
+        to="/pos"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-food"
+        title="Product"
+        value="product"
+        to="/product"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-basket-outline"
+        title="Material"
+        value="material"
+        to="/material"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-basket-check-outline"
+        title="CheckMaterial"
+        value="checkmaterial"
+        to="/checkMaterial"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-receipt-text-check"
+        title="Bill"
+        value="bill"
+        to="/bill"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account-group"
+        title="Employee"
+        value="employee"
+        to="/employee"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account"
+        title="User"
+        value="user"
+        to="/user"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account-plus"
+        title="Customer"
+        value="customer"
+        to="/customer"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-storefront"
+        title="Store"
+        value="store"
+        to="/store"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-timer-check"
+        title="CheckIn-CheckOut"
+        value="cio"
+        to="/cio"
+      ></v-list-item>
+
+      <v-list-item
         prepend-icon="mdi-clock-time-five"
         title="CheckIn-CheckOut-History"
         value="ciohistory"
@@ -108,6 +194,13 @@ const rail = ref(true);
         title="Salary"
         value="salary"
         to="/salary"
+      ></v-list-item>
+
+      <v-list-item
+        prepend-icon="mdi-account-group"
+        title="SalaryHistory"
+        value="salaryhistory"
+        to="/salaryhistory"
       ></v-list-item>
 
       <v-list-item

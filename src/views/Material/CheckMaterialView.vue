@@ -2,7 +2,6 @@
 <script lang="ts" setup>
 import { useCheckMaterialStore } from "@/stores/checkMaterislDetail";
 import ConfirmDialog from "../ConfirmDialog.vue";
-import CheckMatNav from "./CheckMatNav.vue";
 import { onMounted, ref } from "vue";
 import CheckMatDetailShow from "./CheckMatDetailShow.vue";
 const checkMatStore = useCheckMaterialStore();

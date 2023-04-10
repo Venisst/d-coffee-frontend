@@ -1,9 +1,10 @@
 import type Bill from "@/types/Bill";
-import type BillDetail from "@/types/BillDetail";
+
 import http from "./axios";
 function getBill() {
   return http.get("/bill");
 }
+
 function saveBill(Bill: Bill) {
   return http.post("/bill", Bill);
 }
