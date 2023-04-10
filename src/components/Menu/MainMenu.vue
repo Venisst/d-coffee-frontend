@@ -98,7 +98,7 @@ const roleString = localStorage.getItem("role");
 
       <v-list-item
         prepend-icon="mdi-timer-check"
-        title="CheckIn-CheckOut"
+        title="Check In - Check Out"
         value="cio"
         to="/cio"
       ></v-list-item>
@@ -184,14 +184,14 @@ const roleString = localStorage.getItem("role");
 
       <v-list-item
         prepend-icon="mdi-timer-check"
-        title="Check In - Check Out"
+        title="Check in - Check out"
         value="cio"
         to="/cio"
       ></v-list-item>
 
       <v-list-item
         prepend-icon="mdi-clock-time-five"
-        title="Attendence History"
+        title="Check in - Check out History"
         value="ciohistory"
         to="/ciohistory"
       ></v-list-item>

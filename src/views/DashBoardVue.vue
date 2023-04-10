@@ -7,6 +7,7 @@ import Chart from "@/components/Chartgraph/Chart.vue";
 import Graph from "@/components/Chartgraph/Graph.vue";
 </script>
 <template>
+  <v-layout class="bg-color">
   <v-container>
     <v-row justify="center">
       <v-col cols="12">
@@ -49,6 +50,7 @@ import Graph from "@/components/Chartgraph/Graph.vue";
       </v-col>
     </v-row>
   </v-container>
+</v-layout>
 </template>
 
 <style scoped>
@@ -60,4 +62,9 @@ import Graph from "@/components/Chartgraph/Graph.vue";
     rgba(112, 59, 59, 1) 100%
   );
 } */
+
+.bg-color {
+  background-color: #ffffff;
+  min-height: 93vh;
+}
 </style>

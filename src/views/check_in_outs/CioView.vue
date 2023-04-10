@@ -53,7 +53,7 @@ onMounted(async () => {
               <v-conteiner>
                 <v-row>
                   <v-col cols="6"
-                    ><div class="font-color">Attendence</div></v-col
+                    ><div class="font-color">Check in - Check out</div></v-col
                   >
                   <v-col>
                     <v-text-field

@@ -33,7 +33,7 @@ onMounted(async () => {
               <v-conteiner>
                 <v-row>
                   <v-col cols="6"
-                    ><div class="font-color">Attendance History</div></v-col
+                    ><div class="font-color">Check in - Check out History</div></v-col
                   >
                   <v-col>
                     <v-text-field
