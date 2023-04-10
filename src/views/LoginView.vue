@@ -70,7 +70,7 @@ const reset = () => {
                     single-line
                     hide-details
                     v-model="loginName"
-                    prepend-inner-icon="mdi-lock-outline"
+                    prepend-inner-icon="mdi-email-outline"
                     :rules="[
                       (v) => !!v || 'Email is required',
                       (v) =>

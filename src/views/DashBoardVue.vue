@@ -23,7 +23,7 @@ import Graph from "@/components/Chartgraph/Graph.vue";
               </v-bottom-navigation>
             </v-layout>
             <div>
-              <p class=" text-align: left">ยอดขาย</p>
+              <p class="text-align: left">ยอดขาย</p>
             </div>
 
             <Linegraph></Linegraph>

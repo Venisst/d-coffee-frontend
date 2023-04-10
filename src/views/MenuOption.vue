@@ -10,9 +10,12 @@ const Topping = ref();
 </script>
 
 <template>
-  <div class="text-center ">
+  <div class="text-center">
     <v-dialog v-model="productStore.dialogAdd" width="650px">
-      <v-card v-if="productStore.editedProduct.categoryId == 1" class="mx-auto pa-10  ">
+      <v-card
+        v-if="productStore.editedProduct.categoryId == 1"
+        class="mx-auto pa-10"
+      >
         <v-card-text></v-card-text>
 
         <v-card style="width: 600px; height: 100px" class="mx-auto pa-4 card">
@@ -22,8 +25,8 @@ const Topping = ref();
               <v-col><v-radio label="หวานน้อย" value="1"></v-radio></v-col>
               <v-col><v-radio label="หวานปกติ" value="2"></v-radio></v-col>
               <v-col><v-radio label="หวานจึ้ง" value="3"></v-radio></v-col>
-              <v-col><v-radio label="หวานเจี๊ยบ" value="4"></v-radio></v-col></v-row>
-
+              <v-col><v-radio label="หวานเจี๊ยบ" value="4"></v-radio></v-col
+            ></v-row>
           </v-radio-group>
         </v-card>
         <v-card-text></v-card-text>
@@ -52,8 +55,13 @@ const Topping = ref();
         </v-card>
 
         <v-col>
-          <v-btn @click="OrderStore.addNewOrderItem(productStore.editedProduct)" block color="primary">Add to
-            cart</v-btn></v-col>
+          <v-btn
+            @click="OrderStore.addNewOrderItem(productStore.editedProduct)"
+            block
+            color="primary"
+            >Add to cart</v-btn
+          ></v-col
+        >
       </v-card>
 
       <!-- ////////////////////////// -->
@@ -65,13 +73,17 @@ const Topping = ref();
         </v-radio-group>
 
         <v-col>
-          <v-btn @click="OrderStore.addNewOrderItem(productStore.editedProduct)" block color="primary">Add to
-            cart</v-btn></v-col>
+          <v-btn
+            @click="OrderStore.addNewOrderItem(productStore.editedProduct)"
+            block
+            color="primary"
+            >Add to cart</v-btn
+          ></v-col
+        >
       </v-card>
 
       <!-- /////////////////// -->
       <v-card v-if="productStore.editedProduct.categoryId == 3">
-
         <v-card-text> เพิ่มเติม </v-card-text>
         <v-radio-group>
           <v-radio label="เพิ่มครีม" value="1"></v-radio>
@@ -86,9 +98,14 @@ const Topping = ref();
         </v-radio-group>
 
         <v-col>
-          <v-btn @click="OrderStore.addNewOrderItem(productStore.editedProduct)" block color="#eae3c8" height="40px">Add
-            to
-            cart</v-btn></v-col>
+          <v-btn
+            @click="OrderStore.addNewOrderItem(productStore.editedProduct)"
+            block
+            color="#eae3c8"
+            height="40px"
+            >Add to cart</v-btn
+          ></v-col
+        >
       </v-card>
     </v-dialog>
   </div>
@@ -100,7 +117,6 @@ const Topping = ref();
   display: flex;
   justify-content: center;
   align-items: center;
-
 }
 
 .card {

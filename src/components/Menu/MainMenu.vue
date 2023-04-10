@@ -29,7 +29,7 @@ const roleString = localStorage.getItem("role");
 
       <v-list-item
         prepend-icon="mdi-cash-register"
-        title="Point Of Sell"
+        title="Point Of Sale"
         value="pos"
         to="/pos"
       ></v-list-item>
@@ -114,7 +114,7 @@ const roleString = localStorage.getItem("role");
 
       <v-list-item
         prepend-icon="mdi-cash-register"
-        title="Point Of Sell"
+        title="Point Of Sale"
         value="pos"
         to="/pos"
       ></v-list-item>
