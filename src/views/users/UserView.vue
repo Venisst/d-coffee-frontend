@@ -26,12 +26,8 @@ const deleteUser = async (id: number) => {
 </script>
 
 <template>
-  <v-img
-    src="https://cdn.discordapp.com/attachments/826114441959309312/1094657752304984125/Untitled89_20230409231858.png"
-    width="100%"
-    cover
-    :aspect-ratio="1"
-  >
+  <v-img src="https://cdn.discordapp.com/attachments/826114441959309312/1094657752304984125/Untitled89_20230409231858.png"
+    width="100%" cover :aspect-ratio="1">
     <v-row>
       <UserDialog></UserDialog>
       <v-container fluid>
@@ -40,25 +36,16 @@ const deleteUser = async (id: number) => {
             <div class="ma-6">
               <v-conteiner>
                 <v-row>
-                  <v-col cols="6"><div class="font-color">User</div></v-col>
-                  <v-col>
-                    <v-text-field
-                      density="compact"
-                      variant="solo"
-                      label="Search"
-                      append-inner-icon="mdi-magnify"
-                      single-line
-                      hide-details
-                      style="width: 400px"
-                      @keydown.enter="userStore.searchUser($event)"
-                    ></v-text-field>
+                  <v-col cols="6">
+                    <div class="font-color">User</div>
                   </v-col>
                   <v-col>
-                    <v-btn
-                      @click="userStore.dialog = true"
-                      class="botton"
-                      prepend-icon="mdi-account-multiple-plus"
-                    >
+                    <v-text-field density="compact" variant="solo" label="Search" append-inner-icon="mdi-magnify"
+                      single-line hide-details style="width: 400px"
+                      @keydown.enter="userStore.searchUser($event)"></v-text-field>
+                  </v-col>
+                  <v-col>
+                    <v-btn @click="userStore.dialog = true" class="botton" prepend-icon="mdi-account-multiple-plus">
                     </v-btn>
                   </v-col>
                 </v-row>
@@ -82,28 +69,11 @@ const deleteUser = async (id: number) => {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr v-for="item of employeeStore.employees" :key="item.id">
+                  <tr v-for="item of userStore.users" :key="item.id">
                     <td>{{ item.id }}</td>
                     <td>{{ item.name }}</td>
-                    <td>{{ item.position }}</td>
+                    <td>{{ item.role }}</td>
                     <td>{{ item.email }}</td>
-
-                    <!-- <td>
-                                                                              <v-btn
-                                                                                class="ma-2"
-                                                                                variant="text"
-                                                                                icon="mdi-pencil-outline"
-                                                                                color="green"
-                                                                                @click="userStore.editUser(item)"
-                                                                              ></v-btn>
-                                                                              <v-btn
-                                                                                class="ma-2"
-                                                                                variant="text"
-                                                                                icon="mdi-delete-circle"
-                                                                                color="red"
-                                                                                @click="deleteUser(item.id!)"
-                                                                              ></v-btn>
-                                                                            </td> -->
                   </tr>
                 </tbody>
               </v-table>
@@ -126,6 +96,7 @@ const deleteUser = async (id: number) => {
   background-color: #eae3c8;
   min-height: 93vh;
 }
+
 .botton {
   background-color: #f5b553;
   color: rgb(0, 0, 0);
@@ -142,6 +113,7 @@ const deleteUser = async (id: number) => {
   color: aliceblue;
   padding-left: 20%;
 }
+
 .v-card-round {
   border: 1px solid;
   border-radius: 20px;

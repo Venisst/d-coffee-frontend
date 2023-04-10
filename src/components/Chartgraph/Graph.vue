@@ -8,7 +8,7 @@ const data = {
     datasets: [
         {
             axis: 'x',
-            label: 'สินค้าขายดีรายวัน',
+            label: 'ยอดขายรายสัปดาห์',
             data: [65, 59, 80, 81, 56, 55, 40],
             fill: false,
             backgroundColor: [

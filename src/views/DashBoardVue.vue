@@ -10,9 +10,9 @@ import Graph from "@/components/Chartgraph/Graph.vue";
   <v-container>
     <v-row justify="center">
       <v-col cols="12">
-        <v-card width=" 80%" height="100%" variant="outlined">
+        <v-card width=" 70%" height="100%" variant="outlined">
           <v-card-text class="text-center">
-            <v-layout style="height: 56px; width: 38cm">
+            <v-layout style="height: 50px; width: 25cm">
               <v-bottom-navigation active>
                 <!-- v-model="value" -->
                 <v-btn>ยอดขายเดือนนี้</v-btn>
@@ -23,8 +23,9 @@ import Graph from "@/components/Chartgraph/Graph.vue";
               </v-bottom-navigation>
             </v-layout>
             <div>
-              <p>ยอดขาย</p>
+              <p class=" text-align: left">ยอดขาย</p>
             </div>
+
             <Linegraph></Linegraph>
           </v-card-text>
         </v-card>
