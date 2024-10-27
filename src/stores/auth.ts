@@ -18,31 +18,22 @@ export const useAuthStore = defineStore("auth", () => {
   };
 
   const isLogin = () => {
-    const user = localStorage.getItem("user");
-    if (user) {
-      return true;
-    }
-    return false;
+    return !!localStorage.getItem("token"); // ตรวจสอบว่ามี token หรือไม่
   };
 
   const login = async (username: string, password: string): Promise<void> => {
-    loadingStore.isLoading = true;
+    loadingStore.isLoading = true; // เริ่มโหลด
     try {
-      const res = await auth.login(username, password);
-      localStorage.setItem("empId", JSON.stringify(res.data.user.employee.id));
-      console.log(res);
-      localStorage.setItem("user", JSON.stringify(res.data.user));
-      localStorage.setItem("name", res.data.user.name);
-      localStorage.setItem("role", res.data.user.role);
-      localStorage.setItem("token", res.data.user);
-      localStorage.setItem("email", res.data.user.email);
-      localStorage.setItem("id", res.data.user.id); //กำหนดว่าหลังบ้านส่งอะไรกลับมา
-      router.push("/");
+      const res = await auth.login(username, password); // เรียกใช้ login จาก auth service
+      localStorage.setItem("user", JSON.stringify(res.data.user)); // จัดเก็บข้อมูลผู้ใช้
+      localStorage.setItem("token", res.data.access_token); // จัดเก็บ access token
+      router.push("/"); // เปลี่ยนไปหน้าแรกหลังจากเข้าสู่ระบบสำเร็จ
     } catch (e) {
-      messageStore.showError("Username หรือ Password ไม่ถูกต้อง");
-      console.log(e);
+      messageStore.showError("Username หรือ Password ไม่ถูกต้อง"); // แสดงข้อความผิดพลาด
+      console.log(e); // แสดงข้อผิดพลาดใน console
+    } finally {
+      loadingStore.isLoading = false; // หยุดโหลด
     }
-    loadingStore.isLoading = false;
   };
 
   const logout = () => {
