@@ -1,9 +1,9 @@
 import LoginView from "@/views/LoginView.vue";
 import { createRouter, createWebHistory } from "vue-router";
 import HomeView from "../views/HomeView.vue";
-function getUser() {
-  const user = localStorage.getItem("user");
-}
+// function getUser() {
+//   const user = localStorage.getItem("user");
+// }
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -18,7 +18,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
     {
@@ -32,7 +32,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
     {
@@ -56,7 +56,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
 
@@ -70,7 +70,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
     {
@@ -83,7 +83,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
     {
@@ -96,7 +96,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
     {
@@ -110,7 +110,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
 
@@ -125,7 +125,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
 
@@ -140,7 +140,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
 
@@ -155,7 +155,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
     {
@@ -169,7 +169,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
     {
@@ -196,7 +196,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
     {
@@ -210,7 +210,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
     {
@@ -224,7 +224,7 @@ const router = createRouter({
       },
       meta: {
         layout: "MainLayout",
-        requiresAuth: true,
+        requiresAuth: false,
       },
     },
   ],
@@ -233,7 +233,7 @@ const router = createRouter({
 function isLogin() {
   const user = localStorage.getItem("user");
   if (user) {
-    return true;
+    return false;
   }
   return false;
 }
